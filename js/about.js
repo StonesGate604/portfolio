@@ -1,7 +1,18 @@
-/* Everything on the About page, and the contact details used across the site.
+/* Everything on the About page, and the contact details used across the site, and the introduction on the home page.
    Each list entry is [when, title, place, description]. */
 export const EMAIL = 'wzk2471790555@outlook.com';
 export const GITHUB = 'https://github.com/StonesGate604';
+
+/* Home page. The orange dot is placed right after the last word of the statement. */
+export const HOME = {
+  who: 'Zekai Wang, industrial and interaction designer',
+  statement: 'I design objects, interfaces, and what happens between them',
+  facts: [
+    ['Now', 'Master’s student at NYU’s Interactive Telecommunications Program, until May 2027'],
+    ['Before', 'Industrial design at XJTLU, then BENWU STUDIO and 观点跃迁 in Shanghai'],
+    ['Shown at', 'SaloneSatellite in Milan, 2024, and Wonderville in New York, 2026'],
+  ],
+};
 
 export const ABOUT = {
   intro: [

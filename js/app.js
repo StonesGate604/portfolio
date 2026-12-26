@@ -1,5 +1,5 @@
-import { FILTERS, TAGS, FEATURED, PROJECTS } from './projects.js';
-import { EMAIL, GITHUB, ABOUT } from './about.js';
+import { FILTERS, TAGS, FEATURED, HOME_PROJECTS, PROJECTS } from './projects.js';
+import { EMAIL, GITHUB, HOME, ABOUT } from './about.js';
 import SIZES from './sizes.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -35,7 +35,7 @@ const row = id => {
   return `<a class="row" href="#${id}"><i class="slot"></i>${pic(m)}<h3>${p.title}</h3><span>${p.line}</span><em>${tagText(p)}</em></a>`;
 };
 const foot = `<footer class="foot"><p>I like to make things that move, glow, or respond.</p>
-  <div><a href="mailto:${EMAIL}">${EMAIL}</a><a href="#about">About me</a><a href="${GITHUB}">GitHub</a></div></footer>`;
+  <div><a href="mailto:${EMAIL}">${EMAIL}</a><a href="#about">About me</a><a href="${GITHUB}">GitHub</a><a href="#" data-cover>Replay the intro</a></div></footer>`;
 
 const workView = f => {
   const ids = f.order || FEATURED, rest = f.order ? [] : Object.keys(PROJECTS).filter(id => !FEATURED.includes(id));
@@ -48,12 +48,24 @@ const workView = f => {
     <div class="spot now" aria-hidden="true"><b></b></div></section>${foot}`;
 };
 
+const START = { id: 'home', name: 'Home' };
+const homeView = () => `<section class="work home">
+    <div class="hello"><div><p>${HOME.who}</p><h1>${HOME.statement.replace(/(\S+)$/, '<span>$1<i class="slot rest"></i></span>')}</h1></div>
+      ${pic({ img: 'about' }, 'Portrait of Zekai Wang in a black bucket hat')}</div>
+    <dl class="facts">${HOME.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+      <div class="links"><dt>Contact</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd><dd><a href="#about">More about me</a></dd></div></dl>
+    <h2>Selected work</h2>
+    <div class="grid">${cards(HOME_PROJECTS)}</div>
+    <nav class="kinds" aria-label="All projects">${FILTERS.map(g =>
+      `<a class="kind" href="#${g.id}"><i class="slot"></i><strong>${g.order ? g.name : 'All projects'}</strong><span>${g.about || ''}</span><small>${(g.order || Object.keys(PROJECTS)).length}</small></a>`).join('')}</nav>
+    <div class="spot now" aria-hidden="true"><b></b></div></section>${foot}`;
+
 const figure = f => `<figure>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
 const projectView = (id, f) => {
   const p = PROJECTS[id], list = f.order?.includes(id) ? f.order : [...FEATURED, ...Object.keys(PROJECTS).filter(x => !FEATURED.includes(x))];
   const next = list[(list.indexOf(id) + 1) % list.length];
   const facts = [p.year && ['Year', p.year], ['My role', p.role], p.team && ['With', p.team], ['Context', p.context], ['Status', p.status]].filter(Boolean);
-  return `<article class="project"><a class="back" href="#${f.id}">← ${f.order ? f.name : 'All projects'}</a>
+  return `<article class="project"><a class="back" href="#${f.id}">← ${f.order || f === START ? f.name : 'All projects'}</a>
     <h1>${p.title}</h1><p class="lede">${p.line}</p>
     <figure class="hero"><div class="media" style="view-transition-name:p-${id}">${show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
@@ -81,7 +93,7 @@ const wire = () => {
   view.querySelectorAll('video').forEach(v => seen.observe(v));
   place = () => {};
   const spot = $('.spot', view); if (!spot) return;
-  const work = $('.work', view), ball = spot.firstElementChild, peek = $('.peek', view), home = $('.filters [aria-current] .slot', view);
+  const work = $('.work', view), ball = spot.firstElementChild, peek = $('.peek', view), home = $('.filters [aria-current] .slot, .rest', view);
   let target = home, timer;
   const go = (slot, instant) => {
     target = slot;
@@ -91,7 +103,7 @@ const wire = () => {
   };
   place = () => go(target, true);
   place();
-  if (matchMedia('(hover: hover)').matches) for (const el of view.querySelectorAll('.card, .row')) {
+  if (matchMedia('(hover: hover)').matches) for (const el of view.querySelectorAll('.card, .row, .kind')) {
     const slot = $('.slot', el);
     const on = () => { clearTimeout(timer); go(slot); if (peek && el.matches('.row')) { peek.innerHTML = $('img', el).outerHTML.replace('loading="lazy"', ''); peek.classList.add('on'); } };
     const off = () => { clearTimeout(timer); timer = setTimeout(() => go(home), 260); peek?.classList.remove('on'); };
@@ -147,12 +159,12 @@ const leave = async () => {
 };
 const finish = () => { page.style.display = flood.style.display = site.style.clipPath = ''; };
 
-/* ───────── Routes: #work #uiux #industrial #installation #about #<project>; no hash = cover ───────── */
+/* ───────── Routes: #home #work #uiux #industrial #installation #about #<project>; no hash = cover ───────── */
 let filter = FILTERS[0];
 const scrolls = {};
 const route = async first => {
   const was = route.at; let id = decodeURIComponent(location.hash.slice(1));
-  if (id && id !== 'about' && !PROJECTS[id] && !FILTERS.some(f => f.id === id)) id = 'work';
+  if (id && id !== 'about' && id !== 'home' && !PROJECTS[id] && !FILTERS.some(f => f.id === id)) id = 'home';
   if (!first && id === was) return;
   route.at = id;
   if (was) scrolls[was] = route.y;
@@ -161,13 +173,13 @@ const route = async first => {
     if (first || still.matches) { root.classList.remove('inside'); finish(); openCover(first === true); } else leave();
     return;
   }
-  const f = FILTERS.find(f => f.id === id); if (f) filter = f;
-  document.title = `${f ? (f.order ? f.name + ' projects' : 'Projects') : id === 'about' ? 'About' : PROJECTS[id].title.replace('’', "'")} | Zekai Wang`;
+  const f = FILTERS.find(f => f.id === id); if (f) filter = f; else if (id === 'home') filter = START;
+  document.title = id === 'home' ? 'Zekai Wang' : `${f ? (f.order ? f.name + ' projects' : 'Projects') : id === 'about' ? 'About' : PROJECTS[id].title.replace('’', "'")} | Zekai Wang`;
   const draw = () => {
-    view.innerHTML = f ? workView(f) : id === 'about' ? aboutView() : projectView(id, filter);
-    for (const a of document.querySelectorAll('[data-nav]')) a.dataset.nav === (id === 'about' ? 'about' : 'work') ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    view.innerHTML = f ? workView(f) : id === 'home' ? homeView() : id === 'about' ? aboutView() : projectView(id, filter);
+    for (const a of document.querySelectorAll('[data-nav]')) a.dataset.nav === (id === 'about' || id === 'home' ? id : 'work') ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
     wire();
-    const fromProject = f && PROJECTS[was];
+    const fromProject = (f || id === 'home') && PROJECTS[was];
     scrollTo(0, fromProject ? scrolls[id] || 0 : 0); route.y = scrollY; place();
   };
   if (first) { draw(); root.classList.add('inside'); place(); return; }
@@ -187,7 +199,7 @@ history.scrollRestoration = 'manual';
 addEventListener('hashchange', () => route());
 
 /* Ways in from the cover: the dot, scrolling down, swiping up, or Enter */
-const goIn = () => { if (route.at === '') location.hash = 'work'; };
+const goIn = () => { if (route.at === '') location.hash = 'home'; };
 const atEnd = () => page.scrollTop + page.clientHeight >= page.scrollHeight - 2;
 $('#go').addEventListener('click', goIn);
 page.addEventListener('wheel', e => { if (e.deltaY > 12 && atEnd()) goIn(); }, { passive: true });
@@ -195,7 +207,7 @@ let y0 = 0;
 page.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
 page.addEventListener('touchend', e => { if (y0 - e.changedTouches[0].clientY > 60 && atEnd()) goIn(); }, { passive: true });
 addEventListener('keydown', e => { if (e.key === 'Enter' && document.activeElement === document.body) goIn(); });
-$('.logo').addEventListener('click', e => { e.preventDefault(); try { history.pushState(null, '', location.pathname + location.search); } catch { location.hash = ''; } route(); });
+site.addEventListener('click', e => { if (!e.target.closest('[data-cover]')) return; e.preventDefault(); try { history.pushState(null, '', location.pathname + location.search); } catch { location.hash = ''; } route(); });
 addEventListener('popstate', () => route());
 
 route(true);

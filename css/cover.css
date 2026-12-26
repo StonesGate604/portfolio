@@ -1,9 +1,6 @@
 /* Cover. --u is one Figma pixel; the desktop frame is 1440 wide */
 .page{--u:clamp(.85px,100vw/1440,1.5px);position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;overflow:hidden auto;background:#f8f8f8;line-height:1.36;letter-spacing:-.35px}
 .inside .page{display:none}
-.page nav{position:relative;z-index:5;display:flex;justify-content:flex-end;gap:calc(48*var(--u));padding:28px 28px 0;font-size:clamp(16px,21*var(--u),26px);font-weight:600}
-.page nav a{color:inherit;text-decoration:none}
-.page nav a:hover{color:#b8431d}
 .stage{position:relative;z-index:4;flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:calc(95*var(--u));padding:24px}
 .box{flex:none;position:relative;z-index:2;width:calc(117*var(--u));aspect-ratio:116.87/131.13;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -13,7 +10,7 @@
 .i{display:inline-block;position:relative;transform-origin:50% 80%}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .three .box svg{display:none}
-.wait nav,.wait .stage,.wait .go{visibility:hidden}
+.wait .stage,.wait .go{visibility:hidden}
 .idot{position:absolute;left:50%;top:.385em;width:.18em;height:.18em;margin:-.09em 0 0 -.09em}
 .idot svg,.go svg{display:block;width:100%;height:100%}
 .txt p{margin:0;color:#424242;font-size:max(15px,17*var(--u))}
@@ -32,7 +29,6 @@
 @media(prefers-reduced-motion:reduce){.breath circle{animation:none}.breath .halo{opacity:0}}
 @media(max-width:899px){
   .page{--u:clamp(.8px,100vw/430,1.25px)}
-  .page nav{gap:20px;padding:22px 22px 0;font-size:16px}
   .stage{flex-direction:column;gap:calc(50*var(--u));padding-top:90px}
   .txt{width:calc(312*var(--u))}
   .txt h1{font-size:calc(34.5*var(--u))}

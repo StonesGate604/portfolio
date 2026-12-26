@@ -19,7 +19,7 @@ const BOX={bounce:.38,grip:.6,mass:1};
 const DROP={at:.15,height:10,speed:6};
 const DOT={bounce:.5,flight:[.62,.66]};        // seconds in the air: desktop, phone. Longer = higher arc
 const TRAIL={head:9,tail:1,color:'#e8662f',fade:.6,rest:.15}; // px, px, colour, seconds after the dot settles, opacity it keeps
-const WORDS={fade:.8,step:.055,rise:.1,nav:.4,intro:1.05,more:1.7}; // after the dot lands: seconds per letter, delay per letter outwards, em; then start of menu, intro, "check it out"
+const WORDS={fade:.8,step:.055,rise:.1,intro:1.05,more:1.7}; // after the dot lands: seconds per letter, delay per letter outwards, em; then start of intro, "check it out"
 const LID={kick:19,stop:112,rest:20.5};        // rad/s, degrees, degrees (rest = Figma drawing)
 const RATTLE=[[1.66,2.2,2],[1.84,2.7,-2.6],[2.03,3.2,2.8]]; // time, hop speed, tilt speed
 const POP=2.3,LEN=5.7,DT=1/240,N=Math.round(LEN/DT);
@@ -226,12 +226,12 @@ const render=t=>{
   /* sparks and chips */
   for(const b of K.bits){const s=t-b.t0,life=b.t0>POP?1.15:.75,i=(s/DT|0)*3;b.mesh.visible=s>0&&s<life&&i+2<b.path.length;if(b.mesh.visible){b.mesh.position.set(b.path[i],b.path[i+1],b.path[i+2]);b.mesh.scale.setScalar(max(.01,b.r*(1-(s/life)**3)))}}
   /* page */
-  const dy=S1(K.shake);$('main').style.transform=$('gl').style.transform=`translateY(${dy.toFixed(2)}px)`;$('nav').style.transform=`translateY(${(dy*.6).toFixed(2)}px)`;
+  const dy=S1(K.shake);$('main').style.transform=$('gl').style.transform=`translateY(${dy.toFixed(2)}px)`;
   /* words: nothing until the dot is in place, then they surface slowly from the i outwards */
   const soft=(at,len)=>{const k=clamp((t-K.HIT-at)/len);return k*k*(3-2*k)};
   letters.forEach((e,i)=>{const d=abs(i-1),k=soft(d*WORDS.step,d?WORDS.fade:WORDS.fade*.45),p=d?0:S1(K.press);
     e.style.opacity=k;e.style.transform=`translateY(${(d?WORDS.rise*(1-k):0).toFixed(4)}em) scale(${1+p*.45},${1-p})`});
-  for(const [id,at] of [['nav',WORDS.nav],['p',WORDS.intro],['go',WORDS.more]])$(id).style.opacity=soft(at,WORDS.fade);
+  for(const [id,at] of [['p',WORDS.intro],['go',WORDS.more]])$(id).style.opacity=soft(at,WORDS.fade);
   renderer.render(scene,cam)};
 
 /* ───────── Playback ───────── */

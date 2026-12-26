@@ -7,12 +7,13 @@
 
 export const FILTERS = [
   { id: 'work', name: 'All' },
-  { id: 'uiux', name: 'UI/UX', order: ['stack-anyway', 'co-stroke', 'tabletop-os', 'game-controller-panel', 'realinker'] },
-  { id: 'industrial', name: 'Industrial', order: ['robocam', 'tabletop-os', 'fall', 'candle-holder', 'reverse-slingshot', 'realinker', 'containight'] },
-  { id: 'installation', name: 'Installation', order: ['fall', 'waterfall', 'dont-be-too-close', 'sustainable-memory'] },
+  { id: 'uiux', name: 'UI/UX', about: 'Tools and interfaces, many of them for working with AI', order: ['stack-anyway', 'co-stroke', 'tabletop-os', 'game-controller-panel', 'realinker'] },
+  { id: 'industrial', name: 'Industrial', about: 'Products and controllers, from sketch to working prototype', order: ['robocam', 'tabletop-os', 'fall', 'candle-holder', 'reverse-slingshot', 'realinker', 'containight'] },
+  { id: 'installation', name: 'Installation', about: 'Machines set in motion by the people around them', order: ['fall', 'waterfall', 'dont-be-too-close', 'sustainable-memory'] },
 ];
 export const TAGS = { uiux: 'UI/UX', industrial: 'Industrial', installation: 'Installation' };
 export const FEATURED = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'realinker'];
+export const HOME_PROJECTS = ['tabletop-os', 'robocam', 'stack-anyway'];
 
 export const PROJECTS = {
   'tabletop-os': {
