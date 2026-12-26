@@ -1,7 +1,14 @@
 // Pixel size of every image, so the page can reserve its space before it loads.
 export default {
  "about": [1080, 1162],
+ "arm-cad": [823, 846],
  "arm-poster": [1280, 720],
+ "candle-1": [761, 744],
+ "candle-2": [672, 744],
+ "candle-3": [759, 707],
+ "candle-4": [622, 689],
+ "candle-process": [1580, 780],
+ "candle-sketch": [1457, 842],
  "containight-1": [1600, 1540],
  "containight-2": [1600, 899],
  "containight-3": [1600, 898],
@@ -29,6 +36,8 @@ export default {
  "stack-1": [1600, 1000],
  "stack-2": [1600, 1000],
  "stack-3": [1600, 1000],
+ "stack-4": [1600, 1000],
+ "stack-5": [1600, 1000],
  "tabletop-1": [1800, 1226],
  "tabletop-2": [1800, 1021],
  "tabletop-3": [1800, 918],
@@ -37,5 +46,5 @@ export default {
  "tabletop-grab": [1500, 706],
  "tabletop-pointer": [1500, 980],
  "waterfall-cad": [1100, 1103],
- "waterfall-poster": [760, 570]
+ "waterfall-poster": [760, 570],
 };

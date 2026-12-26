@@ -8,7 +8,7 @@
 export const FILTERS = [
   { id: 'work', name: 'All' },
   { id: 'uiux', name: 'UI/UX', order: ['stack-anyway', 'co-stroke', 'tabletop-os', 'game-controller-panel', 'realinker'] },
-  { id: 'industrial', name: 'Industrial', order: ['robocam', 'tabletop-os', 'fall', 'realinker', 'recoil-controller', 'containight'] },
+  { id: 'industrial', name: 'Industrial', order: ['robocam', 'tabletop-os', 'fall', 'candle-holder', 'reverse-slingshot', 'realinker', 'containight'] },
   { id: 'installation', name: 'Installation', order: ['fall', 'waterfall', 'dont-be-too-close', 'sustainable-memory'] },
 ];
 export const TAGS = { uiux: 'UI/UX', industrial: 'Industrial', installation: 'Installation' };
@@ -25,23 +25,26 @@ export const PROJECTS = {
     heroCap: 'First-generation table. Light under the surface shows where a piece can go.',
     parts: [
       { h: 'Rules you can see', p: ['Tabletop games ask players to hold a lot in their heads: ranges, turns, whose move it is. This table puts that information under the pieces, so people can keep looking at the game and at each other.'], figs: [{ img: 'tabletop-2', cap: 'A beam of light marks a line of attack. First generation.', alt: 'Miniatures facing each other with a red beam of light between them' }] },
-      { h: 'First generation: light', layout: 'side', p: ['Interviews, a survey and a focus group shaped the first version. A camera above reads the pieces, and an LED board below a translucent top answers with light. It was built with Unity, OpenCV and Arduino as a proof of concept.'], figs: [{ img: 'tabletop-exploded', cap: 'Structure of the first generation.', alt: 'Exploded drawing: camera, transparent board, LED board, support plate, frame and connectors' }] },
+      { h: 'First generation: light', layout: 'side', p: ['Interviews with players, a survey with about 47 responses and a focus group shaped the first version. The same problems kept coming up: understanding rules, keeping track of resources, and handling pieces. A camera above reads the pieces, and an LED board below a translucent top answers with light. It was built with Unity, OpenCV and Arduino as a proof of concept.'], figs: [{ img: 'tabletop-exploded', cap: 'Structure of the first generation.', alt: 'Exploded drawing: camera, transparent board, LED board, support plate, frame and connectors' }] },
       { layout: 'two', figs: [{ img: 'tabletop-grab', cap: 'Picking up a piece shows its moves.', alt: 'A hand lifts a piece above five glowing orange squares' }, { img: 'tabletop-3', cap: 'The first-generation table with terrain.', alt: 'The table with ruins and miniatures on it' }] },
       { h: 'Second generation: motion', p: ['The table can now also act. A magnet on a CoreXY carriage under the surface picks a piece up, drags it and lets it go. This full sequence has worked repeatedly on the real hardware.', 'In playtests, one person asked for clearer colour cues, one did not know how to start, and one found the camera markers distracting. I designed an opening light sequence that introduces the piece, the treasure and the exit, and made the board light up for each turn. These changes still need another round of testing.'], },
       { h: 'A tool for making light', layout: 'side', p: ['Designing animations for a 64 × 96 LED surface by typing numbers was slow, so I built an editor to draw and preview them.'], figs: [{ img: 'tabletop-editor', cap: 'The lighting effects editor.', alt: 'Screenshot of an editor with a pixel grid and effect settings' }] },
+      { h: 'What comes next', p: ['A controlled study is planned, to measure how digital cues change people’s performance and mental effort.'] },
     ],
   },
   'stack-anyway': {
     title: 'Stack Anyway', year: '2026', tags: ['uiux'],
     line: 'An AI workbench that takes a hardware idea from sketch to parts to handover.',
-    cover: { img: 'stack-1' }, second: { img: 'stack-2' },
+    cover: { img: 'stack-1' }, second: { img: 'stack-4' },
     alt: 'Software workbench with an orange robot camera model and an AI chat panel',
     role: 'Solo: concept, UX, UI, front-end with AI assistance', context: 'Personal project', status: 'Interactive concept prototype',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/StackAnyway']],
     parts: [
-      { h: 'One place for a messy process', p: ['Making a small hardware product means jumping between sketches, CAD, electronics and supplier quotes. Stack Anyway keeps them in one project with three spaces: a whiteboard to think, a workbench to build, and a handover to get it made.'], figs: [{ img: 'stack-3', cap: 'Whiteboard: where a project starts.', alt: 'An empty whiteboard with an AI chat panel' }] },
-      { h: 'Interfaces that appear when needed', layout: 'side', p: ['A fixed toolbar cannot cover every question a product raises. When a decision comes up, the assistant builds a small control for it, placed next to the part it changes.', 'AI can sound certain when it is not. Each conclusion therefore carries a label: estimated, simulated, measured or not yet checked.'], figs: [{ img: 'stack-2', cap: 'Handover: what is ready, and what still needs proof.', alt: 'Handover screen of the workbench' }] },
-      { h: 'What is real here', p: ['This is a concept prototype. The conversation is scripted and the engineering numbers are estimates. The example product is RoboCam, a real project of mine. I directed the product and interaction design, and wrote the code together with Claude.'] },
+      { h: 'One place for a messy process', p: ['Making a small hardware product means jumping between sketches, CAD, electronics and supplier quotes. Interviews with makers and an analysis of how they work led to one project with three spaces: a whiteboard to think, a workbench to build, and a handover to get it made.'], figs: [{ img: 'stack-3', cap: 'Whiteboard: the conversation becomes a product definition and a storyboard.', alt: 'Whiteboard with a RoboCam drawing, requirements and a five-step storyboard beside an AI chat' }] },
+      { h: 'Interfaces that appear when needed', layout: 'side', p: ['A fixed toolbar cannot cover every question a product raises. When a decision comes up, the assistant builds a small control for it, placed next to the part it changes. Say “the eyes are too bright at night”, and a brightness control appears.', 'Nothing changes in the project until the person applies it, and earlier versions can be compared and restored.'], figs: [{ img: 'stack-4', cap: 'A generated control for eye brightness.', alt: 'Exploded robot camera beside a generated brightness panel and an AI chat' }] },
+      { h: 'Saying what is known', p: ['AI can sound certain when it is not. Each conclusion therefore carries a label: estimated, simulated, measured or not yet checked.'] },
+      { layout: 'two', figs: [{ img: 'stack-5', cap: 'Circuit view: the RoboCam board is replayed step by step.', alt: 'Circuit board layout view with a list of parts and an AI hardware engineer' }, { img: 'stack-2', cap: 'Handover: material for the people who will make it.', alt: 'Handover screen of the workbench' }] },
+      { h: 'What is real here', p: ['A Figma prototype covers 30 screens and four interactive flows, made with AI tools. The browser prototype shown here tests how the parts behave.', 'It is a concept: the conversation is scripted and the engineering numbers are estimates. The example product is RoboCam, a real project of mine. I directed the product and interaction design, and wrote the code together with Claude.'] },
     ],
   },
   robocam: {
@@ -68,8 +71,8 @@ export const PROJECTS = {
     heroCap: 'The canvas with a bundled example drawing.',
     parts: [
       { h: 'Taking turns', p: ['Image generators return a finished picture, which leaves little to respond to. In co-Stroke, a person and an AI add to the same drawing in turns. Each has its own colour, so it stays clear who drew what.'] },
-      { h: 'Every stroke is kept', p: ['The drawing is stored as a sequence of strokes. It can be replayed from the start, or rewound to any point and taken in another direction. The process becomes something you can look back on and discuss.'] },
-      { h: 'Testing the idea first', p: ['The interaction was explored as a Wizard-of-Oz prototype, which let me study the rhythm of turn-taking before depending on a model. It has not been through a formal user study.'] },
+      { h: 'Every stroke is kept', p: ['The drawing is stored as a sequence of strokes. It can be replayed from the start, or rewound to any point and taken in another direction.', 'Rewinding while the partner is still drawing raised a problem: an outdated stroke could land on a canvas that had moved on. Rewinding now cancels the pending turn.'], layout: 'side', figs: [{ video: 'costroke', img: 'costroke-1', cap: 'Replaying a bundled example, stroke by stroke.', alt: 'A line drawing of a house appears one stroke at a time' }] },
+      { h: 'Testing the idea first', p: ['I built a two-sided web prototype in which a person plays the AI partner. It let me study the rhythm of turn-taking before depending on a model. I tested syncing across browsers, restoring history and reconnecting after a dropped connection. It has not been through a formal user study.'] },
     ],
   },
   fall: {
@@ -107,15 +110,15 @@ export const PROJECTS = {
       { h: 'Tested by hand', p: ['I built an interactive prototype and tested the interaction with users.'] },
     ],
   },
-  'recoil-controller': {
-    title: 'VR Recoil Controller', year: '', tags: ['industrial'],
+  'reverse-slingshot': {
+    title: 'Reverse Slingshot', year: '', tags: ['industrial'],
     line: 'A VR controller that kicks back, using an electromagnet.',
     cover: { img: 'recoil-1' }, second: { img: 'recoil-3' },
     alt: 'Close view of a grey controller with a red electromagnet housing',
-    role: 'Industrial design, prototyping', context: 'Design project', status: 'Three test rigs and a final render',
+    role: 'Industrial design, prototyping', context: 'Independent project', status: 'Three functional prototypes and a final render',
     parts: [
-      { h: 'The missing push', p: ['Interviews and research pointed to one gap: VR shows force, and the hand feels only a buzz. I built three generations of electromagnet test rigs to find out how much push a hand-held device could give.'], figs: [{ img: 'recoil-3', cap: 'Inside the design.', alt: 'Exploded render of the controller' }] },
-      { h: 'Showing the force', layout: 'side', p: ['The body is organised around the coil, with the electromagnet in red so its function stays visible.'], figs: [{ img: 'recoil-2', cap: 'The grip.', alt: 'Render of the controller grip' }] },
+      { h: 'The missing push', p: ['Interviews and research pointed to one gap: VR shows force, and the hand feels only a buzz. I built three generations of functional prototypes around an electromagnet, so that a shot in the game and the push in the hand happen together.'], figs: [{ img: 'recoil-3', cap: 'Inside the design.', alt: 'Exploded render of the controller' }] },
+      { h: 'Showing the force', layout: 'side', p: ['The electromagnet sits in the stock, and the body is organised around it. It is coloured red so its function stays visible.'], figs: [{ img: 'recoil-2', cap: 'The grip.', alt: 'Render of the controller grip' }] },
     ],
   },
   containight: {
@@ -123,10 +126,24 @@ export const PROJECTS = {
     line: 'A lamp made of capsules, for people who collect small things.',
     cover: { img: 'containight-3' }, second: { img: 'containight-2' },
     alt: 'Red and clear capsule lamp modules',
-    role: 'Industrial design', context: 'University and industry brief with lighting brand OUI', status: 'Design concept, rendered',
+    role: 'Industrial design', context: 'University and industry brief with lighting brand OUI', status: 'Design concept; shown at SaloneSatellite, Milan, 2024',
+    links: [['XJTLU on the exhibition', 'https://www.xjtlu.edu.cn/en/news/2024/05/university-exhibits-interactive-lighting-ideas-at-milan-design-week']],
     parts: [
-      { h: 'A collection that lights the room', p: ['Collectors keep figures and shoes behind glass, under light that was never meant for them. Each CONTAINIGHT capsule is a display case with its own light. Capsules join magnetically, so the lamp grows with the collection.'], figs: [{ img: 'containight-2', cap: 'As a floor lamp.', alt: 'Render of a living room with a red capsule floor lamp' }] },
+      { h: 'A collection that lights the room', p: ['Collectors keep figures and shoes behind glass, under light that was never meant for them. Each CONTAINIGHT capsule is a display case with its own light. Capsules join magnetically, so the lamp grows with the collection.', 'OUI selected the design as a candidate for production in 2023. In April 2024 it was part of the XJTLU exhibition at SaloneSatellite in Milan.'], figs: [{ img: 'containight-2', cap: 'As a floor lamp.', alt: 'Render of a living room with a red capsule floor lamp' }] },
       { layout: 'two', figs: [{ img: 'containight-1', cap: 'As a wall.', alt: 'Render of many capsules in rows' }, { img: 'containight-4', cap: 'Different lengths for different objects.', alt: 'Row of capsules with figures inside, from short to long' }] },
+    ],
+  },
+  'candle-holder': {
+    title: 'SAN Candle Holder', year: '2023', tags: ['industrial'],
+    line: 'An aluminium candle holder whose faces weep as the wax melts.',
+    cover: { img: 'candle-1' }, second: { img: 'candle-3' }, heroFit: true,
+    alt: 'A square metal candle holder with a tentacled face, red wax running from its eyes',
+    role: 'Design and fabrication', context: 'Design for Manufacturing, XJTLU', status: 'Made in metal',
+    parts: [
+      { h: 'Wax as the material', p: ['The brief asked for a candle holder made only of metal. I was more interested in what the candle does: wax melts, runs and sets again. Channels lead it from the top into the relief on the four sides, so every burn finishes the object differently.'], figs: [{ img: 'candle-sketch', cap: 'The faces borrow from Lovecraft’s Cthulhu stories. Red wax does the rest.', alt: 'Sketches of a candle holder with tentacled faces and red wax' }] },
+      { h: 'First, a failure', p: ['My first idea was a geometric pattern of thin channels. In a 3D-printed test the wax set too quickly and blocked them. I changed the relief to faces, with eyes the wax could run out of, and a second test in metal worked.'] },
+      { h: 'Made for the machines we had', layout: 'side', p: ['The relief was too complex to carve in the school workshop. I split it into flat layers, laser cut them, and mounted them on a milled block. It was modelled in Fusion 360.'], figs: [{ img: 'candle-process', cap: 'One milled block and stacks of laser-cut layers.', alt: 'Diagram of the milling and laser cutting steps' }] },
+      { layout: 'two', figs: [{ img: 'candle-4', cap: 'Burning.', alt: 'A lit red candle in the metal holder' }, { img: 'candle-2', cap: 'After burning.', alt: 'Red wax set on the metal faces' }] },
     ],
   },
   waterfall: {
@@ -148,7 +165,7 @@ export const PROJECTS = {
     role: 'Concept, planning, fabrication, mechanical and hardware', team: 'Lingwu (code)', context: 'NYU ITP', status: 'Working installation',
     parts: [
       { h: 'Shyness as a mechanism', p: ['The arm looks around from inside a transparent shell. When someone walks up, it curls in and the shell closes.', 'Play testers described it as shy, or afraid.'] },
-      { h: 'Built on', p: ['The arm is based on the SeeedStudio LeRobot kit. I designed and made the frame, the moving shell and the parts that join them.'] },
+      { h: 'Built on', p: ['The arm is based on the SeeedStudio LeRobot kit. I designed and made the frame, the moving shell and the parts that join them.'], layout: 'side', figs: [{ img: 'arm-cad', cap: 'Bracket that holds the arm between four posts.', alt: 'CAD model of a blue bracket between four aluminium posts' }] },
     ],
   },
   'sustainable-memory': {

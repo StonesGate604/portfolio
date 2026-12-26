@@ -1,10 +1,10 @@
 import { FILTERS, TAGS, FEATURED, PROJECTS } from './projects.js';
+import { EMAIL, GITHUB, ABOUT } from './about.js';
 import SIZES from './sizes.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const root = document.documentElement, page = $('#page'), site = $('#site'), view = $('#view'), flood = $('#flood');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const GITHUB = 'https://github.com/StonesGate604';
 const img = n => `assets/img/${n}.webp`;
 const tagText = p => p.tags.map(t => TAGS[t]).join(', ');
 
@@ -35,7 +35,7 @@ const row = id => {
   return `<a class="row" href="#${id}"><i class="slot"></i>${pic(m)}<h3>${p.title}</h3><span>${p.line}</span><em>${tagText(p)}</em></a>`;
 };
 const foot = `<footer class="foot"><p>I like to make things that move, glow, or respond.</p>
-  <div><a href="#about">About me</a><a href="${GITHUB}">GitHub</a></div></footer>`;
+  <div><a href="mailto:${EMAIL}">${EMAIL}</a><a href="#about">About me</a><a href="${GITHUB}">GitHub</a></div></footer>`;
 
 const workView = f => {
   const ids = f.order || FEATURED, rest = f.order ? [] : Object.keys(PROJECTS).filter(id => !FEATURED.includes(id));
@@ -55,20 +55,20 @@ const projectView = (id, f) => {
   const facts = [p.year && ['Year', p.year], ['My role', p.role], p.team && ['With', p.team], ['Context', p.context], ['Status', p.status]].filter(Boolean);
   return `<article class="project"><a class="back" href="#${f.id}">← ${f.order ? f.name : 'All projects'}</a>
     <h1>${p.title}</h1><p class="lede">${p.line}</p>
-    <figure class="hero"><div class="media" style="view-transition-name:p-${id}">${show(p.cover, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+    <figure class="hero"><div class="media" style="view-transition-name:p-${id}">${show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
       ${p.links ? `<div class="links"><dt>Links</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : ''}</dl>
     ${p.parts.map(s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${(s.figs || []).map(figure).join('')}</section>`).join('')}
     </article><a class="next" href="#${next}"><span>Next project</span><strong>${PROJECTS[next].title}</strong></a>`;
 };
 
+const entry = ([when, what, where, text]) => `<li><span>${when}</span><div><h3>${what}</h3>${where ? `<p>${where}</p>` : ''}${text ? `<p class="soft">${text}</p>` : ''}</div></li>`;
 const aboutView = () => `<section class="about"><h1>Hello, I am Zekai Wang.</h1>
-  <div class="words"><p>I design and build things that move, glow, or respond. I care about interaction where the body becomes the interface, mostly for games and entertainment.</p>
-    <p>My work sits between product design and interface design. I sketch, model, print, solder and code, because an idea about touch or motion is hard to judge until someone can hold it.</p>
-    <h2>Education</h2><dl><dt>NYU</dt><dd>Master’s, Interactive Telecommunications Program (ITP)</dd><dt>XJTLU</dt><dd>BEng Industrial Design with Honours, Xi’an Jiaotong-Liverpool University and University of Liverpool</dd></dl>
-    <h2>What I work with</h2><p>Industrial design, interaction design, hardware prototyping, embedded electronics and tangible interfaces.</p>
-    <h2>Find me</h2><p class="contact"><a href="${GITHUB}">GitHub</a></p></div>
-  ${pic({ img: 'about' }, 'Portrait of Zekai Wang in a black bucket hat')}</section>`;
+  <div class="words"><p>${ABOUT.intro.join('</p><p>')}</p>
+    <p class="contact"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${GITHUB}">GitHub</a></p>
+    <p class="contact">Résumé in Chinese (PDF)<br>${ABOUT.resumes.map(([t, u]) => `<a href="${u}">${t}</a>`).join('<br>')}</p></div>
+  ${pic({ img: 'about' }, 'Portrait of Zekai Wang in a black bucket hat')}</section>
+  <div class="cv">${ABOUT.lists.map(([h, items]) => `<section><h2>${h}</h2><ul>${items.map(entry).join('')}</ul></section>`).join('')}</div>${foot}`;
 
 /* ───────── Behaviour of a view ───────── */
 const seen = new IntersectionObserver(list => {

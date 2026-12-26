@@ -1,6 +1,6 @@
 # Portfolio
 
-Zekai Wang's portfolio: a physics-driven cover, a filterable project page, twelve project pages and an about page.
+Zekai Wang's portfolio: a physics-driven cover, a filterable project page, thirteen project pages and an about page.
 
 No build step. Serve the folder and open it:
 
@@ -15,7 +15,8 @@ python3 -m http.server 8000
 | To change | Edit |
 | --- | --- |
 | Project text, pictures, tags, order | `js/projects.js` |
-| About page and footer | `aboutView` and `foot` in `js/app.js` |
+| About page, email, résumés | `js/about.js` |
+| Footer | `foot` in `js/app.js` |
 | Colours, type, layout | `css/site.css` |
 | Cover animation (gravity, bounce, trail, timing) | constants at the top of `js/cover.js` |
 | Dot-to-page transition | `enter` and `leave` in `js/app.js` |
