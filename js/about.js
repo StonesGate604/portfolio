@@ -3,13 +3,13 @@
 export const EMAIL = 'wzk2471790555@outlook.com';
 export const GITHUB = 'https://github.com/StonesGate604';
 
-/* Home page. The orange dot is placed right after the last word of the statement. */
+/* Home page. Shown in the left column. */
 export const HOME = {
   who: 'Zekai Wang, industrial and interaction designer',
   statement: 'I design objects, interfaces, and what happens between them',
   facts: [
     ['Now', 'Master’s student at NYU’s Interactive Telecommunications Program, until May 2027'],
-    ['Before', 'Industrial design at XJTLU, then BENWU STUDIO and 观点跃迁 in Shanghai'],
+    ['Before', 'Industrial design at XJTLU, then BENWU STUDIO and Stack Anyway in Shanghai'],
     ['Shown at', 'SaloneSatellite in Milan, 2024, and Wonderville in New York, 2026'],
   ],
 };
@@ -25,7 +25,7 @@ export const ABOUT = {
   ],
   lists: [
     ['Experience', [
-      ['Jun to Aug 2026', 'Creative technologist intern', '观点跃迁, Shanghai', 'Joined user interviews with makers about AI agents and proposed interaction improvements. Worked on circuit design, PCB prototyping and microcontroller debugging, and helped take example maker projects from concept to physical prototype.'],
+      ['Jun to Aug 2026', 'Creative technologist intern', 'Stack Anyway, Shanghai', 'Joined user interviews with makers about AI agents and proposed interaction improvements. Worked on circuit design, PCB prototyping and microcontroller debugging, and helped take example maker projects from concept to physical prototype.'],
       ['Aug to Dec 2024', 'Designer, full time', 'BENWU STUDIO, Shanghai', 'Worked on window displays for an international luxury brand’s Spring 2025 collection in stores across China, from concept to 3D design in Rhino.'],
       ['Jun to Aug 2024', 'Research assistant', 'Xi’an Jiaotong-Liverpool University, Suzhou', 'Built a physical controller and a Unity prototype for research on VR rehabilitation games, and supported user tests and the analysis of visual and haptic feedback.'],
       ['Mar 2024', 'Exhibition design assistant', 'Xi’an Jiaotong-Liverpool University, Guangzhou', 'Helped plan, design and set up the university’s stand at the China International Furniture Fair.'],

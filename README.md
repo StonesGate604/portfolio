@@ -1,6 +1,6 @@
 # Portfolio
 
-Zekai Wang's portfolio: a physics-driven cover, a home page, a filterable project page, thirteen project pages and an about page.
+Zekai Wang's portfolio: a physics-driven cover, a filterable index, thirteen project pages, an archive that lists every work, and an about page. The left column stays in place while the right one scrolls.
 
 No build step. Serve the folder and open it:
 
@@ -15,6 +15,7 @@ python3 -m http.server 8000
 | To change | Edit |
 | --- | --- |
 | Project text, pictures, tags, order | `js/projects.js` |
+| Archive: smaller works, list labels, filters | `js/archive.js` |
 | Home introduction, About page, email, résumés | `js/about.js` |
 | Footer | `foot` in `js/app.js` |
 | Colours, type, layout | `css/site.css` |
@@ -26,9 +27,11 @@ When you add a picture to `assets/img`, also add its width and height to `js/siz
 ## Links
 
 - `/` cover, then the site
-- `/#home` home page
-- `/#work`, `/#uiux`, `/#industrial`, `/#installation` filtered projects, skipping the cover (`/uiux/` and `/industrial/` also work)
+- `/#home` introduction, selected projects, a few works from the archive
+- `/#projects` all projects
+- `/#uiux`, `/#industrial`, `/#installation` filtered index, skipping the cover (`/uiux/` and `/industrial/` also work)
 - `/#tabletop-os`, `/#robocam`, ... one project
+- `/#archive` the full list; `/#archive/rain`, ... one work
 - `/#about`
 
 ## Libraries

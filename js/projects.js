@@ -1,25 +1,26 @@
 /* All site content. To change a project, edit it here.
    tags     uiux | industrial | installation (a project can have several)
-   cover    { img } or { video, img } ; fit:true shows a cut-out whole on grey ; pos sets the crop
-   second   picture that fades in when the card is hovered
+   cut      cover on the index: one object cut out on the plain page, no scene
+   cover    first picture on the project page, also fades in on the index when the card is hovered:
+            { img } or { video, img } ; fit:true shows a cut-out whole on grey ; pos sets the crop
+   second   use this picture on hover instead of the cover
    parts    { h, p:[...], figs:[...], layout:'side'|'two' }
    A figure is { img | video, cap, alt, fit } ; img names are files in assets/img without .webp */
 
 export const FILTERS = [
-  { id: 'work', name: 'All' },
-  { id: 'uiux', name: 'UI/UX', about: 'Tools and interfaces, many of them for working with AI', order: ['stack-anyway', 'co-stroke', 'tabletop-os', 'game-controller-panel', 'realinker'] },
-  { id: 'industrial', name: 'Industrial', about: 'Products and controllers, from sketch to working prototype', order: ['robocam', 'tabletop-os', 'fall', 'candle-holder', 'reverse-slingshot', 'realinker', 'containight'] },
-  { id: 'installation', name: 'Installation', about: 'Machines set in motion by the people around them', order: ['fall', 'waterfall', 'dont-be-too-close', 'sustainable-memory'] },
+  { id: 'projects', name: 'All' },
+  { id: 'uiux', name: 'UI/UX', order: ['stack-anyway', 'co-stroke', 'tabletop-os', 'game-controller-panel', 'realinker'] },
+  { id: 'industrial', name: 'Industrial', order: ['robocam', 'tabletop-os', 'fall', 'candle-holder', 'reverse-slingshot', 'realinker', 'containight'] },
+  { id: 'installation', name: 'Installation', order: ['fall', 'waterfall', 'dont-be-too-close', 'sustainable-memory'] },
 ];
 export const TAGS = { uiux: 'UI/UX', industrial: 'Industrial', installation: 'Installation' };
 export const FEATURED = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'realinker'];
-export const HOME_PROJECTS = ['tabletop-os', 'robocam', 'stack-anyway'];
 
 export const PROJECTS = {
   'tabletop-os': {
     title: 'Tabletop OS', year: '2026, ongoing', tags: ['uiux', 'industrial'],
     line: 'A board game table that sees the pieces, lights the way, and moves them itself.',
-    cover: { img: 'tabletop-1' }, second: { img: 'tabletop-2' },
+    cut: 'cover-tabletop', cover: { img: 'tabletop-1' },
     alt: 'A hand lifts a miniature from a glowing cyan pattern on a translucent table',
     role: 'Solo: concept, interaction, hardware, software', context: 'Master’s thesis, NYU ITP', status: 'Working prototype, in progress',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/Tabletop-OS']],
@@ -36,9 +37,9 @@ export const PROJECTS = {
   'stack-anyway': {
     title: 'Stack Anyway', year: '2026', tags: ['uiux'],
     line: 'An AI workbench that takes a hardware idea from sketch to parts to handover.',
-    cover: { img: 'stack-1' }, second: { img: 'stack-4' },
+    cut: 'cover-stack', cover: { img: 'stack-1' },
     alt: 'Software workbench with an orange robot camera model and an AI chat panel',
-    role: 'Solo: concept, UX, UI, front-end with AI assistance', context: 'Personal project', status: 'Interactive concept prototype',
+    role: 'Concept, UX, UI, front-end with AI assistance', context: 'Internship at Stack Anyway, Shanghai', status: 'Interactive concept prototype',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/StackAnyway']],
     parts: [
       { h: 'One place for a messy process', p: ['Making a small hardware product means jumping between sketches, CAD, electronics and supplier quotes. Interviews with makers and an analysis of how they work led to one project with three spaces: a whiteboard to think, a workbench to build, and a handover to get it made.'], figs: [{ img: 'stack-3', cap: 'Whiteboard: the conversation becomes a product definition and a storyboard.', alt: 'Whiteboard with a RoboCam drawing, requirements and a five-step storyboard beside an AI chat' }] },
@@ -51,7 +52,7 @@ export const PROJECTS = {
   robocam: {
     title: 'RoboCam', year: '2026', tags: ['industrial'],
     line: 'A webcam with a face, so an AI agent can look at you, nod, and ask.',
-    cover: { video: 'robocam', img: 'robocam-poster' },
+    cut: 'cover-robocam', cover: { video: 'robocam', img: 'robocam-poster' },
     alt: 'A yellow robot camera with glowing eyes blinks',
     role: 'Industrial design, hardware prototyping, PCB', team: 'Xiangpeng Yu (software), Kangqi Xu (hardware prototyping)', context: 'Prototyping Electronic Devices, NYU ITP', status: 'Working prototype; final enclosure in CAD',
     heroCap: 'Working prototype. The face is an LED matrix.',
@@ -65,7 +66,7 @@ export const PROJECTS = {
   'co-stroke': {
     title: 'co-Stroke', year: '2026', tags: ['uiux'],
     line: 'Drawing with an AI, one stroke at a time, on a canvas that remembers.',
-    cover: { img: 'costroke-1', pos: '14% 50%' },
+    cut: 'cover-costroke', cover: { img: 'costroke-1', pos: '14% 50%' },
     alt: 'Drawing software with a simple line drawing of a house on a white canvas',
     role: 'Interaction design, UI, front-end', context: 'NYU ITP', status: 'Interactive prototype',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/co-Stroke']],
@@ -79,7 +80,7 @@ export const PROJECTS = {
   fall: {
     title: 'F’all', year: '2026', tags: ['industrial', 'installation'],
     line: 'A four-player arcade cabinet with a different physical controller on every side.',
-    cover: { img: 'fall-1' }, second: { img: 'fall-2' },
+    cut: 'cover-fall', cover: { img: 'fall-1' },
     alt: 'A wooden four-player arcade cabinet in a workshop',
     role: 'Four controllers, cabinet CAD, part of the art', team: 'Brian (cabinet fabrication), Chuan (sensors, early code), Guy (game development)', context: 'New Arcade, NYU ITP', status: 'Built and shown at Wonderville, New York',
     heroCap: 'The finished cabinet in the workshop.',
@@ -91,7 +92,7 @@ export const PROJECTS = {
   realinker: {
     title: 'Realinker', year: '2024', tags: ['uiux', 'industrial'],
     line: 'Build a tool from real parts, and it becomes that tool in mixed reality.',
-    cover: { img: 'realinker-1' }, second: { img: 'realinker-3' },
+    cut: 'cover-realinker', cover: { img: 'realinker-1' },
     alt: 'White and orange cylindrical controller parts standing in sunlight',
     role: 'Solo: concept, interaction, industrial design', context: 'Final year project, XJTLU', status: 'Design project',
     parts: [
@@ -103,7 +104,7 @@ export const PROJECTS = {
   'game-controller-panel': {
     title: 'Game Controller Panel', year: '2023', tags: ['uiux'],
     line: 'A car armrest panel that lifts out and turns into a gamepad.',
-    cover: { img: 'panel-1', fit: true }, second: { img: 'panel-storyboard' },
+    cut: 'cover-panel', cover: { img: 'panel-1', fit: true }, second: { img: 'panel-storyboard' },
     alt: 'Drawing of a white panel with a round knob and a touch area',
     role: 'Interaction design, prototyping', context: 'Interaction design course, XJTLU', status: 'Prototype, user tested',
     parts: [
@@ -114,7 +115,7 @@ export const PROJECTS = {
   'reverse-slingshot': {
     title: 'Reverse Slingshot', year: '', tags: ['industrial'],
     line: 'A VR controller that kicks back, using an electromagnet.',
-    cover: { img: 'recoil-1' }, second: { img: 'recoil-3' },
+    cut: 'cover-recoil', cover: { img: 'recoil-1' },
     alt: 'Close view of a grey controller with a red electromagnet housing',
     role: 'Industrial design, prototyping', context: 'Independent project', status: 'Three functional prototypes and a final render',
     parts: [
@@ -125,7 +126,7 @@ export const PROJECTS = {
   containight: {
     title: 'CONTAINIGHT', year: '2023', tags: ['industrial'],
     line: 'A lamp made of capsules, for people who collect small things.',
-    cover: { img: 'containight-3' }, second: { img: 'containight-2' },
+    cut: 'cover-containight', cover: { img: 'containight-3' },
     alt: 'Red and clear capsule lamp modules',
     role: 'Industrial design', context: 'University and industry brief with lighting brand OUI', status: 'Design concept; shown at SaloneSatellite, Milan, 2024',
     links: [['XJTLU on the exhibition', 'https://www.xjtlu.edu.cn/en/news/2024/05/university-exhibits-interactive-lighting-ideas-at-milan-design-week']],
@@ -137,7 +138,7 @@ export const PROJECTS = {
   'candle-holder': {
     title: 'SAN Candle Holder', year: '2023', tags: ['industrial'],
     line: 'An aluminium candle holder whose faces weep as the wax melts.',
-    cover: { img: 'candle-1' }, second: { img: 'candle-3' }, heroFit: true,
+    cut: 'cover-candle', cover: { img: 'candle-1' }, heroFit: true,
     alt: 'A square metal candle holder with a tentacled face, red wax running from its eyes',
     role: 'Design and fabrication', context: 'Design for Manufacturing, XJTLU', status: 'Made in metal',
     parts: [
@@ -150,7 +151,7 @@ export const PROJECTS = {
   waterfall: {
     title: 'Waterfall Automaton', year: '2026', tags: ['installation'],
     line: 'Turn a crank, and a poem’s waterfall begins to fall.',
-    cover: { video: 'waterfall', img: 'waterfall-poster' },
+    cut: 'cover-waterfall', cover: { video: 'waterfall', img: 'waterfall-poster' },
     alt: 'Hands turn a crank and white blocks slide in and out in a wave',
     role: 'Solo: concept, mechanism, fabrication', context: 'NYU ITP', status: 'Mechanism prototype',
     heroCap: '3D-printed test of the mechanism.',
@@ -161,7 +162,7 @@ export const PROJECTS = {
   'dont-be-too-close': {
     title: 'Don’t Be Too Close', year: '2025', tags: ['installation'],
     line: 'A shy robotic arm that peeks at you, and hides when you come near.',
-    cover: { video: 'arm', img: 'arm-poster' },
+    cut: 'cover-shy', cover: { video: 'arm', img: 'arm-poster' },
     alt: 'A robotic arm on a frame curls up while transparent shells close around it',
     role: 'Concept, planning, fabrication, mechanical and hardware', team: 'Lingwu (code)', context: 'NYU ITP', status: 'Working installation',
     parts: [
@@ -172,7 +173,7 @@ export const PROJECTS = {
   'sustainable-memory': {
     title: 'Sustainable Memory', year: '2023', tags: ['installation'],
     line: 'A device that recognises the objects you show it.',
-    cover: { img: 'memory-2', fit: true }, second: { img: 'memory-1' },
+    cut: 'cover-memory', cover: { img: 'memory-2', fit: true }, second: { img: 'memory-1' },
     alt: 'A yellow layered device on a tall tripod',
     role: 'Device making, code except object recognition', team: 'Yajing Chen, Runze Xiong, Siting Chen', context: 'Group project, XJTLU', status: 'Working prototype',
     parts: [
