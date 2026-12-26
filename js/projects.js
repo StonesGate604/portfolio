@@ -64,7 +64,7 @@ export const PROJECTS = {
     ],
   },
   'co-stroke': {
-    title: 'co-Stroke', year: '2026', tags: ['uiux'],
+    title: 'co-Stroke', year: '2026', tags: ['uiux'], icon: 'icon-costroke',
     line: 'Drawing with an AI, one stroke at a time, on a canvas that remembers.',
     cut: 'cover-costroke', cover: { img: 'costroke-1', pos: '14% 50%' },
     alt: 'Drawing software with a simple line drawing of a house on a white canvas',

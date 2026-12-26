@@ -20,6 +20,13 @@ const clip = (m, alt, controls) => {
 };
 const show = (m, alt, controls) => m.video ? clip(m, alt, controls) : pic(m, alt);
 
+/* Browser tab icon: a project can bring its own, every other page uses the site's.
+   The link is replaced, because some browsers ignore a changed href. */
+const tabIcon = (file = 'icon') => {
+  const old = document.querySelector('link[rel=icon]'), href = `assets/${file}.svg`;
+  if (old.getAttribute('href') === href) return;
+  const link = old.cloneNode(); link.href = href; old.replaceWith(link);
+};
 /* Index cover: a cut-out on the plain page. The real picture fades in on hover. */
 const media = (cut, real, alt, name = '') =>
   `<div class="media cut"${name ? ` style="view-transition-name:p-${name}"` : ''}>${pic({ img: cut }, alt)}<div class="second" aria-hidden="true">${show(real, '')}</div></div>`;
@@ -208,6 +215,7 @@ const route = async first => {
   if (was) scrolls[was] = route.y;
   if (!id) {
     document.title = 'Zekai Wang';
+    tabIcon();
     if (first || still.matches) { root.classList.remove('inside'); finish(); openCover(first === true); } else leave();
     return;
   }
@@ -218,6 +226,7 @@ const route = async first => {
   else if (single && !from) from = inArchive ? ['archive', 'Archive'] : ['projects', 'All projects'];
   const name = id === 'home' ? '' : f ? f.order ? `${f.name} projects` : 'Projects' : inArchive ? WORKS[item]?.title || 'Archive' : id === 'about' ? 'About' : PROJECTS[id].title.replace('’', "'");
   document.title = name ? `${name} | Zekai Wang` : 'Zekai Wang';
+  tabIcon(PROJECTS[id]?.icon);
   const draw = () => {
     [info.innerHTML, view.innerHTML] = id === 'home' ? homeView() : f ? projectsView(f) : inArchive ? (WORKS[item] ? workView(item) : archiveView()) : id === 'about' ? aboutView() : projectView(id, filter);
     const here = inArchive ? 'archive' : id === 'about' || id === 'home' ? id : 'projects';
