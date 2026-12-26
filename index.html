@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zekai Wang</title>
+<meta name="claude:search" content="Portfolio of Zekai Wang: UI/UX, industrial design and interactive installations. An animated cover opens into a filterable project page with twelve project case studies and an about page.">
+<meta name="description" content="Zekai Wang makes things that move, glow, or respond. UI/UX, industrial design and interactive installations.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/cover.css">
+<link rel="stylesheet" href="css/site.css">
+<script>if(location.hash.length>1)document.documentElement.classList.add('inside')</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div class="page wait" id="page">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <nav id="nav" aria-label="Cover"><a href="#work">Projects</a><a href="#about">About me</a></nav>
+  <div class="stage" id="main">
+    <button class="box" id="box" aria-label="Replay the intro">
+      <svg viewBox="0 -33.74 116.87 131.13" aria-hidden="true">
+        <defs>
+          <g id="dot"><circle r="5.5" fill="#e05b32"/><circle r="4.5" fill="#e87330"/><circle r="3" fill="#f69922"/><circle r="2" fill="#ffe7cb"/></g>
+        </defs>
+        <polygon points="-28,62.4 13.5,41.9 58.5,97.4 34,95.4" fill="#b5b5b5"/>
+        <g class="b">
+          <path fill="#d0633e" d="M0 0L58.44 -33.74V30.14L0 63.88ZM116.87 0L58.44 -33.74V30.14L116.87 63.88Z"/><path fill="#d97941" d="M0 0L58.44 -33.74V22.54L0 56.28ZM116.87 0L58.44 -33.74V22.54L116.87 56.28Z"/><path fill="#e99d41" d="M0 0L58.44 -33.74V6.42L0 40.16ZM116.87 0L58.44 -33.74V6.42L116.87 40.16Z"/><path fill="#f3b15c" d="M0 0L58.44 -33.74V-8.47L0 25.27ZM116.87 0L58.44 -33.74V-8.47L116.87 25.27Z"/>
+          <polygon points="0,0 58.44,-33.74 118.54,-24.92 60.1,8.82" fill="#151515"/><polygon points="60.1,8.82 118.54,-24.92 120.2,-16.87 61.76,16.87" fill="#000"/>
+        </g>
+        <g class="b">
+          <path d="M0 0L58.44 33.74V97.39L0 63.65ZM58.44 33.74L116.87 0V63.65L58.44 97.39Z"/>
+          <path d="M58.2 33.9V97.2" stroke="#000"/>
+          <g transform="matrix(.866 -.5 0 1 64.4 34.75)">
+            <path d="M0 55.54V0H18.4V27.02L41.07 0L55.12 11.79L18.4 55.54Z" fill="#fff"/>
+            <g transform="translate(45.66 46.01)"><circle r="9.45" fill="#e05b32"/><circle r="7.67" fill="#e87330"/><circle r="5.61" fill="#f69922"/><circle r="3.74" fill="#ffad49"/></g>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <div class="txt">
+      <h1 id="h1" aria-label="Hi! I’m Zekai Wang"><span aria-hidden="true">H<span class="i" id="i">ı<span class="idot" id="idot"><svg viewBox="-5.5 -5.5 11 11"><use href="#dot"/></svg></span></span> ! I’m Zekai Wang</span></h1>
+      <p id="p">I like to make things that move, glow, or respond.<br>I believe interaction is a kind of dialogue — between humans, materials, and machines.</p>
+    </div>
+  </div>
+  <button class="go" id="go" aria-label="Check it out: enter the site"><span>check it out !</span><svg class="breath" viewBox="-5.5 -5.5 11 11" aria-hidden="true"><defs><radialGradient id="glow"><stop offset=".45" stop-color="#f69922" stop-opacity=".75"/><stop offset="1" stop-color="#f69922" stop-opacity="0"/></radialGradient></defs><circle class="halo" r="9.5" fill="url(#glow)"/><circle r="5.5" fill="#e05b32"/><circle r="4.5" fill="#e87330"/><circle r="3" fill="#f69922"/><circle r="2" fill="#ffe7cb"/></svg></button>
+</div>
+<div class="flood" id="flood" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="site" id="site">
+  <header class="top"><a class="logo" href="#" aria-label="Zekai Wang, back to the cover"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M0 55.54V0H18.4V27.02L41.07 0L55.12 11.79L18.4 55.54Z"/><g transform="translate(45.66 46.01)"><circle r="9.45" fill="#e05b32"/><circle r="7.67" fill="#e87330"/><circle r="5.61" fill="#f69922"/><circle r="3.74" fill="#ffad49"/></g></svg></a>
+    <nav aria-label="Main"><a href="#work" data-nav="work">Projects</a><a href="#about" data-nav="about">About me</a></nav></header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<noscript><p style="padding:24px">This portfolio needs JavaScript to show its projects.</p></noscript>
+</body>
+</html>

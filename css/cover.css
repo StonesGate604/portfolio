@@ -1,0 +1,46 @@
+/* Cover. --u is one Figma pixel; the desktop frame is 1440 wide */
+.page{--u:clamp(.85px,100vw/1440,1.5px);position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;overflow:hidden auto;background:#f8f8f8;line-height:1.36;letter-spacing:-.35px}
+.inside .page{display:none}
+.page nav{position:relative;z-index:5;display:flex;justify-content:flex-end;gap:calc(48*var(--u));padding:28px 28px 0;font-size:clamp(16px,21*var(--u),26px);font-weight:600}
+.page nav a{color:inherit;text-decoration:none}
+.page nav a:hover{color:#b8431d}
+.stage{position:relative;z-index:4;flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:calc(95*var(--u));padding:24px}
+.box{flex:none;position:relative;z-index:2;width:calc(117*var(--u));aspect-ratio:116.87/131.13;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.txt{width:calc(549*var(--u))}
+.txt h1{margin:0;font-size:calc(60*var(--u));line-height:1.362;font-weight:600;letter-spacing:-.35px;white-space:nowrap;will-change:transform}
+.c{display:inline-block;white-space:pre;transform-origin:50% 80%}
+.i{display:inline-block;position:relative;transform-origin:50% 80%}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.three .box svg{display:none}
+.wait nav,.wait .stage,.wait .go{visibility:hidden}
+.idot{position:absolute;left:50%;top:.385em;width:.18em;height:.18em;margin:-.09em 0 0 -.09em}
+.idot svg,.go svg{display:block;width:100%;height:100%}
+.txt p{margin:0;color:#424242;font-size:max(15px,17*var(--u))}
+.go{position:relative;z-index:5;align-self:center;margin:0 0 clamp(60px,11vh,120px);padding:12px 24px 24px;border:0;background:none;color:#000;font:inherit;font-size:clamp(18px,21*var(--u),26px);letter-spacing:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.go svg{width:36px;height:36px;margin:12px auto 0;overflow:visible;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.go:hover svg{transform:scale(1.25)}
+.go:active svg{transform:scale(.85)}
+/* breathing: in and out over --breath; the core leads, the rings and the halo follow */
+.breath{--breath:3.6s}
+.breath circle{animation:breathe var(--breath) ease-in-out infinite;--to:1.14}
+.breath circle:nth-of-type(4){animation-delay:-.08s;--to:1.2}
+.breath circle:nth-of-type(5){animation-delay:-.16s;--to:1.35}
+.breath .halo{animation-name:halo}
+@keyframes breathe{0%,100%{transform:scale(1)}45%,55%{transform:scale(var(--to))}}
+@keyframes halo{0%,100%{transform:scale(.6);opacity:0}45%,55%{transform:scale(1);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.breath circle{animation:none}.breath .halo{opacity:0}}
+@media(max-width:899px){
+  .page{--u:clamp(.8px,100vw/430,1.25px)}
+  .page nav{gap:20px;padding:22px 22px 0;font-size:16px}
+  .stage{flex-direction:column;gap:calc(50*var(--u));padding-top:90px}
+  .txt{width:calc(312*var(--u))}
+  .txt h1{font-size:calc(34.5*var(--u))}
+  .txt p{font-size:max(15px,16.5*var(--u))}
+}
+
+/* The dot floods the screen in four rings, then the site opens from the same point */
+.flood{position:fixed;inset:0;z-index:2;display:none;pointer-events:none}
+.flood i{position:absolute;inset:0;clip-path:circle(0 at 50% 90%)}
+.flood i:nth-child(1){background:#e05b32}.flood i:nth-child(2){background:#e87330}
+.flood i:nth-child(3){background:#f69922}.flood i:nth-child(4){background:#ffad49}
