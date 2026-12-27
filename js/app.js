@@ -1,13 +1,16 @@
-import { FILTERS, TAGS, FEATURED, PROJECTS } from './projects.js';
-import { WORKS, KINDS, PROJECT_ROWS, ARCHIVE_HOME, ARCHIVE_INTRO } from './archive.js';
-import { EMAIL, GITHUB, HOME, ABOUT } from './about.js';
+import { SHOWN } from './projects.js';
+import { EMAIL, GITHUB } from './about.js';
+import { TEXT, firstLang, keepLang } from './lang.js';
+import { sentence, playSentence } from './home.js';
 import SIZES from './sizes.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const root = document.documentElement, page = $('#page'), site = $('#site'), view = $('#view'), info = $('#info'), flood = $('#flood');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const img = n => `assets/img/${n}.webp`;
-const tagText = p => p.tags.map(t => TAGS[t]).join(', ');
+
+/* ───────── Language ───────── */
+let lang = firstLang(), { UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIVE_INTRO, HOME, ABOUT } = TEXT[lang];
 
 /* ───────── Views ───────── */
 const pic = (m, alt = '', extra = '') => {
@@ -16,7 +19,7 @@ const pic = (m, alt = '', extra = '') => {
 };
 const clip = (m, alt, controls) => {
   const [w, h] = SIZES[m.img];
-  return `<video src="assets/video/${m.video}.mp4" poster="${img(m.img)}" width="${w}" height="${h}" muted loop playsinline preload="${controls ? 'metadata' : 'none'}"${controls ? ` aria-label="${alt}" controls` : ''}></video>`;
+  return `<video src="assets/video/${m.video}.mp4" poster="${img(m.img)}" width="${w}" height="${h}" muted loop playsinline preload="${controls ? 'metadata' : 'none'}"${m.ground ? ` style="object-fit:contain;background:${m.ground}"` : ''}${controls ? ` aria-label="${alt}" ${m.bare ? 'data-bare role="button" tabindex="0"' : 'controls'}` : ''}></video>`;
 };
 const show = (m, alt, controls) => m.video ? clip(m, alt, controls) : pic(m, alt);
 
@@ -27,96 +30,104 @@ const tabIcon = (file = 'icon') => {
   if (old.getAttribute('href') === href) return;
   const link = old.cloneNode(); link.href = href; old.replaceWith(link);
 };
-/* Index cover: a cut-out on the plain page. The real picture fades in on hover. */
-const media = (cut, real, alt, name = '') =>
-  `<div class="media cut"${name ? ` style="view-transition-name:p-${name}"` : ''}>${pic({ img: cut }, alt)}<div class="second" aria-hidden="true">${show(real, '')}</div></div>`;
-const projectMedia = id => { const p = PROJECTS[id]; return media(p.cut, p.second || p.cover, p.title, id); };
-const workMedia = id => { const p = WORKS[id]; return media(p.cut, p.figs[0], p.title, id); };
-const card = id => {
+/* Index cover: a cut-out on the plain page; `bleed` lets the drawing run to the card's edges. The real picture fades in on hover, or the drawing itself moves (`live`). */
+const media = (cut, real, alt, name = '', live, bleed) =>
+  `<div class="media cut${bleed ? ' bleed' : ''}"${live ? ` data-live="${live}"` : ''}${name ? ` style="view-transition-name:p-${name}"` : ''}>${pic({ img: cut }, alt)}${live ? '' : `<div class="second" aria-hidden="true">${show(real, '')}</div>`}</div>`;
+const projectMedia = id => { const p = PROJECTS[id]; return media(p.cut, p.second || p.cover, p.title, id, p.live, p.bleed); };
+const card = (id, now) => {
   const p = PROJECTS[id];
   return `<a class="card" href="#${id}">${projectMedia(id)}
-    <div class="cap"><i class="slot"></i><h3>${p.title}</h3><p>${p.line}</p></div></a>`;
+    <div class="cap"><i class="slot"></i><h3>${p.title}</h3><p>${p.line}</p><div class="tags">${p.tags.map(t => `<span${t === now ? ' class="on"' : ''}>${TAGS[t].name}</span>`).join('')}</div></div></a>`;
 };
-const thumb = (href, title, inside) => `<a class="card" href="#${href}">${inside}<div class="cap"><i class="slot"></i><h3>${title}</h3></div></a>`;
-const workThumb = id => thumb(`archive/${id}`, WORKS[id].title, workMedia(id));
-const group = (title, note, grid, items) => `<section class="group"><h2>${title}</h2>${note ? `<p class="soft">${note}</p>` : ''}<div class="grid ${grid}">${items.join('')}</div></section>`;
 const facts = (list, more = '') => `<dl class="facts">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}${more}</dl>`;
-const foot = `<footer class="foot"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${GITHUB}">GitHub</a><a href="#" data-cover>Replay the intro</a></footer>`;
+const foot = () => `<footer class="foot"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${GITHUB}">GitHub</a><a href="#" data-cover>${UI.replay}</a></footer>`;
 
 /* The list the visitor came from, for the link at the top of a project or work */
 let from;
-const backLink = () => `<a class="back" href="#${from[0]}">← ${from[1]}</a>`;
+const backLink = () => `<a class="back" href="#${from}">← ${from === 'archive' ? UI.archive : from === 'projects' ? UI.allProjects : TAGS[from].name}</a>`;
 
 /* Every view returns [left column, right column]. The left one stays in place while the right one scrolls. */
-const all = [...FEATURED, ...Object.keys(PROJECTS).filter(id => !FEATURED.includes(id))];
-const contact = `<div class="links"><dt>Contact</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>`;
-const homeView = () => [`<p class="who">${HOME.who}</p><h1 class="say">${HOME.statement}</h1>${facts(HOME.facts, contact)}`,
-  group('Selected projects', '', 'two', FEATURED.map(card)) + `<p class="more"><a href="#projects">See all ${all.length} projects</a></p>`
-  + group('From the archive', '', 'four', ARCHIVE_HOME.filter(id => WORKS[id]).map(workThumb)) + `<p class="more"><a href="#archive">View all ${rows.length} works</a></p>${foot}`];
+const archived = Object.keys(PROJECTS).filter(id => !SHOWN.includes(id)), all = [...SHOWN, ...archived];
+/* The buttons on the Projects page: all, then one for each tag in use */
+const FILTERS = [{ id: 'projects', list: SHOWN }, ...Object.entries(TAGS).map(([id, { lead }]) =>
+  ({ id, tag: id, list: SHOWN.filter(p => PROJECTS[p].tags.includes(id)).sort((a, b) => (b === lead) - (a === lead)) })).filter(f => f.list.length)];
+const contact = () => `<div class="links"><dt>${UI.contact}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>`;
+const homeView = () => [`<p class="who">${HOME.who}</p>${facts([], contact())}`,
+  `<div class="hello">${sentence(lang)}<p class="sub">${HOME.statement}</p>
+  <dl class="facts row3">${HOME.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}<div class="links"><dt>${UI.seeWork}</dt>${['uiux', 'industrial'].map(t => `<dd><a href="#${t}">${TAGS[t].name}</a></dd>`).join('')}</div></dl></div>${foot().replace(/<a href="mailto.*?<\/a>/, '')}`];
 
-const projectsView = f => [`<h1>Projects</h1><p class="lede">${HOME.who}</p>${facts([], contact)}`,
-  `<nav class="filters" aria-label="Filter projects">${FILTERS.map(g =>
-    `<a href="#${g.id}"${g === f ? ' aria-current="true"' : ''}>${g.name}<small>${(g.order || all).length}</small></a>`).join('')}</nav>
-  <div class="grid two">${(f.order || all).map(card).join('')}</div>${foot}`];
+const projectsView = f => [`<h1>${UI.projects}</h1><p class="lede">${HOME.who}</p>${facts([], contact())}`,
+  `<nav class="filters" aria-label="${UI.filterProjects}">${FILTERS.map(g =>
+    `<a href="#${g.id}"${g === f ? ' aria-current="true"' : ''}>${g.tag ? TAGS[g.tag].name : KINDS[0][1]}<small>${g.list.length}</small></a>`).join('')}</nav>
+  <div class="grid two">${f.list.map(id => card(id, f.tag)).join('')}</div>${foot()}`];
 
 /* Archive: projects and smaller works in one list, by year. Works without a certain year come last. */
-const rows = [...all.map(id => ({ id, href: id, ...PROJECTS[id], ...PROJECT_ROWS[id] })), ...Object.entries(WORKS).map(([id, w]) => ({ id, href: `archive/${id}`, ...w }))]
+const listAll = () => [...all.map(id => ({ id, href: id, ...PROJECTS[id], ...PROJECT_ROWS[id] })), ...Object.entries(WORKS).map(([id, w]) => ({ id, href: `archive/${id}`, ...w }))]
   .map(r => ({ ...r, y: parseInt(r.year) || 0 })).sort((a, b) => b.y - a.y);
+let rows = listAll();
 let kind = '';
 const listed = () => rows.filter(r => !kind || r.kinds.includes(kind));
 const rowsHTML = () => {
   const list = listed();
-  return list.map((r, i) => `<li><a class="row${i && r.y === list[i - 1].y ? '' : ' first'}" href="#${r.href}" data-id="${r.id}"><span class="year">${r.y || 'Undated'}</span><span class="mini">${pic({ img: r.cut })}</span><strong><i class="slot"></i><span>${r.title}</span></strong><span class="type">${r.type}</span></a></li>`).join('');
+  return list.map((r, i) => `<li><a class="row${i && r.y === list[i - 1].y ? '' : ' first'}" href="#${r.href}" data-id="${r.id}"><span class="year">${r.y || UI.undated}</span><span class="mini">${pic({ img: r.cut })}</span><strong><i class="slot"></i><span>${r.title}</span></strong><span class="type">${r.type}</span></a></li>`).join('');
 };
-const archiveView = () => [`<h1>Archive</h1><p class="lede">${ARCHIVE_INTRO}</p>`,
-  `<div class="filters" role="group" aria-label="Filter the archive">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${name}<small>${rows.filter(r => !k || r.kinds.includes(k)).length}</small></button>`).join('')}</div>
-  <div class="archive"><ol class="rows">${rowsHTML()}</ol><div class="peek" aria-hidden="true"><img alt=""></div></div>${foot}`];
+const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTRO}</p>`,
+  `<div class="filters" role="group" aria-label="${UI.filterArchive}">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${name}<small>${rows.filter(r => !k || r.kinds.includes(k)).length}</small></button>`).join('')}</div>
+  <div class="archive"><ol class="rows">${rowsHTML()}</ol><div class="peek" aria-hidden="true"><img alt=""></div></div>${foot()}`];
 
 const figure = f => `<figure>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
 const projectView = (id, f) => {
-  const p = PROJECTS[id], list = f.order?.includes(id) ? f.order : all;
+  const p = PROJECTS[id], list = f.list.includes(id) ? f.list : SHOWN.includes(id) ? SHOWN : archived;
   const next = list[(list.indexOf(id) + 1) % list.length];
-  const rows = [p.year && ['Year', p.year], ['My role', p.role], p.team && ['With', p.team], ['Type', tagText(p)], ['Context', p.context], ['Status', p.status]].filter(Boolean);
+  const rows = [p.year && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], [UI.context, p.context], [UI.status, p.status]].filter(Boolean);
   return [`${backLink()}
     <h1>${p.title}</h1><p class="lede">${p.line}</p>
-    ${facts(rows, p.links ? `<div class="links"><dt>Links</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
-  `<article><figure class="hero"><div class="media" style="view-transition-name:p-${id}">${show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+    ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
+  `<article><figure class="hero"><div class="media${p.cover.ground ? ' wide' : ''}" style="view-transition-name:p-${id}">${show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     ${p.parts.map(s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${(s.figs || []).map(figure).join('')}</section>`).join('')}
-    </article><a class="next" href="#${next}"><span>Next project</span><strong>${PROJECTS[next].title}</strong></a>${foot}`];
+    </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
 
 const workView = id => {
   const p = WORKS[id], list = listed().filter(r => WORKS[r.id]).map(r => r.id), next = list[(list.indexOf(id) + 1) % list.length];
-  const lines = [['Year', p.year || p.when], ...p.facts, p.course && ['Context', p.course]].filter(Boolean);
+  const lines = [[UI.year, p.year || p.when], ...p.facts, p.course && [UI.context, p.course]].filter(Boolean);
   return [`${backLink()}<h1>${p.title}</h1><p class="lede">${p.text}</p>
-    ${facts(lines, p.links ? `<div class="links"><dt>Links</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
+    ${facts(lines, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
   `<article class="work${p.small ? ' small' : ''}">${p.figs.map((f, i) => figure(f).replace('<figure>', i ? '<figure>' : `<figure style="view-transition-name:p-${id}">`)).join('')}</article>
-    <a class="next" href="#archive/${next}"><span>Next in the archive</span><strong>${WORKS[next].title}</strong></a>${foot}`];
+    <a class="next" href="#archive/${next}"><span>${UI.nextWork}</span><strong>${WORKS[next].title}</strong></a>${foot()}`];
 };
 
 const entry = ([when, what, where, text]) => `<li><span>${when}</span><div><h3>${what}</h3>${where ? `<p>${where}</p>` : ''}${text ? `<p class="soft">${text}</p>` : ''}</div></li>`;
-const aboutView = () => [`<h1>Hello, I am Zekai Wang.</h1>
+const aboutView = () => [`<h1>${UI.hello}</h1>
   <p class="contact"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${GITHUB}">GitHub</a></p>
-  <p class="contact">Résumé in Chinese (PDF)<br>${ABOUT.resumes.map(([t, u]) => `<a href="${u}">${t}</a>`).join('<br>')}</p>`,
-  `<section class="about">${pic({ img: 'about' }, 'Portrait of Zekai Wang in a black bucket hat')}<div class="words"><p>${ABOUT.intro.join('</p><p>')}</p></div></section>
-  <div class="cv">${ABOUT.lists.map(([h, items]) => `<section><h2>${h}</h2><ul>${items.map(entry).join('')}</ul></section>`).join('')}</div>${foot}`];
+  <p class="contact">${UI.resume}<br>${ABOUT.resumes.map(([t, u]) => `<a href="${u}">${t}</a>`).join('<br>')}</p>`,
+  `<section class="about">${pic({ img: 'about' }, UI.portrait)}<div class="words"><p>${ABOUT.intro.join('</p><p>')}</p></div></section>
+  <div class="cv">${ABOUT.lists.map(([h, items]) => `<section><h2>${h}</h2><ul>${items.map(entry).join('')}</ul></section>`).join('')}</div>${foot()}`];
 
 /* ───────── Behaviour of a view ───────── */
 const seen = new IntersectionObserver(list => {
-  for (const { target: v, isIntersecting: on } of list) on && !still.matches ? v.play().catch(() => {}) : v.pause();
+  for (const { target: v, isIntersecting: on } of list) on && !still.matches && !('held' in v.dataset) ? v.play().catch(() => {}) : v.pause();
 }, { threshold: .35 });
 
 /* The one orange dot. It rests beside the current menu item and visits whatever is hovered. */
 const spot = $('#spot'), ball = spot.firstElementChild;
-let target, timer;
+let target, timer, talk;
 const go = (slot, instant) => {
   target = slot;
   const b = slot.getBoundingClientRect();
   spot.classList.toggle('now', !!instant);
+  ball.style.setProperty('--d', slot.closest('.stop') ? `${slot.parentElement.offsetWidth}px` : '');
   spot.style.transform = `translateX(${b.left}px)`; ball.style.transform = `translateY(${b.top}px)`;
 };
-const rest = () => $('[data-nav][aria-current] .slot');
-const place = () => target?.isConnected && go(target, true);
+const rest = () => $('.stop .slot', view) || $('[data-nav][aria-current] .slot');
+const place = () => target?.isConnected && !talk?.busy() && go(target, true);
+const moveDot = (x, y) => { spot.classList.add('now'); spot.style.transform = `translateX(${x}px)`; ball.style.transform = `translateY(${y}px)`; };
+/* On the home page the dot is the full stop of the sentence, and plays with its words */
+const greet = () => {
+  talk?.end(); talk = null;
+  const line = $('.line', view); if (!line || still.matches) return;
+  talk = playSentence(line, { moveDot, home: () => go(rest()) }); talk.intro();
+};
 const visit = el => {
   if (!matchMedia('(hover: hover)').matches) return;
   const slot = $('.slot', el);
@@ -125,16 +136,38 @@ const visit = el => {
 };
 document.querySelectorAll('[data-nav]').forEach(visit);
 const wire = () => {
-  seen.disconnect(); clearTimeout(timer);
+  seen.disconnect(); near.disconnect(); clearTimeout(timer); greet();
   view.querySelectorAll('figure video').forEach(v => seen.observe(v));
+  // `bare`: no player bar; a click, Space or Enter stops and starts it, and a stopped one stays stopped
+  view.querySelectorAll('[data-bare]').forEach(v => {
+    const flip = () => { if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = ''; v.pause(); } };
+    v.addEventListener('click', flip);
+    v.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); flip(); });
+  });
   wireRows();
   for (const c of view.querySelectorAll('.card')) {
     visit(c);
+    if ($('[data-live]', c)) wireLive(c);
     const v = $('video', c); if (!v) continue;
     const play = () => { if (!still.matches) v.play().catch(() => {}); };
     c.addEventListener('pointerenter', play); c.addEventListener('focus', play);
     c.addEventListener('pointerleave', () => v.pause()); c.addEventListener('blur', () => v.pause());
   }
+};
+/* A cover that moves: its 3D model is fetched when the card comes near, so the first hover answers at once.
+   Without WebGL, or when motion is reduced, the still cover stays. */
+let recoil;
+const near = new IntersectionObserver(list => {
+  for (const { target, isIntersecting: on } of list) if (on) { near.unobserve(target); if (!still.matches && matchMedia('(hover: hover)').matches) loadRecoil(); }
+}, { rootMargin: '400px' });
+const loadRecoil = () => recoil ||= import('./recoil.js').then(m => m.createRecoil()).catch(e => { console.warn('still cover:', e); });
+const wireLive = c => {
+  const box = $('[data-live]', c); let over = false;
+  const on = async () => { over = true; if (still.matches) return; const r = await loadRecoil(); if (over && box.isConnected) r?.fire(box); };
+  const off = () => { over = false; recoil?.then(r => r?.release()); };
+  c.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') on(); }); c.addEventListener('pointerleave', off);
+  c.addEventListener('focus', () => { if (c.matches(':focus-visible')) on(); }); c.addEventListener('blur', off);
+  near.observe(c);
 };
 /* Archive list: the picture beside it follows the row under the pointer or in focus */
 const wireRows = () => {
@@ -202,37 +235,43 @@ const leave = async () => {
 };
 const finish = () => { page.style.display = flood.style.display = site.style.clipPath = ''; };
 
-/* ───────── Routes: #home #projects #uiux #industrial #installation #archive #archive/<work> #about #<project>; no hash = cover ───────── */
+/* ───────── Routes: #home #projects #<tag> #archive #archive/<work> #about #<project>; no hash = cover ───────── */
 let filter = FILTERS[0];
 const scrolls = {};
-const route = async first => {
+const route = async (first, again) => {
   const was = route.at; let id = decodeURIComponent(location.hash.slice(1));
   const [base, item] = id.split('/'), inArchive = base === 'archive';
-  if (inArchive && !WORKS[item]) id = base;
+  // Installations that are only in the Archive link to it with that filter on
+  if (id === 'archive-installation') { kind = 'installation'; try { history.replaceState(null, '', '#archive'); } catch {} id = 'archive'; if (route.at === id) route.at = ' '; }
+  else if (inArchive && !WORKS[item]) id = base;
   else if (id && !inArchive && id !== 'about' && id !== 'home' && !PROJECTS[id] && !FILTERS.some(f => f.id === id)) id = 'home';
-  if (!first && id === was) return;
+  if (!first && !again && id === was) return;
   route.at = id;
   if (was) scrolls[was] = route.y;
   if (!id) {
-    document.title = 'Zekai Wang';
+    document.title = UI.name;
+    if (again) return;
+    delete root.dataset.paper;
     tabIcon();
     if (first || still.matches) { root.classList.remove('inside'); finish(); openCover(first === true); } else leave();
     return;
   }
   const f = FILTERS.find(f => f.id === id), single = PROJECTS[id] || WORKS[item]; if (f) filter = f;
-  if (f) from = [f.id, f.order ? f.name : 'All projects'];
-  else if (id === 'home') { from = ['home', 'Home']; filter = FILTERS[0]; }
-  else if (id === 'archive') { from = ['archive', 'Archive']; filter = FILTERS[0]; }
-  else if (single && !from) from = inArchive ? ['archive', 'Archive'] : ['projects', 'All projects'];
-  const name = id === 'home' ? '' : f ? f.order ? `${f.name} projects` : 'Projects' : inArchive ? WORKS[item]?.title || 'Archive' : id === 'about' ? 'About' : PROJECTS[id].title.replace('’', "'");
-  document.title = name ? `${name} | Zekai Wang` : 'Zekai Wang';
+  if (f) from = f.id;
+  else if (id === 'home') { from = null; filter = FILTERS[0]; }
+  else if (id === 'archive') { from = 'archive'; filter = FILTERS[0]; }
+  else if (single && !from) from = inArchive || archived.includes(id) ? 'archive' : 'projects';
+  const name = id === 'home' ? '' : f ? f.tag ? UI.tagged(TAGS[f.tag].name) : UI.projects : id === 'archive' ? UI.archive : inArchive ? WORKS[item].title : id === 'about' ? UI.about : PROJECTS[id].title.replace('’', "'");
+  document.title = name ? `${name} | ${UI.name}` : UI.name;
   tabIcon(PROJECTS[id]?.icon);
   const draw = () => {
-    [info.innerHTML, view.innerHTML] = id === 'home' ? homeView() : f ? projectsView(f) : inArchive ? (WORKS[item] ? workView(item) : archiveView()) : id === 'about' ? aboutView() : projectView(id, filter);
-    const here = inArchive ? 'archive' : id === 'about' || id === 'home' ? id : 'projects';
+    [info.innerHTML, view.innerHTML] = id === 'home' ? homeView() : f ? projectsView(f) : id === 'archive' ? archiveView() : inArchive ? workView(item) : id === 'about' ? aboutView() : projectView(id, filter);
+    const here = id === 'archive' || inArchive || archived.includes(id) ? 'archive' : id === 'about' || id === 'home' ? id : 'projects';
     for (const a of document.querySelectorAll('[data-nav]')) a.dataset.nav === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    root.classList.toggle('home', id === 'home');
+    PROJECTS[id]?.paper ? root.dataset.paper = PROJECTS[id].paper : delete root.dataset.paper;
     wire();
-    const back = !single && (PROJECTS[was] || was?.startsWith('archive/'));
+    const back = again || !single && (PROJECTS[was] || was?.startsWith('archive/'));
     scrollTo(0, back ? scrolls[id] || 0 : 0);
     route.y = scrollY; go(rest(), true);
   };
@@ -246,7 +285,7 @@ const route = async first => {
     run++; finish();
     if (document.startViewTransition && !still.matches) await document.startViewTransition(draw).updateCallbackDone.catch(() => {}); else draw();
   }
-  if (route.at === id) view.focus({ preventScroll: true });
+  if (route.at === id && !again) view.focus({ preventScroll: true });
 };
 addEventListener('scroll', () => { if (route.at) route.y = scrollY; }, { passive: true });
 history.scrollRestoration = 'manual';
@@ -264,4 +303,27 @@ addEventListener('keydown', e => { if (e.key === 'Enter' && document.activeEleme
 site.addEventListener('click', e => { if (!e.target.closest('[data-cover]')) return; e.preventDefault(); try { history.pushState(null, '', location.pathname + location.search); } catch { location.hash = ''; } route(); });
 addEventListener('popstate', () => route());
 
+/* The language button, top right on every page. It names the other language; the text around the views is changed here. */
+const langButton = $('#lang');
+const label = () => {
+  root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  for (const a of document.querySelectorAll('[data-nav]')) $('span', a).innerHTML = UI[a.dataset.nav].replace(' me', '<i class="long"> me</i>'); // phones have room for “About” only
+  $('.top nav').setAttribute('aria-label', UI.main);
+  const logo = $('.logo'); logo.title = UI.back; logo.setAttribute('aria-label', `${UI.name}, ${UI.back}`);
+  $('#box').setAttribute('aria-label', UI.replay);
+  $('#h1').setAttribute('aria-label', UI.hiLabel);
+  const words = $('#h1 > span'), i = $('#i'); words.replaceChildren('H', i, UI.hi); i.removeAttribute('style');
+  $('#p').innerHTML = UI.cover; $('#go span').textContent = UI.go; $('#go').setAttribute('aria-label', UI.goLabel);
+  for (const s of langButton.children) s.classList.toggle('on', s.lang.startsWith(lang));
+  langButton.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+  langButton.lang = lang === 'zh' ? 'en' : 'zh-CN';
+};
+langButton.addEventListener('click', async () => {
+  lang = lang === 'zh' ? 'en' : 'zh'; keepLang(lang);
+  ({ UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIVE_INTRO, HOME, ABOUT } = TEXT[lang]); rows = listAll();
+  label(); cover?.then(c => c.relabel());
+  await route(false, true);
+});
+
+label();
 route(true);

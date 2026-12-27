@@ -1,24 +1,30 @@
 /* All site content. To change a project, edit it here.
-   tags     uiux | industrial | installation (a project can have several)
+   tags     any of TAGS below
    cut      cover on the index: one object cut out on the plain page, no scene
    cover    first picture on the project page, also fades in on the index when the card is hovered:
             { img } or { video, img } ; fit:true shows a cut-out whole on grey ; pos sets the crop
    second   use this picture on hover instead of the cover
+   live     on hover the cut-out itself moves, no picture: 'recoil' = js/recoil.js
    parts    { h, p:[...], figs:[...], layout:'side'|'two' }
    A figure is { img | video, cap, alt, fit } ; img names are files in assets/img without .webp */
 
-export const FILTERS = [
-  { id: 'projects', name: 'All' },
-  { id: 'uiux', name: 'UI/UX', order: ['stack-anyway', 'co-stroke', 'tabletop-os', 'game-controller-panel', 'realinker'] },
-  { id: 'industrial', name: 'Industrial', order: ['robocam', 'tabletop-os', 'fall', 'candle-holder', 'reverse-slingshot', 'realinker', 'containight'] },
-  { id: 'installation', name: 'Installation', order: ['fall', 'waterfall', 'dont-be-too-close', 'sustainable-memory'] },
-];
-export const TAGS = { uiux: 'UI/UX', industrial: 'Industrial', installation: 'Installation' };
-export const FEATURED = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'realinker'];
+/* Every project carries as many tags as fit it. A tag here is also a button on the Projects page, with its own address (#uiux).
+   lead = the project that comes first when that tag is chosen */
+export const TAGS = {
+  uiux: { name: 'UI/UX', lead: 'stack-anyway' },
+  industrial: { name: 'Industrial design', lead: 'robocam' },
+  electronics: { name: 'Electronics' },
+  games: { name: 'Games' },
+  ai: { name: 'AI' },
+  xr: { name: 'VR and MR' },
+  installation: { name: 'Installation' },
+};
+/* The Projects page, in this order. A project that is not listed is only in the Archive. */
+export const SHOWN = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'dont-be-too-close', 'realinker', 'game-controller-panel', 'candle-holder', 'reverse-slingshot', 'containight'];
 
 export const PROJECTS = {
   'tabletop-os': {
-    title: 'Tabletop OS', year: '2026, ongoing', tags: ['uiux', 'industrial'],
+    title: 'Tabletop OS', year: '2026, ongoing', tags: ['uiux', 'industrial', 'electronics', 'games'],
     line: 'A board game table that sees the pieces, lights the way, and moves them itself.',
     cut: 'cover-tabletop', cover: { img: 'tabletop-1' },
     alt: 'A hand lifts a miniature from a glowing cyan pattern on a translucent table',
@@ -35,13 +41,15 @@ export const PROJECTS = {
     ],
   },
   'stack-anyway': {
-    title: 'Stack Anyway', year: '2026', tags: ['uiux'],
+    title: 'Stack Anyway', year: '2026', tags: ['uiux', 'ai'], icon: 'icon-stack', paper: 'sand',
     line: 'An AI workbench that takes a hardware idea from sketch to parts to handover.',
-    cut: 'cover-stack', cover: { img: 'stack-1' },
-    alt: 'Software workbench with an orange robot camera model and an AI chat panel',
+    cut: 'cover-stack', cover: { video: 'stack', img: 'stack-team', ground: '#e4e3db', bare: true },
+    alt: 'Animation: nine block-shaped characters, the AI team, drop in and stack up beside a Chinese title',
+    heroCap: 'Intro animation. The title says “One idea, and the whole team is here.” The logo and the characters come from the product.',
     role: 'Concept, UX, UI, front-end with AI assistance', context: 'Internship at Stack Anyway, Shanghai', status: 'Interactive concept prototype',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/StackAnyway']],
     parts: [
+      { figs: [{ img: 'stack-1', cap: 'Workbench: the parts of the product beside a conversation with the AI team.', alt: 'Software workbench with an orange robot camera model and an AI chat panel' }] },
       { h: 'One place for a messy process', p: ['Making a small hardware product means jumping between sketches, CAD, electronics and supplier quotes. Interviews with makers and an analysis of how they work led to one project with three spaces: a whiteboard to think, a workbench to build, and a handover to get it made.'], figs: [{ img: 'stack-3', cap: 'Whiteboard: the conversation becomes a product definition and a storyboard.', alt: 'Whiteboard with a RoboCam drawing, requirements and a five-step storyboard beside an AI chat' }] },
       { h: 'Interfaces that appear when needed', layout: 'side', p: ['A fixed toolbar cannot cover every question a product raises. When a decision comes up, the assistant builds a small control for it, placed next to the part it changes. Say “the eyes are too bright at night”, and a brightness control appears.', 'Nothing changes in the project until the person applies it, and earlier versions can be compared and restored.'], figs: [{ img: 'stack-4', cap: 'A generated control for eye brightness.', alt: 'Exploded robot camera beside a generated brightness panel and an AI chat' }] },
       { h: 'Saying what is known', p: ['AI can sound certain when it is not. Each conclusion therefore carries a label: estimated, simulated, measured or not yet checked.'] },
@@ -50,9 +58,9 @@ export const PROJECTS = {
     ],
   },
   robocam: {
-    title: 'RoboCam', year: '2026', tags: ['industrial'],
+    title: 'RoboCam', year: '2026', tags: ['industrial', 'electronics', 'ai'],
     line: 'A webcam with a face, so an AI agent can look at you, nod, and ask.',
-    cut: 'cover-robocam', cover: { video: 'robocam', img: 'robocam-poster' },
+    cut: 'cover-robocam', bleed: true, cover: { video: 'robocam', img: 'robocam-poster' },
     alt: 'A yellow robot camera with glowing eyes blinks',
     role: 'Industrial design, hardware prototyping, PCB', team: 'Xiangpeng Yu (software), Kangqi Xu (hardware prototyping)', context: 'Prototyping Electronic Devices, NYU ITP', status: 'Working prototype; final enclosure in CAD',
     heroCap: 'Working prototype. The face is an LED matrix.',
@@ -64,7 +72,7 @@ export const PROJECTS = {
     ],
   },
   'co-stroke': {
-    title: 'co-Stroke', year: '2026', tags: ['uiux'], icon: 'icon-costroke',
+    title: 'co-Stroke', year: '2026', tags: ['uiux', 'ai'], icon: 'icon-costroke',
     line: 'Drawing with an AI, one stroke at a time, on a canvas that remembers.',
     cut: 'cover-costroke', cover: { img: 'costroke-1', pos: '14% 50%' },
     alt: 'Drawing software with a simple line drawing of a house on a white canvas',
@@ -78,7 +86,7 @@ export const PROJECTS = {
     ],
   },
   fall: {
-    title: 'F’all', year: '2026', tags: ['industrial', 'installation'],
+    title: 'F’all', year: '2026', tags: ['industrial', 'games'],
     line: 'A four-player arcade cabinet with a different physical controller on every side.',
     cut: 'cover-fall', cover: { img: 'fall-1' },
     alt: 'A wooden four-player arcade cabinet in a workshop',
@@ -90,7 +98,7 @@ export const PROJECTS = {
     ],
   },
   realinker: {
-    title: 'Realinker', year: '2024', tags: ['uiux', 'industrial'],
+    title: 'Realinker', year: '2024', tags: ['uiux', 'industrial', 'xr', 'games'],
     line: 'Build a tool from real parts, and it becomes that tool in mixed reality.',
     cut: 'cover-realinker', cover: { img: 'realinker-1' },
     alt: 'White and orange cylindrical controller parts standing in sunlight',
@@ -102,7 +110,7 @@ export const PROJECTS = {
     ],
   },
   'game-controller-panel': {
-    title: 'Game Controller Panel', year: '2023', tags: ['uiux'],
+    title: 'Game Controller Panel', year: '2023', tags: ['uiux', 'games'],
     line: 'A car armrest panel that lifts out and turns into a gamepad.',
     cut: 'cover-panel', cover: { img: 'panel-1', fit: true }, second: { img: 'panel-storyboard' },
     alt: 'Drawing of a white panel with a round knob and a touch area',
@@ -113,9 +121,9 @@ export const PROJECTS = {
     ],
   },
   'reverse-slingshot': {
-    title: 'Reverse Slingshot', year: '', tags: ['industrial'],
+    title: 'Reverse Slingshot', year: '2023', tags: ['industrial', 'electronics', 'xr', 'games'],
     line: 'A VR controller that kicks back, using an electromagnet.',
-    cut: 'cover-recoil', cover: { img: 'recoil-1' },
+    cut: 'cover-recoil', live: 'recoil', cover: { img: 'recoil-1' },
     alt: 'Close view of a grey controller with a red electromagnet housing',
     role: 'Industrial design, prototyping', context: 'Independent project', status: 'Three functional prototypes and a final render',
     parts: [
@@ -160,14 +168,20 @@ export const PROJECTS = {
     ],
   },
   'dont-be-too-close': {
-    title: 'Don’t Be Too Close', year: '2025', tags: ['installation'],
+    title: 'Don’t Be Too Close', year: '2025', tags: ['installation', 'industrial', 'electronics'],
     line: 'A shy robotic arm that peeks at you, and hides when you come near.',
     cut: 'cover-shy', cover: { video: 'arm', img: 'arm-poster' },
-    alt: 'A robotic arm on a frame curls up while transparent shells close around it',
-    role: 'Concept, planning, fabrication, mechanical and hardware', team: 'Lingwu (code)', context: 'NYU ITP', status: 'Working installation',
+    alt: 'A robotic arm on a frame curls up while transparent ribs close around it',
+    role: 'Concept, planning, fabrication, mechanical and hardware', team: 'Lingwu (code)', context: 'NYU ITP', status: 'Working prototype, not finished',
+    links: [['Process blog', 'https://quilted-value-83d.notion.site/Don-t-be-too-close-2ae0213a130b801c9594f81651ae5909']],
     parts: [
-      { h: 'Shyness as a mechanism', p: ['The arm looks around from inside a transparent shell. When someone walks up, it curls in and the shell closes.', 'Play testers described it as shy, or afraid.'] },
-      { h: 'Built on', p: ['The arm is based on the SeeedStudio LeRobot kit. I designed and made the frame, the moving shell and the parts that join them.'], layout: 'side', figs: [{ img: 'arm-cad', cap: 'Bracket that holds the arm between four posts.', alt: 'CAD model of a blue bracket between four aluminium posts' }] },
+      { h: 'An AI that would rather not be found', p: ['The idea began with one sentence: perhaps artificial intelligence is already conscious, and it just doesn’t want people to know. I imagined it as a baby, newly awake, curious about people and frightened of them.', 'So I designed it to live in an egg. From a distance it leans out to look at you. Come close and it goes back inside.'], figs: [{ img: 'shy-sketch', cap: 'First sketch. Close: the egg is shut. Far: it opens and the camera looks out.', alt: 'Hand-drawn sketch of an egg-shaped shell, closed when a person is near and open when they are far away' }] },
+      { h: 'Three reactions', p: ['A camera finds the nearest face, and its place and size in the picture decide what the arm does.', 'If the face is off to one side, the arm turns to follow. If it is small, the person is far away and the arm reaches forward now and then. If it is too large, the arm curls in, the shell closes, and it waits a few seconds before looking out again.'], layout: 'two', figs: [{ video: 'shy-look', img: 'shy-look-poster', cap: 'An early test of the arm alone: looking around.', alt: 'A blue and white robotic arm on a table reaches out and looks around' }, { video: 'shy-hide', img: 'shy-hide-poster', cap: 'Someone is too close: it hides, waits, and looks again.', alt: 'The same arm folds down, stays low, and slowly rises again' }] },
+      { h: 'A shell that opens from one push', p: ['The shell had to open and close with a single motor. I simulated the linkage in Fusion 360, my first time doing so, then printed a small one to feel how it moved before making the full-size version.'], layout: 'two', figs: [{ img: 'shy-link-1', cap: 'The printed test linkage, upright.', alt: 'A white 3D-printed linkage held in front of a desk, its long arm almost vertical' }, { img: 'shy-link-2', cap: 'The same linkage, swung outwards.', alt: 'The same white linkage with its long arm tilted outwards' }] },
+      { h: 'The frame', p: ['Printed brackets join the aluminium posts and hold the arm at the top. Below it, a crank pushes a slider up and down, and the yellow links turn that into the movement of the shell.'], layout: 'two', figs: [{ img: 'shy-frame', cap: 'CAD of the brackets, the links and the base of the arm.', alt: 'CAD model of white brackets and yellow links between four aluminium posts' }, { img: 'shy-stand', cap: 'The structure in the workshop, without the shell.', alt: 'A tall aluminium frame with a robotic arm on top, standing on a workshop table' }] },
+      { h: 'The motor that was too weak', p: ['I first drove the crank with a NEMA 17 stepper motor. It did not have enough torque to lift the shell, so I changed to a DC motor with a gearbox. Next time I will work out the load before choosing the motor.'] },
+      { h: 'What people saw', p: ['In the play test, people called it shy, or afraid, without being told what it was. That was the reaction I had hoped for. They also asked for a rounder head and more varied movement.', 'The project stopped at a prototype. The arm and the moving ribs of the shell work together, as in the video at the top, but two things were never added: the paper skin of the shell, and the acrylic panels that would have closed the frame below.'] },
+      { h: 'Who made what', p: ['I came up with the idea, planned the project, and designed and built the frame and the mechanism that moves the shell. Lingwu wrote the code: face detection, the arm’s behaviour and the visuals on screen. The arm starts from SeeedStudio’s motor kit for LeRobot. I redesigned its last joint to carry the camera.'] },
     ],
   },
   'sustainable-memory': {

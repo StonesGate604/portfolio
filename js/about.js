@@ -3,10 +3,10 @@
 export const EMAIL = 'wzk2471790555@outlook.com';
 export const GITHUB = 'https://github.com/StonesGate604';
 
-/* Home page. Shown in the left column. */
+/* Home page. The big sentence is in js/home.js. */
 export const HOME = {
   who: 'Zekai Wang, industrial and interaction designer',
-  statement: 'I design objects, interfaces, and what happens between them',
+  statement: 'I design objects, interfaces, and what happens between them.',
   facts: [
     ['Now', 'Master’s student at NYU’s Interactive Telecommunications Program, until May 2027'],
     ['Before', 'Industrial design at XJTLU, then BENWU STUDIO and Stack Anyway in Shanghai'],
@@ -20,8 +20,8 @@ export const ABOUT = {
     'My work sits between product design and interface design. I sketch, model, print, solder and code, because an idea about touch or motion is hard to judge until someone can hold it.',
   ],
   resumes: [
-    ['Industrial design and smart hardware', 'assets/resume/zekai-wang-industrial-design-zh.pdf'],
-    ['AI product, UI/UX and interaction design', 'assets/resume/zekai-wang-ai-product-uiux-zh.pdf'],
+    ['Industrial design and smart hardware', 'assets/resume/zekai-wang-industrial-design-en.pdf'],
+    ['AI product, UI/UX and interaction design', 'assets/resume/zekai-wang-ai-product-uiux-en.pdf'],
   ],
   lists: [
     ['Experience', [

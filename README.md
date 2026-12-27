@@ -1,6 +1,6 @@
 # Portfolio
 
-Zekai Wang's portfolio: a physics-driven cover, a filterable index, thirteen project pages, an archive that lists every work, and an about page. The left column stays in place while the right one scrolls.
+Zekai Wang's portfolio: a physics-driven cover, eleven projects that can be filtered by tag, thirteen project pages, an archive that lists every work, and an about page. The left column stays in place while the right one scrolls.
 
 No build step. Serve the folder and open it:
 
@@ -21,15 +21,17 @@ python3 -m http.server 8000
 | Colours, type, layout | `css/site.css` |
 | Cover animation (gravity, bounce, trail, timing) | constants at the top of `js/cover.js` |
 | Dot-to-page transition | `enter` and `leave` in `js/app.js` |
+| Recoil of Reverse Slingshot’s cover on hover (rate of fire, push, muzzle climb) | `EVERY`, `push` and `climb` in `js/recoil.js` |
 
 When you add a picture to `assets/img`, also add its width and height to `js/sizes.js`.
 
 ## Links
 
 - `/` cover, then the site
-- `/#home` introduction, selected projects, a few works from the archive
+- Two languages: the button top right switches between English and Chinese (`js/lang.js`). English text is in `js/projects.js`, `js/archive.js` and `js/about.js`, the Chinese text for it in `js/zh.js`; a text missing there shows in English. `?lang=zh` or `?lang=en` opens the site in that language.
+- `/#home` one sentence whose words move, glow and respond (`js/home.js`), and a short introduction
 - `/#projects` all projects
-- `/#uiux`, `/#industrial`, `/#installation` filtered index, skipping the cover (`/uiux/` and `/industrial/` also work)
+- `/#uiux`, `/#industrial`, `/#games`, ... projects with one tag, skipping the cover (`/uiux/` and `/industrial/` also work)
 - `/#tabletop-os`, `/#robocam`, ... one project
 - `/#archive` the full list; `/#archive/rain`, ... one work
 - `/#about`

@@ -1,0 +1,37 @@
+/* Two languages. The first visit follows the browser, after that the visitor's choice is kept. ?lang=zh or ?lang=en in the address wins. */
+import * as P from './projects.js';
+import * as A from './archive.js';
+import * as B from './about.js';
+import * as ZH from './zh.js';
+
+const EN = {
+  name: 'Zekai Wang', home: 'Home', projects: 'Projects', archive: 'Archive', about: 'About me',
+  allProjects: 'All projects', undated: 'Undated', replay: 'Replay the intro', contact: 'Contact', seeWork: 'See my work in',
+  filterProjects: 'Filter projects by tag', filterArchive: 'Filter the archive', main: 'Main', back: 'Back to the box',
+  year: 'Year', role: 'My role', team: 'With', tags: 'Tags', context: 'Context', status: 'Status', links: 'Links',
+  nextProject: 'Next project', nextWork: 'Next in the archive', tagged: name => `${name} projects`,
+  hello: 'Hello, I am Zekai Wang.', resume: 'Résumé (PDF)', portrait: 'Portrait of Zekai Wang in a black bucket hat',
+  hi: ' ! I’m Zekai Wang', hiLabel: 'Hi! I’m Zekai Wang',
+  cover: 'I like to make things that move, glow, or respond.<br>I believe interaction is a kind of dialogue — between humans, materials, and machines.',
+  go: 'check it out !', goLabel: 'Check it out: enter the site',
+};
+
+/* Lays the Chinese text over the English data. Pictures, addresses and order come from the English files; the résumé links differ. */
+const word = s => typeof s === 'string' ? ZH.WORDS[s] ?? s : s;
+const over = (en, zh) => {
+  if (typeof en === 'string') return zh ?? word(en);
+  if (Array.isArray(en)) return en.map((e, i) => over(e, zh?.[i]));
+  if (en && typeof en === 'object') return Object.fromEntries(Object.entries(en).map(([k, v]) =>
+    [k, k === 'figs' ? v.map((f, i) => ({ ...f, cap: zh?.figs?.[i]?.[0] ?? f.cap, alt: zh?.figs?.[i]?.[1] ?? f.alt })) : over(v, zh?.[k])]));
+  return en;
+};
+const works = Object.fromEntries(Object.entries(ZH.WORKS).map(([id, w]) => [id, { ...w, facts: w.facts?.map(text => [undefined, text]) }]));
+
+export const TEXT = {
+  en: { UI: EN, TAGS: P.TAGS, PROJECTS: P.PROJECTS, WORKS: A.WORKS, KINDS: A.KINDS, PROJECT_ROWS: A.PROJECT_ROWS, ARCHIVE_INTRO: A.ARCHIVE_INTRO, HOME: B.HOME, ABOUT: B.ABOUT },
+  zh: { UI: ZH.UI, TAGS: over(P.TAGS), PROJECTS: over(P.PROJECTS, ZH.PROJECTS), WORKS: over(A.WORKS, works), KINDS: over(A.KINDS), PROJECT_ROWS: over(A.PROJECT_ROWS), ARCHIVE_INTRO: ZH.ARCHIVE_INTRO, HOME: over(B.HOME, ZH.HOME), ABOUT: over(B.ABOUT, ZH.ABOUT) },
+};
+
+const kept = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
+export const firstLang = () => [new URLSearchParams(location.search).get('lang'), kept(), navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en'].find(l => TEXT[l]);
+export const keepLang = lang => { try { localStorage.setItem('lang', lang); } catch {} };

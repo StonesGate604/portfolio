@@ -3,8 +3,8 @@ const $=id=>document.getElementById(id),{PI,sin,cos,min,max,abs,hypot,atan2,sqrt
 const clamp=v=>min(1,max(0,v)),mix=(a,b,k)=>a+(b-a)*k,out=k=>1-(1-k)**3;
 const still=e=>{console.warn('still version:',e);$('page').classList.remove('wait','three')};
 
-/* Loads the 3D libraries and returns { play, rest, stop }. Without WebGL it shows the still drawing. */
-const idle={play(){},rest(){},stop(){}};
+/* Loads the 3D libraries and returns { play, rest, stop, relabel }. Without WebGL it shows the still drawing. */
+const idle={play(){},rest(){},stop(){},relabel(){}};
 export async function createCover(){
 let THREE,CANNON;
 try{[THREE,CANNON]=await Promise.all([
@@ -250,6 +250,7 @@ return{
   play:begin,
   rest(){if(!take)return begin();active=true;settle()},      // last frame, no replay
   stop(){active=false;cancelAnimationFrame(raf);raf=0},
+  relabel(){letters.length=0;if(active&&take){measure();render(t)}}, // the words changed language
 };
 }catch(e){still(e);return idle}
 }
