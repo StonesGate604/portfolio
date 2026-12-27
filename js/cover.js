@@ -151,7 +151,7 @@ const split=()=>{ // one span per letter, keeping the original kerning
   letters.push(...text.children)};
 let m;
 const measure=()=>{
-  split();$('main').style.transform='none';for(const e of letters)e.style.transform='none';
+  split();for(const e of letters)e.style.transform='none';
   const P=$('page').getBoundingClientRect(),b=$('box').getBoundingClientRect(),d=$('idot').getBoundingClientRect(),k=b.width/116.87;
   const ox=(b.left-P.left)/k+58.44,oy=(b.top-P.top)/k+97.39; // ground point under the box
   m={x:(d.left+d.width/2-P.left)/k-ox,y:(d.top+d.height/2-P.top)/k-oy,r:d.width/k/11,falls:ox<330?NEAR:FALLS,phone:innerWidth<900};
@@ -169,20 +169,20 @@ const record=seed=>{
     const b=bounces.find(b=>t<b.t+b.d);if(!b)return[m.x,m.y,0,0];const q=t-b.t;return[m.x,m.y-b.v*q+g*q*q/2,0,-b.v+g*q]};
   const first=hits[0],hard=first.v; // the first impact sets the scale for the others
   /* elastic parts, all driven by the recorded collisions */
-  const squash=new Float32Array(N+1),shake=new Float32Array(N+1),press=new Float32Array(N+1),dotS=new Float32Array(N+1);
-  const sq=spring(4.2,15),sh=spring(12,13),pr=spring(4,13),ds=spring(6,24);
+  const squash=new Float32Array(N+1),press=new Float32Array(N+1),dotS=new Float32Array(N+1);
+  const sq=spring(4.2,15),pr=spring(4,13),ds=spring(6,24);
   const events=new Map(),on=(t,f)=>{const n=Math.round(t/DT);(events.get(n)||events.set(n,[]).get(n)).push(f)};
-  for(const e of hits)on(e.t,()=>{sq.kick(9.5*min(1.1,e.v/hard));sh.kick(640*e.v/hard)});
-  on(POP,()=>{sq.kick(6);sh.kick(-260)});
+  for(const e of hits)on(e.t,()=>sq.kick(9.5*min(1.1,e.v/hard)));
+  on(POP,()=>sq.kick(6));
   on(lid.hit,()=>sq.kick(-7));
-  bounces.forEach((b,i)=>on(b.t,()=>{const f=b.v/bounces[0].v;pr.kick(14*f);ds.kick(17*f);sh.kick(230*f)}));
+  bounces.forEach((b,i)=>on(b.t,()=>{const f=b.v/bounces[0].v;pr.kick(14*f);ds.kick(17*f)}));
   for(let n=0;n<=N;n++){
     for(const f of events.get(n)||[])f();
-    squash[n]=sq.step();shake[n]=sh.step();press[n]=pr.step();dotS[n]=ds.step();}
+    squash[n]=sq.step();press[n]=pr.step();dotS[n]=ds.step();}
   /* spark meshes */
   bitG.clear();for(const b of phys.bits){b.mesh=new THREE.Mesh(ball,paint(b.col));b.mesh.quaternion.copy(cam.quaternion);bitG.add(b.mesh)}
   let leave=0;while(fly(T0+leave*F)[1]>-58)leave+=.002; // where the dot clears the opening
-  take={...phys,leave,T0,F,HIT,bounces,fly,squash,shake,press,dotS,first}};
+  take={...phys,leave,T0,F,HIT,bounces,fly,squash,press,dotS,first}};
 
 /* ───────── Draw the take at time t ───────── */
 const V=new THREE.Vector3(),Q=new THREE.Quaternion(),Q2=new THREE.Quaternion(),M=new THREE.Matrix4(),SQ=new THREE.Matrix4(),nrm=new THREE.Vector3(),one=new THREE.Vector3(1,1,1);
@@ -226,7 +226,6 @@ const render=t=>{
   /* sparks and chips */
   for(const b of K.bits){const s=t-b.t0,life=b.t0>POP?1.15:.75,i=(s/DT|0)*3;b.mesh.visible=s>0&&s<life&&i+2<b.path.length;if(b.mesh.visible){b.mesh.position.set(b.path[i],b.path[i+1],b.path[i+2]);b.mesh.scale.setScalar(max(.01,b.r*(1-(s/life)**3)))}}
   /* page */
-  const dy=S1(K.shake);$('main').style.transform=$('gl').style.transform=`translateY(${dy.toFixed(2)}px)`;
   /* words: nothing until the dot is in place, then they surface slowly from the i outwards */
   const soft=(at,len)=>{const k=clamp((t-K.HIT-at)/len);return k*k*(3-2*k)};
   letters.forEach((e,i)=>{const d=abs(i-1),k=soft(d*WORDS.step,d?WORDS.fade:WORDS.fade*.45),p=d?0:S1(K.press);
