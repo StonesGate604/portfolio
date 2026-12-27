@@ -4,7 +4,7 @@
    cover    first picture on the project page, also fades in on the index when the card is hovered:
             { img } or { video, img } ; fit:true shows a cut-out whole on grey ; pos sets the crop
    second   use this picture on hover instead of the cover
-   live     on hover the cut-out itself moves, no picture: 'recoil' = js/recoil.js
+   live     on hover the cut-out itself moves, no picture: 'recoil' = js/recoil.js, 'redraw' = js/costroke.js
    parts    { h, p:[...], figs:[...], layout:'side'|'two' }
    A figure is { img | video, cap, alt, fit } ; img names are files in assets/img without .webp */
 
@@ -74,15 +74,16 @@ export const PROJECTS = {
   'co-stroke': {
     title: 'co-Stroke', year: '2026', tags: ['uiux', 'ai'], icon: 'icon-costroke',
     line: 'Drawing with an AI, one stroke at a time, on a canvas that remembers.',
-    cut: 'cover-costroke', cover: { img: 'costroke-1', pos: '14% 50%' },
-    alt: 'Drawing software with a simple line drawing of a house on a white canvas',
+    cut: 'cover-costroke', live: 'redraw', cover: { draw: 'intro', img: 'costroke-1' },
+    alt: 'Animation: a flower is drawn in black and magenta strokes, then the name co-Stroke is written beside it. Click to draw it again.',
     role: 'Interaction design, UI, front-end', context: 'NYU ITP', status: 'Interactive prototype',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/co-Stroke']],
-    heroCap: 'The canvas with a bundled example drawing.',
     parts: [
+      { figs: [{ img: 'costroke-1', cap: 'The canvas with a bundled example drawing.', alt: 'Drawing software with a simple line drawing of a house on a white canvas' }] },
       { h: 'Taking turns', p: ['Image generators return a finished picture, which leaves little to respond to. In co-Stroke, a person and an AI add to the same drawing in turns. Each has its own colour, so it stays clear who drew what.'] },
       { h: 'Every stroke is kept', p: ['The drawing is stored as a sequence of strokes. It can be replayed from the start, or rewound to any point and taken in another direction.', 'Rewinding while the partner is still drawing raised a problem: an outdated stroke could land on a canvas that had moved on. Rewinding now cancels the pending turn.'], layout: 'side', figs: [{ video: 'costroke', img: 'costroke-1', cap: 'Replaying a bundled example, stroke by stroke.', alt: 'A line drawing of a house appears one stroke at a time' }] },
       { h: 'Testing the idea first', p: ['I built a two-sided web prototype in which a person plays the AI partner. It let me study the rhythm of turn-taking before depending on a model. I tested syncing across browsers, restoring history and reconnecting after a dropped connection. It has not been through a formal user study.'] },
+      { h: 'A mark drawn by two', p: ['The logo is one flower drawn in turns, like the drawings in the app. The black strokes are the person’s and the magenta ones are the AI’s. While the AI is thinking, only its half is drawn, wiped and drawn again.'], layout: 'two', figs: [{ draw: 'flower', cap: 'The whole flower, one stroke after another. Click to draw it again.', alt: 'A flower with a stem is drawn in black strokes, then completed in magenta. Click to draw it again.' }, { draw: 'thinking', loop: true, cap: 'Thinking: the black half waits while the magenta half moves.', alt: 'Two black petals stay still while two magenta petals are drawn and wiped again and again' }] },
     ],
   },
   fall: {

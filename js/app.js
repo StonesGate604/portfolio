@@ -21,7 +21,9 @@ const clip = (m, alt, controls) => {
   const [w, h] = SIZES[m.img];
   return `<video src="assets/video/${m.video}.mp4" poster="${img(m.img)}" width="${w}" height="${h}" muted loop playsinline preload="${controls ? 'metadata' : 'none'}"${m.ground ? ` style="object-fit:contain;background:${m.ground}"` : ''}${controls ? ` aria-label="${alt}" ${m.bare ? 'data-bare role="button" tabindex="0"' : 'controls'}` : ''}></video>`;
 };
-const show = (m, alt, controls) => m.video ? clip(m, alt, controls) : pic(m, alt);
+/* A drawing that draws itself when it comes into view; a click draws it again */
+const drawn = (m, alt) => `<div class="draw${m.loop ? '' : ' again'}" data-draw="${m.draw}" ${m.loop ? 'role="img"' : 'role="button" tabindex="0"'} aria-label="${alt}"></div>`;
+const show = (m, alt, controls) => m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
 
 /* Browser tab icon: a project can bring its own, every other page uses the site's.
    The link is replaced, because some browsers ignore a changed href. */
@@ -83,7 +85,7 @@ const projectView = (id, f) => {
   return [`${backLink()}
     <h1>${p.title}</h1><p class="lede">${p.line}</p>
     ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
-  `<article><figure class="hero"><div class="media${p.cover.ground ? ' wide' : ''}" style="view-transition-name:p-${id}">${show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+  `<article><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     ${p.parts.map(s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${(s.figs || []).map(figure).join('')}</section>`).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
@@ -136,7 +138,7 @@ const visit = el => {
 };
 document.querySelectorAll('[data-nav]').forEach(visit);
 const wire = () => {
-  seen.disconnect(); near.disconnect(); clearTimeout(timer); greet();
+  seen.disconnect(); near.disconnect(); begin.disconnect(); clearTimeout(timer); greet();
   view.querySelectorAll('figure video').forEach(v => seen.observe(v));
   // `bare`: no player bar; a click, Space or Enter stops and starts it, and a stopped one stays stopped
   view.querySelectorAll('[data-bare]').forEach(v => {
@@ -144,6 +146,12 @@ const wire = () => {
     v.addEventListener('click', flip);
     v.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); flip(); });
   });
+  for (const d of view.querySelectorAll('[data-draw]')) {
+    begin.observe(d);
+    if (!d.matches('.again')) continue;
+    d.addEventListener('click', () => sketch(d));
+    d.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); sketch(d); });
+  }
   wireRows();
   for (const c of view.querySelectorAll('.card')) {
     visit(c);
@@ -154,17 +162,35 @@ const wire = () => {
     c.addEventListener('pointerleave', () => v.pause()); c.addEventListener('blur', () => v.pause());
   }
 };
+/* Drawings that draw themselves. Putting the SVG in again starts it from the beginning. */
+let drawings;
+const loadDrawings = () => drawings ||= import('./costroke.js').then(m => m.default).catch(e => { console.warn('no drawing:', e); });
+const sketch = async (box, name = box.dataset.draw) => { const d = await loadDrawings(); if (d && box.isConnected) box.innerHTML = d[name]; };
+const begin = new IntersectionObserver(list => {
+  for (const { target, isIntersecting: on } of list) if (on) { begin.unobserve(target); sketch(target); }
+}, { threshold: .4 });
+/* On hover the cover is drawn again, stroke by stroke */
+const redraw = {
+  load: loadDrawings,
+  fire: async box => {
+    let pen = $('.live', box); if (!pen) { pen = document.createElement('div'); pen.className = 'live'; pen.setAttribute('aria-hidden', 'true'); box.append(pen); }
+    await sketch(pen, 'flower'); if (pen.innerHTML) box.classList.add('firing');
+  },
+  release: () => { for (const b of view.querySelectorAll('[data-live=redraw]')) b.classList.remove('firing'); },
+};
 /* A cover that moves: its 3D model is fetched when the card comes near, so the first hover answers at once.
    Without WebGL, or when motion is reduced, the still cover stays. */
 let recoil;
 const near = new IntersectionObserver(list => {
-  for (const { target, isIntersecting: on } of list) if (on) { near.unobserve(target); if (!still.matches && matchMedia('(hover: hover)').matches) loadRecoil(); }
+  for (const { target, isIntersecting: on } of list) if (on) { near.unobserve(target); if (!still.matches && matchMedia('(hover: hover)').matches) mover(target).load(); }
 }, { rootMargin: '400px' });
 const loadRecoil = () => recoil ||= import('./recoil.js').then(m => m.createRecoil()).catch(e => { console.warn('still cover:', e); });
+const gun = { load: loadRecoil, fire: async box => (await loadRecoil())?.fire(box), release: () => recoil?.then(r => r?.release()) };
+const mover = c => $('[data-live]', c).dataset.live === 'redraw' ? redraw : gun;
 const wireLive = c => {
-  const box = $('[data-live]', c); let over = false;
-  const on = async () => { over = true; if (still.matches) return; const r = await loadRecoil(); if (over && box.isConnected) r?.fire(box); };
-  const off = () => { over = false; recoil?.then(r => r?.release()); };
+  const box = $('[data-live]', c), m = mover(c); let over = false;
+  const on = async () => { over = true; if (still.matches) return; await m.load(); if (over && box.isConnected) m.fire(box); };
+  const off = () => { over = false; m.release(); };
   c.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') on(); }); c.addEventListener('pointerleave', off);
   c.addEventListener('focus', () => { if (c.matches(':focus-visible')) on(); }); c.addEventListener('blur', off);
   near.observe(c);

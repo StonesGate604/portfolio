@@ -77,6 +77,9 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .filters small{margin-left:.35em;font-size:13px;font-weight:400;letter-spacing:0;vertical-align:.4em}
 .grid{display:grid;gap:clamp(30px,3vw,48px) var(--gap)}
 .two{grid-template-columns:1fr 1fr}
+/* Projects: three in a row, the picture a little narrower than its text column (Kevin's choice, 3 and 85%) */
+@media(min-width:768px){.grid.two .media{width:85%}}
+@media(min-width:1100px){.grid.two{grid-template-columns:repeat(3,1fr)}}
 .card{display:block;text-decoration:none}
 .media{position:relative;overflow:hidden;background:var(--panel);aspect-ratio:4/3}
 .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -93,6 +96,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 /* A cover that moves is drawn exactly over its still picture, so the two swap without a fade. */
 .card .cut[data-live]>img{opacity:1;transition:none}
 .live{visibility:hidden}
+div.live{padding:5% 6%}.live svg,.draw svg{display:block;width:100%;height:100%}
 .card .firing>.live{visibility:visible}
 .card .firing[data-live]>img{opacity:0}
 .cap{position:relative;padding-top:12px;line-height:1.45}
@@ -130,14 +134,16 @@ li:has(+li .first) .row{padding-bottom:22px}
 .facts a{color:var(--orange-text);text-underline-offset:.2em}
 
 /* Project */
-.hero .media{aspect-ratio:16/10}.hero .wide{aspect-ratio:16/9}
+.hero .media{aspect-ratio:16/10}.hero .wide{aspect-ratio:16/9}.hero .plain{aspect-ratio:2/1;background:none}
 .hero{margin-bottom:clamp(44px,5vw,80px)}
 .part{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--gap);margin-bottom:clamp(44px,5vw,80px)}
 .part .say,.part figure{grid-column:1/-1}
 .part h2{font-size:clamp(22px,1.8vw,28px);line-height:1.25;margin-bottom:.4em}
 .part p{max-width:62ch}.part p+p{margin-top:.8em}
 .part.two figure{grid-column:auto}
-[data-bare]{cursor:pointer}
+[data-bare],.again{cursor:pointer}
+figure>.draw{aspect-ratio:4/3;padding:9%;background:var(--panel)}
+.hero .draw{padding:0 9%}
 figure img,figure video{width:100%;height:auto;background:var(--panel)}
 .part.two figure img{aspect-ratio:4/3;object-fit:cover}
 .part.two figure img.fit{object-fit:contain;padding:5%}
