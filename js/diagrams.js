@@ -1,6 +1,7 @@
 /* Diagrams for the Translucent Board Game Assistance System. The drawings are Kevin's pixel art, cut out; words, lines and grids are drawn here, so both languages stay readable at any size. */
 import SIZES from './sizes.js';
 import { system } from './system.js';
+import { flow } from './flow.js';
 
 const T = {
   en: {
@@ -49,6 +50,7 @@ export const diagram = (name, lang) => {
     answer: () => loop(pic('assist-stack'), pic('assist-camera', 'cam'), t.camera, t.light),
     hands: () => `<ul class="hands">${t.hands.map(([h, p], i) => `<li>${pic(`assist-hand-${i + 1}`)}<b>${h}</b><span>${p}</span></li>`).join('')}</ul>`,
     system: () => system(lang),
+    flow: () => flow(lang),
     grids: () => labelled(grids(), '1000/660', [[73, 2.6], [77.5, 26], [96.5, 33.2], [97, 71.7]], t.grid, 'low'),
     values: () => `<dl class="values"><div><dt>${t.number}</dt><dd></dd><dd>${t.value}</dd></div>${VALUES.map((v, i) => `<div><dt>${i + 6}</dt><dd><i style="background:${v ? colour(v) : '#2b2b2b'}"></i></dd><dd>${v}</dd></div>`).join('')}</dl>`,
   }[name]();

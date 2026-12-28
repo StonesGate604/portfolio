@@ -167,6 +167,16 @@ li:has(+li .first) .row{padding-bottom:22px}
 /* A bar of minutes: each stretch as wide as it took */
 .time{display:flex;gap:4px;margin:6px 0}.time>span{min-width:0;padding-top:10px;border-top:14px solid #000;font-size:15px;line-height:1.35}.time>:nth-child(2){border-color:var(--orange)}.time>:last-child{border-color:#c9c9c9}.time b{display:block;font-size:clamp(22px,1.8vw,28px);line-height:1.2}
 .part.two figure{grid-column:auto}.part.two .wide{grid-column:1/-1}
+/* A planned page of pictures: 12 columns, each figure says how many it takes (`at` in the data).
+   r2 = two rows high, fill = as high as its neighbour, right = after the text, half = side by side on a phone */
+.plan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px var(--gap);margin-bottom:clamp(44px,5vw,80px)}
+.plan figure{display:flex;flex-direction:column;grid-column:1/-1}
+.plan .c3{grid-column:span 3}.plan .c4{grid-column:span 4}.plan .c5{grid-column:span 5}.plan .c6{grid-column:span 6}.plan .c7{grid-column:span 7}.plan .c8{grid-column:span 8}.plan .r2{grid-row:span 2}
+.plan .fill img{flex:1 1 0;height:0;min-height:0;object-fit:cover}
+.beside .say{grid-column:span 5}.beside.flip .say{grid-column:8/-1;grid-row:1}.beside.flip .c7{grid-column:1/8;grid-row:1}
+/* The flow chart of Sustainable Memory (js/flow.js): one drawing for wide screens, one for phones */
+.flow{display:block;width:100%;height:auto;overflow:visible;font-size:15px}.flow text{fill:currentColor;text-anchor:middle;dominant-baseline:central}.flow .verb,.flow .group{fill:var(--soft,#5f5f5f);font-size:14px}.flow .group{text-anchor:start;font-weight:600}
+.flow path{fill:none;stroke:currentColor}.flow .back{stroke-dasharray:4 4}.flow :is(rect,circle){fill:none;stroke:currentColor}.flow .on{fill:currentColor}.flow .on+text{fill:#fff;font-weight:600}.flow .tip{fill:currentColor;stroke:none}.flow.tall{display:none;font-size:13.5px}.flow.tall .verb{font-size:12.5px;text-anchor:start}
 /* Diagrams: cut-outs straight on the page, with real text beside them (js/diagrams.js) */
 .diagram{padding:clamp(12px,1.6vw,28px) 0;line-height:1.4}.diagram :is(ul,ol,dl,dd){margin:0;padding:0;list-style:none}
 figure .cutout,.part.two figure .cutout{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:none}
@@ -206,7 +216,7 @@ pre{margin:0;padding:18px 20px;overflow-x:auto;background:var(--panel);font:14px
 figure>.draw{aspect-ratio:4/3;padding:9%;background:var(--panel)}
 .hero .draw{padding:0 9%}
 figure img,figure video{width:100%;height:auto;background:var(--panel)}
-.part.two figure img{aspect-ratio:4/3;object-fit:cover}
+.part.two figure img{aspect-ratio:4/3;object-fit:cover}.part.two .wide img{aspect-ratio:auto}
 .part.two figure img.fit{object-fit:contain;padding:5%}
 /* A prototype that runs in the page */
 .app{grid-column:1/-1;display:flex;flex-direction:column}
@@ -335,6 +345,8 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   .row{grid-template-columns:56px minmax(0,1fr)}.mini{grid-column:1}.row strong,.row .type{grid-column:2}
   .row .year{display:none}.row.first .year{display:block;grid-column:1/-1;grid-row:auto;padding:0 0 8px;color:#000}.row.first .mini{grid-row:2/4}
   .part.two figure{grid-column:1/-1}
+  .plan{grid-template-columns:1fr 1fr}.plan figure[class],.plan.beside .say{grid-column:1/-1;grid-row:auto}.beside.flip .c7{grid-column:1/-1;grid-row:auto}.plan figure.half{grid-column:auto}
+  .flow.wide{display:none}.flow.tall{display:block}.plan .fill img{flex:none;height:auto}.plan .half img{aspect-ratio:1;object-fit:cover}
   .system .notes p{display:none}.system .notes>div{right:-8px}.system .notes b{font-size:13px}.system .key{display:grid;gap:8px;order:1}.system .chain{order:2}.system dd{margin:0;color:#333}.system h3 span{padding-right:0}.system .inner{margin-inline:8px}.system .inner .cell,.system .first{margin-inline:8px}.system .inner .first .cell{margin-inline:0}.system .inner ul{gap:6px;padding-inline:8px}.system .inner li{padding:5px 6px;font-size:13px}.system .pair{margin-inline:17px;gap:6px}
   .labelled{font-size:14px}.labelled li{padding-left:6px;line-height:1.2}.loop{font-size:14px}.hands li{font-size:14px}.values{font-size:12.5px}.values>:first-child{padding-right:8px}pre{padding:14px;font-size:13px}
   .part.two figure img{aspect-ratio:auto}

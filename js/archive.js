@@ -25,7 +25,7 @@ export const PROJECT_ROWS = {
   'game-controller-panel': { type: 'Car control panel', kinds: ['object'] },
   containight: { type: 'Lamp', kinds: ['object'] },
   'candle-holder': { type: 'Candle holder', kinds: ['object'] },
-  'sustainable-memory': { type: 'Interactive installation', kinds: ['installation'] },
+  'sustainable-memory': { type: 'Interactive installation', kinds: ['object', 'installation'] },
   'reverse-slingshot': { type: 'VR controller', kinds: ['object'] },
 };
 
@@ -50,7 +50,7 @@ export const WORKS = {
     title: 'A Cup of Rain', year: '2026', type: 'Light object', kinds: ['object'], cut: 'play-rain', course: 'Connected Devices, NYU ITP',
     text: 'A beaker of light that shows how much rain is forecast for New York. More rain means more lights. Tilt it and the light runs like water.',
     facts: [['Made with', 'Arduino, LED matrix, 3D print']],
-    figs: [{ video: 'play-rain', img: 'play-rain', cap: 'Tilt test with an earlier version of the code.', alt: 'A hand tilts a flat translucent beaker and the lights inside flow to one corner' }],
+    plan: true, figs: [{ video: 'play-rain', img: 'play-rain', at: 'c8 r2', cap: 'Tilt test with an earlier version of the code.', alt: 'A hand tilts a flat translucent beaker and the lights inside flow to one corner' }, { img: 'rain-on', at: 'c4 fill half', cap: 'In the dark, almost full.', alt: 'The beaker glows blue-white in a dark room, with only the top rows of lights off' }, { img: 'rain-off', at: 'c4 fill half', cap: 'With the lights off. The spout is in the corner.', alt: 'A hand holds the flat white beaker, its grid of lights showing faintly through the case' }],
   },
   mask: {
     title: 'Mask in a Frame', year: '2025', type: 'Interactive installation', kinds: ['installation'], cut: 'play-mask', course: 'Physical Computing, NYU ITP',

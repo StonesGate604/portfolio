@@ -85,7 +85,7 @@ const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTR
   `<div class="filters" role="group" aria-label="${UI.filterArchive}">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${name}<small>${rows.filter(r => !k || r.kinds.includes(k)).length}</small></button>`).join('')}</div>
   <div class="archive"><ol class="rows">${rowsHTML()}</ol><div class="peek" aria-hidden="true"><img alt=""></div></div>${foot()}`];
 
-const figure = f => `<figure${f.wide ? ' class="wide"' : ''}>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
+const figure = f => `<figure${f.wide || f.at ? ` class="${f.at || 'wide'}"` : ''}>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
 const projectView = (id, f) => {
   const p = PROJECTS[id], list = f.list.includes(id) ? f.list : SHOWN.includes(id) ? SHOWN : archived;
   const next = list[(list.indexOf(id) + 1) % list.length];
@@ -103,7 +103,7 @@ const workView = id => {
   const lines = [[UI.year, p.year || p.when], ...p.facts, p.course && [UI.context, p.course]].filter(Boolean);
   return [`${backLink()}<h1>${p.title}</h1><p class="lede">${p.text}</p>
     ${facts(lines, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
-  `<article class="work${p.small ? ' small' : ''}">${p.figs.map((f, i) => figure(f).replace('<figure>', i ? '<figure>' : `<figure style="view-transition-name:p-${id}">`)).join('')}</article>
+  `<article class="${p.plan ? 'plan' : p.small ? 'work small' : 'work'}">${p.figs.map((f, i) => i ? figure(f) : figure(f).replace('<figure', `<figure style="view-transition-name:p-${id}"`)).join('')}</article>
     <a class="next" href="#archive/${next}"><span>${UI.nextWork}</span><strong>${WORKS[next].title}</strong></a>${foot()}`];
 };
 
