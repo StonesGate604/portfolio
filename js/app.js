@@ -10,7 +10,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const img = n => `assets/img/${n}.webp`;
 
 /* ───────── Language ───────── */
-let lang = firstLang(), { UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIVE_INTRO, HOME, ABOUT } = TEXT[lang];
+let lang = firstLang(), { UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIVE_INTRO, GALLERY, SHELVES, GALLERY_INTRO, HOME, ABOUT } = TEXT[lang];
 
 /* ───────── Views ───────── */
 const pic = (m, alt = '', extra = '') => {
@@ -100,6 +100,17 @@ const workView = id => {
     <a class="next" href="#archive/${next}"><span>${UI.nextWork}</span><strong>${WORKS[next].title}</strong></a>${foot()}`];
 };
 
+/* Gallery: rows of pictures at their own proportions, all in a row equally high; a click opens one large */
+let shelf = '';
+const onShelf = () => Object.keys(GALLERY).filter(id => !shelf || GALLERY[id].kind === shelf);
+const wallHTML = () => onShelf().map(id => {
+  const g = GALLERY[id], [w, h] = SIZES[g.img];
+  return `<a href="#gallery/${id}" data-pic="${id}" style="--r:${(w / h).toFixed(4)}" aria-label="${UI.openPicture(g.title)}"><i class="slot"></i>${pic({ img: g.img }, g.alt)}</a>`;
+}).join('');
+const galleryView = () => [`<h1>${UI.gallery}</h1><p class="lede">${GALLERY_INTRO}</p>`,
+  `<div class="filters" role="group" aria-label="${UI.filterGallery}">${SHELVES.map(([k, name]) => `<button type="button" data-shelf="${k}" aria-pressed="${k === shelf}">${name}<small>${Object.values(GALLERY).filter(g => !k || g.kind === k).length}</small></button>`).join('')}</div>
+  <div class="wall">${wallHTML()}</div>${foot()}`];
+
 const entry = ([when, what, where, text]) => `<li><span>${when}</span><div><h3>${what}</h3>${where ? `<p>${where}</p>` : ''}${text ? `<p class="soft">${text}</p>` : ''}</div></li>`;
 const aboutView = () => [`<h1>${UI.hello}</h1>
   <p class="contact"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${GITHUB}">GitHub</a></p>
@@ -155,6 +166,7 @@ const wire = () => {
   }
   wireCabinet();
   wireRows();
+  wireWall();
   for (const c of view.querySelectorAll('.card')) {
     visit(c);
     if ($('[data-live]', c)) wireLive(c);
@@ -224,6 +236,45 @@ view.addEventListener('click', e => {
   for (const x of view.querySelectorAll('[data-kind]')) x.setAttribute('aria-pressed', x === b);
   $('.rows', view).innerHTML = rowsHTML(); clearTimeout(timer); go(rest()); wireRows();
 });
+view.addEventListener('click', e => {
+  const b = e.target.closest('[data-shelf]'); if (!b || b.dataset.shelf === shelf) return;
+  shelf = b.dataset.shelf;
+  for (const x of view.querySelectorAll('[data-shelf]')) x.setAttribute('aria-pressed', x === b);
+  $('.wall', view).innerHTML = wallHTML(); clearTimeout(timer); go(rest()); wireWall();
+});
+const wireWall = () => view.querySelectorAll('.wall a').forEach(visit);
+
+/* The large picture, over the wall. Its address is #gallery/<id>, so Back closes it and a link can point to it. */
+const viewer = $('#viewer');
+const showPicture = id => {
+  const g = GALLERY[id], list = onShelf(), i = list.indexOf(id);
+  const line = [g.text, [g.year || g.when, g.course].filter(Boolean).join(lang === 'zh' ? '，' : ', '), g.team && `${UI.team}${lang === 'zh' ? '：' : ' '}${g.team}`].filter(Boolean);
+  viewer.setAttribute('aria-label', g.title);
+  viewer.innerHTML = `<figure>${pic({ img: g.img }, g.alt).replace('loading="lazy"', '')}<figcaption><h2>${g.title}</h2>${line.map(t => `<p>${t}</p>`).join('')}</figcaption></figure>
+    <button type="button" data-do="close" aria-label="${UI.close}"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    <div class="turn"><button type="button" data-do="previous" aria-label="${UI.previous}"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><span>${i + 1} / ${list.length}</span><button type="button" data-do="next" aria-label="${UI.next}"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button></div>`;
+  if (!viewer.open) viewer.showModal();
+};
+let opened = false; // true when the picture was opened from the wall, so closing is one step back
+const shut = () => { if (!route.at?.startsWith('gallery/')) return viewer.close(); if (!opened) return swap('gallery'); const at = route.at; history.back(); setTimeout(() => { if (route.at === at) swap('gallery'); }, 300); };
+const swap = to => { try { history.replaceState(null, '', `#${to}`); route(); } catch { location.hash = to; } };
+const turn = by => {
+  const list = onShelf(), i = list.indexOf(route.at.split('/')[1]); if (i < 0) return;
+  const back = document.activeElement?.dataset.do;
+  swap(`gallery/${list[(i + by + list.length) % list.length]}`);
+  $(`[data-do=${back || 'next'}]`, viewer)?.focus({ preventScroll: true });
+};
+viewer.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+viewer.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) b.dataset.do === 'close' ? shut() : turn(b.dataset.do === 'next' ? 1 : -1);
+  else if (!e.target.closest('img,figcaption')) shut();
+});
+viewer.addEventListener('keydown', e => { if (e.key === 'ArrowRight') turn(1); else if (e.key === 'ArrowLeft') turn(-1); });
+let x0 = null;
+viewer.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+viewer.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) turn(d < 0 ? 1 : -1); }, { passive: true });
+
 addEventListener('scroll', place, { passive: true, capture: true });
 addEventListener('resize', place);
 new ResizeObserver(() => place()).observe(view);
@@ -271,18 +322,28 @@ const leave = async () => {
 };
 const finish = () => { page.style.display = flood.style.display = site.style.clipPath = ''; };
 
-/* ───────── Routes: #home #projects #<tag> #archive #archive/<work> #about #<project>; no hash = cover ───────── */
+/* ───────── Routes: #home #projects #<tag> #archive #archive/<work> #gallery #gallery/<picture> #about #<project>; no hash = cover ───────── */
 let filter = FILTERS[0];
 const scrolls = {};
 const route = async (first, again) => {
   const was = route.at; let id = decodeURIComponent(location.hash.slice(1));
-  const [base, item] = id.split('/'), inArchive = base === 'archive';
+  const [base, item] = id.split('/'), inArchive = base === 'archive', inGallery = base === 'gallery';
   // Installations that are only in the Archive link to it with that filter on
   if (id === 'archive-installation') { kind = 'installation'; try { history.replaceState(null, '', '#archive'); } catch {} id = 'archive'; if (route.at === id) route.at = ' '; }
-  else if (inArchive && !WORKS[item]) id = base;
-  else if (id && !inArchive && id !== 'about' && id !== 'home' && !PROJECTS[id] && !FILTERS.some(f => f.id === id)) id = 'home';
+  // Posters and illustrations used to be in the Archive
+  else if (inArchive && GALLERY[item]) { try { history.replaceState(null, '', `#gallery/${item}`); } catch {} return route(first, again); }
+  else if (inArchive && !WORKS[item] || inGallery && !GALLERY[item]) id = base;
+  else if (id && !inArchive && !inGallery && id !== 'about' && id !== 'home' && !PROJECTS[id] && !FILTERS.some(f => f.id === id)) id = 'home';
   if (!first && !again && id === was) return;
   route.at = id;
+  // Between the wall and its pictures only the large picture changes
+  if (inGallery && was?.startsWith('gallery') && !again) {
+    const pic = id.split('/')[1]; document.title = `${pic ? GALLERY[pic].title : UI.gallery} | ${UI.name}`;
+    if (pic) { if (was === 'gallery') opened = true; if (!onShelf().includes(pic)) shelf = ''; showPicture(pic); }
+    else { viewer.close(); opened = false; $(`[data-pic="${was.split('/')[1]}"]`, view)?.focus({ preventScroll: true }); }
+    return;
+  }
+  if (viewer.open) { viewer.close(); opened = false; }
   if (was) scrolls[was] = route.y;
   if (!id) {
     document.title = UI.name;
@@ -298,12 +359,12 @@ const route = async (first, again) => {
   else if (id === 'home') { from = null; filter = FILTERS[0]; }
   else if (id === 'archive') { from = 'archive'; filter = FILTERS[0]; }
   else if (single && !from) from = inArchive || archived.includes(id) ? 'archive' : 'projects';
-  const name = id === 'home' ? '' : f ? f.tag ? UI.tagged(TAGS[f.tag].name) : UI.projects : id === 'archive' ? UI.archive : inArchive ? WORKS[item].title : id === 'about' ? UI.about : PROJECTS[id].title.replace('’', "'");
+  const name = id === 'home' ? '' : f ? f.tag ? UI.tagged(TAGS[f.tag].name) : UI.projects : id === 'archive' ? UI.archive : inArchive ? WORKS[item].title : inGallery ? GALLERY[item]?.title || UI.gallery : id === 'about' ? UI.about : PROJECTS[id].title.replace('’', "'");
   document.title = name ? `${name} | ${UI.name}` : UI.name;
   tabIcon(PROJECTS[id]?.icon);
   const draw = () => {
-    [info.innerHTML, view.innerHTML] = id === 'home' ? homeView() : f ? projectsView(f) : id === 'archive' ? archiveView() : inArchive ? workView(item) : id === 'about' ? aboutView() : projectView(id, filter);
-    const here = id === 'archive' || inArchive || archived.includes(id) ? 'archive' : id === 'about' || id === 'home' ? id : 'projects';
+    [info.innerHTML, view.innerHTML] = id === 'home' ? homeView() : f ? projectsView(f) : id === 'archive' ? archiveView() : inArchive ? workView(item) : inGallery ? galleryView() : id === 'about' ? aboutView() : projectView(id, filter);
+    const here = id === 'archive' || inArchive || archived.includes(id) ? 'archive' : inGallery ? 'gallery' : id === 'about' || id === 'home' ? id : 'projects';
     for (const a of document.querySelectorAll('[data-nav]')) a.dataset.nav === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
     root.classList.toggle('home', id === 'home');
     PROJECTS[id]?.paper ? root.dataset.paper = PROJECTS[id].paper : delete root.dataset.paper;
@@ -311,6 +372,7 @@ const route = async (first, again) => {
     const back = again || !single && (PROJECTS[was] || was?.startsWith('archive/'));
     scrollTo(0, back ? scrolls[id] || 0 : 0);
     route.y = scrollY; go(rest(), true);
+    if (inGallery && GALLERY[item]) showPicture(item);
   };
   if (first) { draw(); root.classList.add('inside'); place(); return; }
   if (!was) {
@@ -357,7 +419,7 @@ const label = () => {
 };
 langButton.addEventListener('click', async () => {
   lang = lang === 'zh' ? 'en' : 'zh'; keepLang(lang);
-  ({ UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIVE_INTRO, HOME, ABOUT } = TEXT[lang]); rows = listAll();
+  ({ UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIVE_INTRO, GALLERY, SHELVES, GALLERY_INTRO, HOME, ABOUT } = TEXT[lang]); rows = listAll();
   label(); cover?.then(c => c.relabel());
   await route(false, true);
 });

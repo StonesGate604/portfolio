@@ -1,11 +1,13 @@
 /* Two languages. The first visit follows the browser, after that the visitor's choice is kept. ?lang=zh or ?lang=en in the address wins. */
 import * as P from './projects.js';
 import * as A from './archive.js';
+import * as G from './gallery.js';
 import * as B from './about.js';
 import * as ZH from './zh.js';
 
 const EN = {
-  name: 'Zekai Wang', home: 'Home', projects: 'Projects', archive: 'Archive', about: 'About me',
+  name: 'Zekai Wang', home: 'Home', projects: 'Projects', archive: 'Archive', gallery: 'Gallery', about: 'About me',
+  filterGallery: 'Filter the gallery', openPicture: name => `Open ${name}`, close: 'Close', previous: 'Previous', next: 'Next',
   allProjects: 'All projects', undated: 'Undated', replay: 'Replay the intro', contact: 'Contact', seeWork: 'See my work in',
   filterProjects: 'Filter projects by tag', filterArchive: 'Filter the archive', main: 'Main', back: 'Back to the box',
   year: 'Year', role: 'My role', team: 'With', tags: 'Tags', context: 'Context', status: 'Status', links: 'Links',
@@ -34,8 +36,8 @@ const over = (en, zh) => {
 const works = Object.fromEntries(Object.entries(ZH.WORKS).map(([id, w]) => [id, { ...w, facts: w.facts?.map(text => [undefined, text]) }]));
 
 export const TEXT = {
-  en: { UI: EN, TAGS: P.TAGS, PROJECTS: P.PROJECTS, WORKS: A.WORKS, KINDS: A.KINDS, PROJECT_ROWS: A.PROJECT_ROWS, ARCHIVE_INTRO: A.ARCHIVE_INTRO, HOME: B.HOME, ABOUT: B.ABOUT },
-  zh: { UI: ZH.UI, TAGS: over(P.TAGS), PROJECTS: over(P.PROJECTS, ZH.PROJECTS), WORKS: over(A.WORKS, works), KINDS: over(A.KINDS), PROJECT_ROWS: over(A.PROJECT_ROWS), ARCHIVE_INTRO: ZH.ARCHIVE_INTRO, HOME: over(B.HOME, ZH.HOME), ABOUT: over(B.ABOUT, ZH.ABOUT) },
+  en: { UI: EN, TAGS: P.TAGS, PROJECTS: P.PROJECTS, WORKS: A.WORKS, KINDS: A.KINDS, PROJECT_ROWS: A.PROJECT_ROWS, ARCHIVE_INTRO: A.ARCHIVE_INTRO, GALLERY: G.GALLERY, SHELVES: G.SHELVES, GALLERY_INTRO: G.GALLERY_INTRO, HOME: B.HOME, ABOUT: B.ABOUT },
+  zh: { UI: ZH.UI, TAGS: over(P.TAGS), PROJECTS: over(P.PROJECTS, ZH.PROJECTS), WORKS: over(A.WORKS, works), KINDS: over(A.KINDS), PROJECT_ROWS: over(A.PROJECT_ROWS), ARCHIVE_INTRO: ZH.ARCHIVE_INTRO, GALLERY: over(G.GALLERY, ZH.GALLERY), SHELVES: over(G.SHELVES), GALLERY_INTRO: ZH.GALLERY_INTRO, HOME: over(B.HOME, ZH.HOME), ABOUT: over(B.ABOUT, ZH.ABOUT) },
 };
 
 const kept = () => { try { return localStorage.getItem('lang'); } catch { return null; } };

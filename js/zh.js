@@ -5,7 +5,8 @@
    WORKS      same shape as in archive.js; facts: [text, …] in the same order, figs: [[caption, alt], …] */
 
 export const UI = {
-  name: '王泽楷', home: '首页', projects: '项目', archive: '作品档案', about: '关于我',
+  name: '王泽楷', home: '首页', projects: '项目', archive: '作品档案', gallery: '画廊', about: '关于我',
+  filterGallery: '筛选画廊', openPicture: name => `打开大图：${name}`, close: '关闭', previous: '上一张', next: '下一张',
   allProjects: '全部项目', undated: '年份未标', replay: '重看开场', contact: '联系方式', seeWork: '按方向看作品',
   filterProjects: '按标签筛选项目', filterArchive: '筛选作品', main: '主导航', back: '回到盒子',
   year: '年份', role: '我的工作', team: '合作者', tags: '标签', context: '背景', status: '进度', links: '链接',
@@ -48,7 +49,7 @@ export const WORDS = {
   'XJTLU on the exhibition': '西交利物浦大学的展览报道',
 };
 
-export const ARCHIVE_INTRO = '所有作品都在这一张列表里：项目、课程作业、实验和绘画。';
+export const ARCHIVE_INTRO = '项目、课程作业和实验都在这一张列表里。海报和插画单独放在<a href="#gallery">画廊</a>。';
 
 export const HOME = {
   who: '王泽楷，工业与交互设计师',
@@ -397,21 +398,27 @@ export const WORKS = {
     facts: ['材料测试和渲染'],
     figs: [['小块用在衣服上。', '人物渲染图，连帽衫上覆盖着互扣的小块'], ['用布和纸做的测试，以及一只包。', '六张照片，不同形状和颜色的互扣小块'], ['草图。', '衣服、包和网格的草图']],
   },
-  spectrums: { text: '我们工业设计班毕业展的海报。四个工作领域画成了发光的招牌。', figs: [[, '深色海报，有发光图标和标题 Spectrums and Lenses']] },
-  festival: { title: '秋日祭', text: '动漫社秋日祭的海报：跳蚤市场、女仆咖啡、游戏和音乐。', figs: [[, '色彩强烈的海报，有红发角色']] },
-  ultraboost: { text: '同一双跑鞋的两张海报。第一张讲它怎么做出来，小工人们在搭一只巨鞋。第二张讲穿上的感觉。', figs: [['怎么做出来。', '小工人搭建巨鞋的画'], ['穿上的感觉。', '鞋的线稿，有蓝色箭头']] },
-  hat: { text: '一顶帽子的海报，折叠太阳能板可以给手机充电。', figs: [[, '绿色海报，有折叠的太阳能帽']] },
-  separator: { title: '旋风分离器', text: '讲解一个吸尘器配件的海报：空气怎么转，灰尘落在哪里，零件怎么装。', figs: [[, '技术海报，有管道和箭头']] },
-  fascycle: { text: '关于时尚废料一生的信息图：现在是怎样，以及在设想的系统里，碎料如何变成包装和配饰。', facts: ['Yiyun Liang、Zhe Zhang、Hongfei Xu'], figs: [[, '深色等距信息图，画着面料工厂']] },
   device: { title: '桌面设备', text: '红色盒子，倾斜的深色正面，还有一个提手。', figs: [[, '红色盒子的渲染图，正面是深色斜面']] },
   bike: { title: '货运自行车', text: '把货物分成几个箱子的货运自行车，箱子可以逐个取下。', figs: [[, '黄色货运自行车，带蓝色箱子']] },
   dragonfly: { title: '蜻蜓飞行器', text: '有蜻蜓的身体和四只翅膀的飞行器。', figs: [['模型。', '灰色飞行器模型，有四只长翅'], ['草图。', '橙色飞行器草图，有蜻蜓翅膀']] },
-  mask02: { title: '石门 02', text: '穿西装的蒙面人。石门（Stones Gate）是我的署名。', figs: [[, '戴黑色面具、长着金色角的人物']] },
-  samurai: { title: '武士', text: '穿现代野战装备的武士。', figs: [[, '黄底上穿现代装备的武士']] },
-  storm: { title: '风暴', text: '红绿风暴里，一个穿刺绣衣服的人。', figs: [[, '红绿风暴里的蓝发人物']] },
-  scarf: { title: '橙色围巾', text: '年轻的骑士，围巾在风里飘。', figs: [[, '围橙色围巾的骑士']] },
-  ronin: { title: '浪人', text: '穿宽松红蓝外衣的斗士。', figs: [[, '穿红蓝外衣的斗士']] },
-  cosmonaut: { title: '宇航员', text: '光脚的宇航员，穿着红色宇航服。', figs: [[, '穿红色宇航服的人物，身后是月球海报']] },
-  bubblegum: { title: '泡泡糖', text: '两个朋友，其中一个在吹泡泡。', figs: [[, '两个朋友，一个在吹泡泡糖']] },
-  knight: { title: '骑士', text: '白蓝两色的骑士。', figs: [[, '金发骑士，手里拿着剑']] },
+};
+
+/* The Gallery: same names as in gallery.js */
+export const GALLERY_INTRO = '插画和海报。我在画上署名“石门”（Stones Gate）。';
+export const GALLERY = {
+  mask02: { title: '石门 02', alt: '穿西装的人物，戴黑色面具，长着金色的角' },
+  samurai: { title: '武士', alt: '黄底上穿现代野战装备的武士' },
+  storm: { title: '风暴', alt: '红绿风暴里的蓝发人物，穿着刺绣衣服' },
+  bubblegum: { title: '泡泡糖', alt: '两个朋友，一个在吹泡泡糖' },
+  scarf: { title: '橙色围巾', alt: '年轻的骑士，橙色围巾在风里飘' },
+  ronin: { title: '浪人', alt: '穿宽松红蓝外衣的斗士' },
+  cosmonaut: { title: '宇航员', alt: '光脚的人物，穿红色宇航服，身后是月球海报' },
+  knight: { title: '骑士', alt: '白蓝两色的金发骑士，手里拿着剑' },
+  spectrums: { text: '工业设计班毕业展的海报。', alt: '深色海报，有发光图标和标题 Spectrums and Lenses' },
+  festival: { title: '秋日祭', text: '动漫社秋日祭的海报。', alt: '色彩强烈的海报，有红发角色' },
+  ultraboost: { title: 'Ultraboost：怎么做出来', text: '同一双跑鞋的两张海报之一。', alt: '小工人搭建巨鞋的画' },
+  'ultraboost-2': { title: 'Ultraboost：穿上的感觉', text: '同一双跑鞋的两张海报之二。', alt: '鞋的线稿，有蓝色箭头' },
+  hat: { text: '太阳能充电帽的海报。', alt: '绿色海报，有折叠的太阳能帽' },
+  separator: { title: '旋风分离器', text: '讲解一个吸尘器配件的海报。', alt: '技术海报，有管道和箭头' },
+  fascycle: { text: '关于时尚废料一生的信息图。', team: 'Yiyun Liang、Zhe Zhang、Hongfei Xu', alt: '深色等距信息图，画着面料工厂' },
 };

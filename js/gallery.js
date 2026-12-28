@@ -1,0 +1,29 @@
+/* The Gallery: posters and illustrations as one wall of pictures, each opens large at #gallery/<id>.
+   One entry is one picture, in wall order.
+   kind   illustration | poster
+   text   one short sentence at most; year, or when: if the year is not certain; course, team as in archive.js
+   Chinese words are in js/zh.js, picture sizes in js/sizes.js. */
+export const GALLERY_INTRO = 'Illustrations and posters. I sign my drawings Stones Gate, 石门.';
+
+export const SHELVES = [['', 'All'], ['illustration', 'Illustrations'], ['poster', 'Posters']];
+
+const drawing = (img, title, alt) => ({ kind: 'illustration', img, title, when: 'Before 2025', alt });
+const poster = (img, title, text, alt, more) => ({ kind: 'poster', img, title, text, when: 'Between 2020 and 2024', course: 'Industrial Design, XJTLU', alt, ...more });
+
+export const GALLERY = {
+  mask02: drawing('arc-draw-1', 'Stones Gate 02', 'A figure in a suit with a black mask and golden horns'),
+  samurai: drawing('arc-draw-2', 'Samurai', 'A samurai in modern field gear on yellow'),
+  storm: drawing('arc-draw-3', 'Storm', 'A figure with blue hair and embroidered clothes in a red and green storm'),
+  bubblegum: drawing('arc-draw-7', 'Bubble Gum', 'Two friends, one blowing bubble gum'),
+  scarf: drawing('arc-draw-4', 'Orange Scarf', 'A young knight with an orange scarf in the wind'),
+  ronin: drawing('arc-draw-5', 'Ronin', 'A fighter in a loose red and blue coat'),
+  cosmonaut: drawing('arc-draw-6', 'Cosmonaut', 'A barefoot figure in a red space suit in front of a poster of the moon'),
+  knight: drawing('arc-draw-8', 'Knight', 'A blond knight in white and blue with a sword'),
+  spectrums: poster('arc-poster-5', 'Spectrums & Lenses', 'Poster for the graduation show of my industrial design class.', 'Dark poster with glowing icons and the title Spectrums and Lenses', { year: '2024' }),
+  festival: poster('arc-poster-7', 'Autumn Festival', 'Poster for the autumn festival of the student ACG club.', 'Loud poster with a red-haired character', { year: '2021', course: 'ACG Club, XJTLU' }),
+  ultraboost: poster('arc-poster-1', 'Ultraboost: how it is made', 'One of two posters about the same running shoe.', 'Drawing of small workers building a giant shoe'),
+  'ultraboost-2': poster('arc-poster-6', 'Ultraboost: how it feels', 'One of two posters about the same running shoe.', 'Line drawing of a shoe with a blue arrow'),
+  hat: poster('arc-poster-3', 'Free to Charge', 'Poster for a hat with a solar panel that charges phones.', 'Green poster with a folded solar hat'),
+  separator: poster('arc-poster-4', 'Cyclonic Separator', 'Poster that explains an add-on for vacuum cleaners.', 'Technical poster with tubes and arrows'),
+  fascycle: poster('arc-poster-2', 'FAS²-YCLE', 'Infographic about the life of fashion waste.', 'Dark isometric infographic of a fabric factory', { team: 'Yiyun Liang, Zhe Zhang, Hongfei Xu' }),
+};

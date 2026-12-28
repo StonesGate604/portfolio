@@ -1,6 +1,6 @@
 # Portfolio
 
-Zekai Wang's portfolio: a physics-driven cover, eleven projects that can be filtered by tag, thirteen project pages, an archive that lists every work, and an about page. The left column stays in place while the right one scrolls.
+Zekai Wang's portfolio: a physics-driven cover, eleven projects that can be filtered by tag, thirteen project pages, an archive of all other works, a gallery of posters and illustrations, and an about page. The left column stays in place while the right one scrolls.
 
 No build step. Serve the folder and open it:
 
@@ -16,6 +16,7 @@ python3 -m http.server 8000
 | --- | --- |
 | Project text, pictures, tags, order | `js/projects.js` |
 | Archive: smaller works, list labels, filters | `js/archive.js` |
+| Gallery: posters and illustrations, their order and captions | `js/gallery.js` |
 | Home introduction, About page, email, résumés | `js/about.js` |
 | Footer | `foot` in `js/app.js` |
 | Colours, type, layout | `css/site.css` |
@@ -30,12 +31,13 @@ When you add a picture to `assets/img`, also add its width and height to `js/siz
 ## Links
 
 - `/` cover, then the site
-- Two languages: the button top right switches between English (the default) and Chinese (`js/lang.js`). English text is in `js/projects.js`, `js/archive.js` and `js/about.js`, the Chinese text for it in `js/zh.js`; a text missing there shows in English. `?lang=zh` or `?lang=en` opens the site in that language.
+- Two languages: the button top right switches between English (the default) and Chinese (`js/lang.js`). English text is in `js/projects.js`, `js/archive.js`, `js/gallery.js` and `js/about.js`, the Chinese text for it in `js/zh.js`; a text missing there shows in English. `?lang=zh` or `?lang=en` opens the site in that language.
 - `/#home` one sentence whose words move, glow and respond (`js/home.js`), and a short introduction
 - `/#projects` all projects
 - `/#uiux`, `/#industrial`, `/#games`, ... projects with one tag, skipping the cover (`/uiux/` and `/industrial/` also work)
 - `/#tabletop-os`, `/#robocam`, ... one project
 - `/#archive` the full list; `/#archive/rain`, ... one work
+- `/#gallery` the wall of pictures; `/#gallery/samurai`, ... one picture, large
 - `/#about`
 
 ## Libraries

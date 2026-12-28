@@ -1,15 +1,15 @@
-/* The Archive: every work in one list. The formal projects come from js/projects.js and link to their own pages;
+/* The Archive: projects and other works in one list. Posters and illustrations are in js/gallery.js. The formal projects come from js/projects.js and link to their own pages;
    the other works are below and have a page each at #archive/<id>.
    cut    cover: the original picture with its background (Kevin, 2026-12-28); only CAD drawings, logos and plain line work stay without one
-   type   what it is, in a few words; kinds decide the filter: object | code | installation | poster | illustration
-          One entry is one work. A kind of work, such as posters, is a filter, never an entry.
+   type   what it is, in a few words; kinds decide the filter: object | code | installation
+          One entry is one work. A kind of work is a filter, never an entry.
    figs   the real photos, videos and screenshots, in order
           { img } or { video, img }, with cap and alt ; small:true puts figures side by side
    facts  extra lines for the left column; links [[label, url]]
    To remove a work, delete its entry here and its media in assets. */
-export const ARCHIVE_INTRO = 'Everything in one list: projects, course work, experiments and drawings.';
+export const ARCHIVE_INTRO = 'Projects, course work and experiments in one list. Posters and illustrations have their own page, the <a href="#gallery">Gallery</a>.';
 
-export const KINDS = [['', 'All'], ['object', 'Objects'], ['code', 'Code and screen'], ['installation', 'Installations'], ['poster', 'Posters'], ['illustration', 'Illustrations']];
+export const KINDS = [['', 'All'], ['object', 'Objects'], ['code', 'Code and screen'], ['installation', 'Installations']];
 
 /* How the formal projects appear in the list */
 export const PROJECT_ROWS = {
@@ -194,42 +194,6 @@ export const WORKS = {
     facts: [['Status', 'Material tests and renders']],
     figs: [{ img: 'arc-bag', cap: 'The pieces on a garment.', alt: 'Render of a figure in a hoodie covered with interlocking pieces' }, { img: 'arc-bag-2', cap: 'Tests with fabric and paper, and a bag.', alt: 'Six photos of interlocking pieces in different shapes and colours' }, { img: 'arc-bag-3', cap: 'Sketches.', alt: 'Sketches of garments, bags and grids' }],
   },
-  spectrums: {
-    title: 'Spectrums & Lenses', year: '2024', type: 'Poster', kinds: ['poster'], cut: 'arc-poster-5', course: 'Industrial Design, XJTLU',
-    text: 'Poster for the graduation show of my industrial design class. Four fields of work are drawn as lit signs.',
-    facts: [],
-    figs: [{ img: 'arc-poster-5', alt: 'Dark poster with glowing icons and the title Spectrums and Lenses' }],
-  },
-  festival: {
-    title: 'Autumn Festival', year: '2021', type: 'Poster', kinds: ['poster'], cut: 'arc-poster-7', course: 'ACG Club, XJTLU',
-    text: 'Poster for the autumn festival of the student ACG club: a flea market, a maid café, games and music.',
-    facts: [],
-    figs: [{ img: 'arc-poster-7', alt: 'Loud poster with a red-haired character' }],
-  },
-  ultraboost: {
-    title: 'Ultraboost', year: '', when: 'Between 2020 and 2024', type: 'Poster', kinds: ['poster'], cut: 'arc-poster-1', course: 'Industrial Design, XJTLU',
-    text: 'Two posters about one running shoe. The first shows how it is made, with small workers building a giant one. The second shows what it feels like.',
-    facts: [],
-    figs: [{ img: 'arc-poster-1', cap: 'How it is made.', alt: 'Drawing of small workers building a giant shoe' }, { img: 'arc-poster-6', cap: 'How it feels.', alt: 'Line drawing of a shoe with a blue arrow' }],
-  },
-  hat: {
-    title: 'Free to Charge', year: '', when: 'Between 2020 and 2024', type: 'Poster', kinds: ['poster'], cut: 'arc-poster-3', course: 'Industrial Design, XJTLU',
-    text: 'Poster for a hat with a folding solar panel that charges phones.',
-    facts: [],
-    figs: [{ img: 'arc-poster-3', alt: 'Green poster with a folded solar hat' }],
-  },
-  separator: {
-    title: 'Cyclonic Separator', year: '', when: 'Between 2020 and 2024', type: 'Poster', kinds: ['poster'], cut: 'arc-poster-4', course: 'Industrial Design, XJTLU',
-    text: 'Poster that explains an add-on for vacuum cleaners: how the air turns, where the dust falls, and how the parts fit.',
-    facts: [],
-    figs: [{ img: 'arc-poster-4', alt: 'Technical poster with tubes and arrows' }],
-  },
-  fascycle: {
-    title: 'FAS²-YCLE', year: '', when: 'Between 2020 and 2024', type: 'Poster', kinds: ['poster'], cut: 'arc-poster-2', course: 'Industrial Design, XJTLU',
-    text: 'Infographic about the life of fashion waste, today and in a proposed system where scraps become packaging and accessories.',
-    facts: [['With', 'Yiyun Liang, Zhe Zhang, Hongfei Xu']],
-    figs: [{ img: 'arc-poster-2', alt: 'Dark isometric infographic of a fabric factory' }],
-  },
   device: {
     title: 'Desktop Device', year: '', when: 'Before 2025', type: 'Product study', kinds: ['object'], cut: 'arc-render', course: '',
     text: 'A red box with a tilted dark front and a handle.',
@@ -247,53 +211,5 @@ export const WORKS = {
     text: 'An aircraft with the body and the four wings of a dragonfly.',
     facts: [],
     figs: [{ img: 'arc-render-4', cap: 'Model.', alt: 'Grey model of an aircraft with four long wings' }, { img: 'arc-render-3', cap: 'Sketches.', alt: 'Sketches of an orange aircraft with dragonfly wings' }],
-  },
-  mask02: {
-    title: 'Stones Gate 02', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-1', course: '',
-    text: 'A masked figure in a suit. Stones Gate, 石门, is the name I sign with.',
-    facts: [],
-    figs: [{ img: 'arc-draw-1', alt: 'A figure with a black mask and golden horns' }],
-  },
-  samurai: {
-    title: 'Samurai', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-2', course: '',
-    text: 'A samurai in modern field gear.',
-    facts: [],
-    figs: [{ img: 'arc-draw-2', alt: 'A samurai in modern gear on yellow' }],
-  },
-  storm: {
-    title: 'Storm', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-3', course: '',
-    text: 'A figure in embroidered clothes in a storm of red and green.',
-    facts: [],
-    figs: [{ img: 'arc-draw-3', alt: 'A figure with blue hair in a red and green storm' }],
-  },
-  scarf: {
-    title: 'Orange Scarf', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-4', course: '',
-    text: 'A young knight with a scarf in the wind.',
-    facts: [],
-    figs: [{ img: 'arc-draw-4', alt: 'A knight with an orange scarf' }],
-  },
-  ronin: {
-    title: 'Ronin', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-5', course: '',
-    text: 'A fighter in a loose red and blue coat.',
-    facts: [],
-    figs: [{ img: 'arc-draw-5', alt: 'A fighter in a red and blue coat' }],
-  },
-  cosmonaut: {
-    title: 'Cosmonaut', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-6', course: '',
-    text: 'A barefoot cosmonaut in a red space suit.',
-    facts: [],
-    figs: [{ img: 'arc-draw-6', alt: 'A figure in a red space suit in front of a poster of the moon' }],
-  },
-  bubblegum: {
-    title: 'Bubble Gum', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-7', course: '',
-    text: 'Two friends, one of them blowing a bubble.',
-    facts: [],
-    figs: [{ img: 'arc-draw-7', alt: 'Two friends, one blowing bubble gum' }],
-  },
-  knight: {
-    title: 'Knight', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-8', course: '',
-    text: 'A knight in white and blue.',
-    facts: [],
-    figs: [{ img: 'arc-draw-8', alt: 'A blond knight with a sword' }],
   },
 };
