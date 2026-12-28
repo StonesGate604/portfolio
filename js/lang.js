@@ -16,6 +16,10 @@ const EN = {
   hi: ' ! I’m Zekai Wang', hiLabel: 'Hi! I’m Zekai Wang',
   cover: 'I like to make things that move, glow, or respond.<br>I believe interaction is a kind of dialogue — between humans, materials, and machines.',
   go: 'check it out !', goLabel: 'Check it out: enter the site',
+  app: {
+    start: 'Start the prototype', loading: 'Loading…', full: 'Full screen', exit: 'Leave full screen', close: 'Close the prototype', tab: 'Open in a new tab',
+    title: 'Stack Anyway prototype', refused: 'The prototype did not load here. It opens in a new tab with the link above.',
+  },
   cabinet: {
     joystick: 'Joystick: left', drum: 'Drum: right', yellow: 'Yellow crank: up', green: 'Green crank: down',
     play: 'Play the game (19 MB)', loading: 'Loading', starting: 'Starting…', retry: 'The game did not load. Try again',
@@ -24,13 +28,13 @@ const EN = {
   },
 };
 
-/* Lays the Chinese text over the English data. Pictures, addresses and order come from the English files; the résumé links differ. */
+/* Lays the Chinese text over the English data. Order, addresses and pictures come from the English files, unless zh.js names its own (a picture is the third item of a caption). */
 const word = s => typeof s === 'string' ? ZH.WORDS[s] ?? s : s;
 const over = (en, zh) => {
   if (typeof en === 'string') return zh ?? word(en);
   if (Array.isArray(en)) return en.map((e, i) => over(e, zh?.[i]));
   if (en && typeof en === 'object') return Object.fromEntries(Object.entries(en).map(([k, v]) =>
-    [k, k === 'figs' ? v.map((f, i) => ({ ...f, cap: zh?.figs?.[i]?.[0] ?? f.cap, alt: zh?.figs?.[i]?.[1] ?? f.alt })) : over(v, zh?.[k])]));
+    [k, k === 'figs' ? v.map((f, i) => ({ ...f, cap: zh?.figs?.[i]?.[0] ?? f.cap, alt: zh?.figs?.[i]?.[1] ?? f.alt, ...(zh?.figs?.[i]?.[2] && { img: zh.figs[i][2] }) })) : over(v, zh?.[k])]));
   return en;
 };
 const works = Object.fromEntries(Object.entries(ZH.WORKS).map(([id, w]) => [id, { ...w, facts: w.facts?.map(text => [undefined, text]) }]));

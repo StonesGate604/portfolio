@@ -3,6 +3,7 @@ import { EMAIL, GITHUB } from './about.js';
 import { TEXT, firstLang, keepLang } from './lang.js';
 import { diagram } from './diagrams.js';
 import { sentence, playSentence } from './home.js';
+import { wireWindow } from './window.js';
 import SIZES from './sizes.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -20,11 +21,14 @@ const pic = (m, alt = '', extra = '') => {
 };
 const clip = (m, alt, controls) => {
   const [w, h] = SIZES[m.img];
-  return `<video src="assets/video/${m.video}.mp4" poster="${img(m.img)}" width="${w}" height="${h}" muted loop playsinline preload="${controls ? 'metadata' : 'none'}"${m.ground ? ` style="object-fit:contain;background:${m.ground}"` : ''}${controls ? ` aria-label="${alt}" ${m.bare ? 'data-bare role="button" tabindex="0"' : 'controls'}` : ''}></video>`;
+  return `<video src="assets/video/${m.video}.mp4" poster="${img(m.img)}" width="${w}" height="${h}" muted loop playsinline preload="${controls ? 'metadata' : 'none'}"${m.ground ? ` style="object-fit:contain;background:${m.ground}"` : ''}${controls ? ` aria-label="${alt}" ${m.bare ? 'role="img"' : 'controls'}` : ''}></video>`;
 };
 /* A drawing that draws itself when it comes into view; a click draws it again */
 const drawn = (m, alt) => `<div class="draw${m.loop ? '' : ' again'}" data-draw="${m.draw}" ${m.loop ? 'role="img"' : 'role="button" tabindex="0"'} aria-label="${alt}"></div>`;
 /* The playable F'all cabinet, filled in by js/fall.js */
+/* A web prototype that runs in the page, see js/window.js */
+const windowed = a => `<div class="app" data-app="${a.url}"><div class="screen">${pic({ img: a.img }, a.alt)}<button type="button" class="start">${UI.app.start}</button></div>
+  <div class="bar"><span class="ctl" hidden><button type="button"></button><button type="button">${UI.app.close}</button></span><a href="${a.url}" target="_blank" rel="noopener">${UI.app.tab}</a></div><p class="note" role="status" hidden></p></div>`;
 /* A piece of the project's own code */
 const listing = m => `<pre tabindex="0" lang="en" aria-label="${m.alt}"><code>${m.code.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre>`;
 const show = (m, alt, controls) => m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
@@ -87,10 +91,10 @@ const projectView = (id, f) => {
   const next = list[(list.indexOf(id) + 1) % list.length];
   const rows = [p.year && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], p.context && [UI.context, p.context], [UI.status, p.status]].filter(Boolean);
   return [`${backLink()}
-    <h1>${p.title}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener">${p.demo.label}</a><small>${p.demo.note}</small></p>` : ''}
+    <h1>${p.title}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
     ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
   `<article><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
-    ${p.parts.map(s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${(s.figs || []).map(figure).join('')}</section>`).join('')}
+    ${p.parts.map(s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
 
@@ -123,7 +127,7 @@ const aboutView = () => [`<h1>${UI.hello}</h1>
 
 /* ───────── Behaviour of a view ───────── */
 const seen = new IntersectionObserver(list => {
-  for (const { target: v, isIntersecting: on } of list) on && !still.matches && !('held' in v.dataset) ? v.play().catch(() => {}) : v.pause();
+  for (const { target: v, isIntersecting: on } of list) on && !still.matches ? v.play().catch(() => {}) : v.pause();
 }, { threshold: .35 });
 
 /* The one orange dot. It rests beside the current menu item and visits whatever is hovered. */
@@ -155,12 +159,6 @@ document.querySelectorAll('[data-nav]').forEach(visit);
 const wire = () => {
   seen.disconnect(); near.disconnect(); begin.disconnect(); clearTimeout(timer); greet();
   view.querySelectorAll('figure video').forEach(v => seen.observe(v));
-  // `bare`: no player bar; a click, Space or Enter stops and starts it, and a stopped one stays stopped
-  view.querySelectorAll('[data-bare]').forEach(v => {
-    const flip = () => { if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = ''; v.pause(); } };
-    v.addEventListener('click', flip);
-    v.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); flip(); });
-  });
   for (const d of view.querySelectorAll('[data-draw]')) {
     begin.observe(d);
     if (!d.matches('.again')) continue;
@@ -168,6 +166,7 @@ const wire = () => {
     d.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); sketch(d); });
   }
   wireCabinet();
+  wireWindow($('[data-app]', view), UI.app, info.querySelectorAll('[data-run]'));
   wireRows();
   wireWall();
   for (const c of view.querySelectorAll('.card')) {
@@ -353,7 +352,7 @@ const route = async (first, again) => {
     if (again) return;
     delete root.dataset.paper;
     tabIcon();
-    cabinet?.then(put => put());
+    cabinet?.then(put => put()); wireWindow();
     if (first || still.matches) { root.classList.remove('inside'); finish(); openCover(first === true); } else leave();
     return;
   }
