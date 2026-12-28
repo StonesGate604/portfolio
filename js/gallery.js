@@ -2,6 +2,7 @@
    One entry is one picture, in wall order.
    kind   illustration | sketch | poster
    text   one short sentence at most; year, or when: if the year is not certain; course, team as in archive.js
+   own    true for a small picture: it opens at its own size, not enlarged
    Chinese words are in js/zh.js, picture sizes in js/sizes.js. */
 export const GALLERY_INTRO = 'Illustrations, sketches and posters. I sign my drawings Stones Gate, 石门.';
 
@@ -24,6 +25,7 @@ export const GALLERY = {
   cosmonaut: drawing('arc-draw-6', 'Cosmonaut', 'A barefoot figure in a red space suit in front of a poster of the moon'),
   knight: drawing('arc-draw-8', 'Knight', 'A blond knight in white and blue with a sword'),
   'dragonfly-sketch': { kind: 'sketch', img: 'arc-render-3', title: 'Dragonfly Aircraft', text: 'Sketches for an aircraft with the body and the four wings of a dragonfly.', when: 'Before 2025', alt: 'Page of sketches: an orange and white aircraft with red wings, details of its sensors and handwritten notes' },
+  'chessboard-sketch': { kind: 'sketch', img: 'tabletop-hex', own: true, title: 'Smart Chessboard', text: 'Sketches for a smart chessboard. Hexagonal tiles join into one landscape, and small displays under the pieces show values such as health.', alt: 'Page of sketches: hexagonal board tiles, round displays under pieces, crystal-shaped transceivers and a landscape made of tiles' },
   'winter-1': winter(1, 'Bulb', 'Yellow light bulb with a glowing brain-shaped filament'),
   'winter-2': winter(2, 'Breadboard', 'Light bulb drawn with an orange wire on a breadboard, with a neon brain in the middle'),
   'winter-3': winter(3, 'Sketch', 'Pencil sketch of a light bulb with a brain inside and handwritten notes'),

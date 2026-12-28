@@ -82,7 +82,7 @@ const figure = f => `<figure>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.c
 const projectView = (id, f) => {
   const p = PROJECTS[id], list = f.list.includes(id) ? f.list : SHOWN.includes(id) ? SHOWN : archived;
   const next = list[(list.indexOf(id) + 1) % list.length];
-  const rows = [p.year && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], [UI.context, p.context], [UI.status, p.status]].filter(Boolean);
+  const rows = [p.year && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], p.context && [UI.context, p.context], [UI.status, p.status]].filter(Boolean);
   return [`${backLink()}
     <h1>${p.title}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener">${p.demo.label}</a><small>${p.demo.note}</small></p>` : ''}
     ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
@@ -250,7 +250,7 @@ const showPicture = id => {
   const g = GALLERY[id], list = onShelf(), i = list.indexOf(id);
   const line = [g.text, [g.year || g.when, g.course].filter(Boolean).join(lang === 'zh' ? '，' : ', '), g.team && `${UI.team}${lang === 'zh' ? '：' : ' '}${g.team}`].filter(Boolean);
   viewer.setAttribute('aria-label', g.title);
-  viewer.innerHTML = `<figure>${pic({ img: g.img }, g.alt).replace('loading="lazy"', '')}<figcaption><h2>${g.title}</h2>${line.map(t => `<p>${t}</p>`).join('')}</figcaption></figure>
+  viewer.innerHTML = `<figure>${pic({ img: g.img, own: g.own }, g.alt).replace('loading="lazy"', '')}<figcaption><h2>${g.title}</h2>${line.map(t => `<p>${t}</p>`).join('')}</figcaption></figure>
     <button type="button" data-do="close" aria-label="${UI.close}"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
     <div class="turn"><button type="button" data-do="previous" aria-label="${UI.previous}"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><span>${i + 1} / ${list.length}</span><button type="button" data-do="next" aria-label="${UI.next}"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button></div>`;
   if (!viewer.open) viewer.showModal();

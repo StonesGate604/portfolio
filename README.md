@@ -1,6 +1,6 @@
 # Portfolio
 
-Zekai Wang's portfolio: a physics-driven cover, eleven projects that can be filtered by tag, thirteen project pages, an archive of all other works, a gallery of posters and illustrations, and an about page. The left column stays in place while the right one scrolls.
+Zekai Wang's portfolio: a physics-driven cover, twelve projects that can be filtered by tag, fourteen project pages, an archive of all other works, a gallery of posters and illustrations, and an about page. The left column stays in place while the right one scrolls.
 
 No build step. Serve the folder and open it:
 

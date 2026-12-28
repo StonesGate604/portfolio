@@ -21,6 +21,7 @@ export const PROJECT_ROWS = {
   waterfall: { type: 'Mechanical automaton', kinds: ['object', 'installation'] },
   'dont-be-too-close': { type: 'Interactive installation', kinds: ['installation'] },
   realinker: { type: 'Mixed-reality controller', kinds: ['object'] },
+  'board-game-assistant': { type: 'Interactive game table', kinds: ['object', 'code'] },
   'game-controller-panel': { type: 'Car control panel', kinds: ['object'] },
   containight: { type: 'Lamp', kinds: ['object'] },
   'candle-holder': { type: 'Candle holder', kinds: ['object'] },
