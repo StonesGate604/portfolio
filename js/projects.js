@@ -92,8 +92,10 @@ export const PROJECTS = {
     cut: 'cover-fall', cover: { img: 'fall-1' },
     alt: 'A wooden four-player arcade cabinet in a workshop',
     role: 'Four controllers, cabinet CAD, part of the art', team: 'Brian (cabinet fabrication), Chuan (sensors, early code), Guy (game development)', context: 'New Arcade, NYU ITP', status: 'Built and shown at Wonderville, New York',
+    links: [['Process blog', 'https://quilted-value-83d.notion.site/F-all-NewArcade-Final-35b0213a130b807a94c0c2f789a4cd86']],
     heroCap: 'The finished cabinet in the workshop.',
     parts: [
+      { h: 'Try it', p: ['This is the cabinet from my CAD file, with all four controllers working. Drag one, tap it or use the arrow keys: each controller pushes the skydiver towards its own side.', 'Play loads my own version of the game onto the table screen. I made it in Unity after the class and kept the dodging, the opening and the art style of the team’s version, which Guy developed.'], figs: [{ cabinet: true }] },
       { h: 'Four sides, four controllers', p: ['Each side of the cabinet has a different physical control. I designed and built all four, and modelled the whole cabinet around them so that the parts, the screen and four people fit.'], figs: [{ img: 'fall-2', cap: 'Cabinet model with controllers in place.', alt: 'CAD render of the cabinet with a green handle and a red joystick' }] },
       { h: 'The first playtest went badly', p: ['So we went back and iterated, and then brought the cabinet to Wonderville, an arcade bar in Brooklyn. I later kept working on my own version of the game.'] },
     ],
@@ -164,6 +166,7 @@ export const PROJECTS = {
     alt: 'Hands turn a crank and white blocks slide in and out in a wave',
     role: 'Solo: concept, mechanism, fabrication', context: 'NYU ITP', status: 'Mechanism prototype',
     heroCap: '3D-printed test of the mechanism.',
+    links: [['Process blog', 'https://quilted-value-83d.notion.site/Fabricating-Mechanical-Automatons-Blog-cb50213a130b830ba24901ed362d110b']],
     parts: [
       { h: 'Water made of blocks', layout: 'side', p: ['The piece starts from Li Bai’s poem “Viewing the Waterfall at Mount Lu”. A stack of discs, each turned a little further than the last, pushes a row of linkages. The blocks move one after another, and the eye reads them as falling water.', 'A square shaft keeps every disc at its exact angle.'], figs: [{ img: 'waterfall-cad', cap: 'Mechanism model.', alt: 'CAD model of stacked discs driving red sliding blocks', fit: true }] },
     ],

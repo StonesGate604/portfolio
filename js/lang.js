@@ -14,6 +14,12 @@ const EN = {
   hi: ' ! I’m Zekai Wang', hiLabel: 'Hi! I’m Zekai Wang',
   cover: 'I like to make things that move, glow, or respond.<br>I believe interaction is a kind of dialogue — between humans, materials, and machines.',
   go: 'check it out !', goLabel: 'Check it out: enter the site',
+  cabinet: {
+    joystick: 'Joystick: left', drum: 'Drum: right', yellow: 'Yellow crank: up', green: 'Green crank: down',
+    play: 'Play the game (19 MB)', loading: 'Loading', starting: 'Starting…', retry: 'The game did not load. Try again',
+    near: 'Zoom in on the screen', far: 'Show the cabinet', mute: 'Turn sound off', unmute: 'Turn sound on',
+    alt: 'Drawing of the F’all cabinet', keys: 'Interactive model of the F’all cabinet. The arrow keys work the four controllers.',
+  },
 };
 
 /* Lays the Chinese text over the English data. Pictures, addresses and order come from the English files; the résumé links differ. */

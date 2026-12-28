@@ -29,7 +29,7 @@ export const PROJECT_ROWS = {
 };
 
 const ICM = 'Introduction to Computational Media, NYU ITP';
-/* Process blogs on Notion. Link only pages that Kevin has already made public and that show no keys, server addresses or teammate remarks. */
+/* Process blogs on Notion. Link only pages that are public. */
 const blog = page => ['Process blog', `https://quilted-value-83d.notion.site/${page}`];
 const ICM_BLOG = blog('Intro-to-Comp-Media-2680213a130b80418356ec95f4c3a21e');
 const SHADER = 'It’s Shader Time, NYU ITP';
@@ -69,12 +69,14 @@ export const WORKS = {
     title: 'Robot Arm', year: '2026', type: 'Robot arm', kinds: ['object'], cut: 'play-arm-2', course: 'OK Robot, NYU ITP',
     text: 'A human-shaped arm that starts to move when its camera sees a face. I modelled the shell, built it and wrote the code.',
     facts: [['With', 'Shentong (idea)'], ['Made with', 'Two ESP32 boards, LeRobot joints, hand model from the web']],
+    links: [blog('Week-6-7-Final-Assignment-3200213a130b80a2a439e169323f5680')],
     figs: [{ img: 'play-arm-2', cap: 'Shell and joints in CAD.', alt: 'CAD render of a forearm, upper arm and hand' }, { img: 'play-arm', cap: 'The built arm.', alt: 'A 3D-printed arm with a realistic hand and visible motors lies on a table' }],
   },
   crank: {
     title: 'Paper Crank', year: '2026', type: 'Paper mechanism', kinds: ['object'], cut: 'play-crank', course: 'Automatons, NYU ITP',
     text: 'A cardboard crank and slider that pulls folded paper open and pushes it shut again. A first test for an automaton.',
     facts: [['Made with', 'Cardboard and paper']],
+    links: [blog('Assignment-2-Cardboard-Mechanism-Prototype-c9e0213a130b8272a2a401967852e69a')],
     figs: [{ video: 'play-crank', img: 'play-crank', alt: 'Hands turn a cardboard crank and a strip of folded paper opens and closes' }],
   },
   switch: {
@@ -87,6 +89,7 @@ export const WORKS = {
     title: 'Battery Bin', year: '2026', type: 'Talking bin', kinds: ['object'], cut: 'cover-bin', course: 'OK Robot, NYU ITP',
     text: 'A bin that looks at what you throw in and answers out loud. It tells batteries from other waste, because batteries should not go in the general bin.',
     facts: [['With', 'Shentong'], ['Made with', 'Arduino, webcam, Teachable Machine, p5.js, 3D print'], ['Status', 'Recognition works. The part that throws waste back out was dropped.']],
+    links: [blog('Week-4-5-3070213a130b8074bba3d72d3beb15a8')],
     figs: [{ video: 'arc-bin', img: 'arc-bin', cap: 'Test with paper and a battery. The video has no sound.', alt: 'Paper and then a battery lie in the upper tray of a white bin' }, { img: 'arc-bin-2', cap: 'Section in CAD, with the planned mechanism below the tray.', alt: 'Coloured CAD section of the bin' }],
   },
   kitchen: {

@@ -23,7 +23,8 @@ const clip = (m, alt, controls) => {
 };
 /* A drawing that draws itself when it comes into view; a click draws it again */
 const drawn = (m, alt) => `<div class="draw${m.loop ? '' : ' again'}" data-draw="${m.draw}" ${m.loop ? 'role="img"' : 'role="button" tabindex="0"'} aria-label="${alt}"></div>`;
-const show = (m, alt, controls) => m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
+/* The playable F'all cabinet, filled in by js/fall.js */
+const show = (m, alt, controls) => m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
 
 /* Browser tab icon: a project can bring its own, every other page uses the site's.
    The link is replaced, because some browsers ignore a changed href. */
@@ -152,6 +153,7 @@ const wire = () => {
     d.addEventListener('click', () => sketch(d));
     d.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); sketch(d); });
   }
+  wireCabinet();
   wireRows();
   for (const c of view.querySelectorAll('.card')) {
     visit(c);
@@ -161,6 +163,14 @@ const wire = () => {
     c.addEventListener('pointerenter', play); c.addEventListener('focus', play);
     c.addEventListener('pointerleave', () => v.pause()); c.addEventListener('blur', () => v.pause());
   }
+};
+/* The playable cabinet: its code is fetched on that page only, and closed when the visitor leaves */
+let cabinet;
+const wireCabinet = async () => {
+  if (!cabinet && !$('[data-cabinet]', view)) return;
+  cabinet ||= import('./fall.js').then(m => m.cabinet);
+  const put = await cabinet, slot = $('[data-cabinet]', view);
+  put(slot, slot && UI.cabinet);
 };
 /* Drawings that draw themselves. Putting the SVG in again starts it from the beginning. */
 let drawings;
@@ -279,6 +289,7 @@ const route = async (first, again) => {
     if (again) return;
     delete root.dataset.paper;
     tabIcon();
+    cabinet?.then(put => put());
     if (first || still.matches) { root.classList.remove('inside'); finish(); openCover(first === true); } else leave();
     return;
   }

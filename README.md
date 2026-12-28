@@ -21,6 +21,7 @@ python3 -m http.server 8000
 | Colours, type, layout | `css/site.css` |
 | Cover animation (gravity, bounce, trail, timing) | constants at the top of `js/cover.js` |
 | Dot-to-page transition | `enter` and `leave` in `js/app.js` |
+| F’all’s playable cabinet: buttons, loading, when it stops | `js/fall.js`; the 3D cabinet and the Unity game are in `assets/fall/` |
 | Recoil of Reverse Slingshot’s cover on hover (rate of fire, push, muzzle climb) | `EVERY`, `push` and `climb` in `js/recoil.js` |
 
 When you add a picture to `assets/img`, also add its width and height to `js/sizes.js`.
