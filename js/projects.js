@@ -106,7 +106,7 @@ export const PROJECTS = {
     ],
   },
   realinker: {
-    title: 'Realinker', year: '2024', tags: ['uiux', 'industrial', 'xr', 'games'],
+    title: 'Realinker', year: '2024', tags: ['industrial', 'xr', 'games'],
     line: 'Build a tool from real parts, and it becomes that tool in mixed reality.',
     cut: 'cover-realinker', cover: { img: 'realinker-1' },
     alt: 'White and orange cylindrical controller parts standing in sunlight',
