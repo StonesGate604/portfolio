@@ -33,5 +33,5 @@ export const TEXT = {
 };
 
 const kept = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
-export const firstLang = () => [new URLSearchParams(location.search).get('lang'), kept(), navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en'].find(l => TEXT[l]);
+export const firstLang = () => [new URLSearchParams(location.search).get('lang'), kept(), 'en'].find(l => TEXT[l]);
 export const keepLang = lang => { try { localStorage.setItem('lang', lang); } catch {} };
