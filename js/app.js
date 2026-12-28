@@ -14,7 +14,7 @@ let lang = firstLang(), { UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIV
 
 /* ───────── Views ───────── */
 const pic = (m, alt = '', extra = '') => {
-  const [w, h] = SIZES[m.img], cls = [m.fit && 'fit', extra].filter(Boolean).join(' ');
+  const [w, h] = SIZES[m.img], cls = [m.fit && 'fit', m.own && 'own', extra].filter(Boolean).join(' ');
   return `<img src="${img(m.img)}" width="${w}" height="${h}" alt="${alt}"${cls ? ` class="${cls}"` : ''} ${m.pos ? ` style="object-position:${m.pos}"` : ''} loading="lazy" decoding="async">`;
 };
 const clip = (m, alt, controls) => {

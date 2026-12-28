@@ -26,7 +26,7 @@ export const UI = {
 export const WORDS = {
   // Tags and filters
   'All': '全部', 'Industrial design': '工业设计', 'Electronics': '电子硬件', 'Games': '游戏', 'VR and MR': 'VR 与 MR', 'Installation': '装置',
-  'Objects': '实物', 'Code and screen': '代码与屏幕', 'Installations': '装置', 'Posters': '海报', 'Illustrations': '插画',
+  'Objects': '实物', 'Code and screen': '代码与屏幕', 'Installations': '装置', 'Posters': '海报', 'Sketches': '草图', 'Illustrations': '插画',
   // Kinds of work
   'Interactive game table': '交互式游戏桌', 'AI design workbench': 'AI 设计工作台', 'Robot webcam': '机器人摄像头', 'AI drawing tool': 'AI 绘画工具',
   'Four-player arcade cabinet': '四人街机', 'Mechanical automaton': '机械装置', 'Interactive installation': '互动装置', 'Mixed-reality controller': '混合现实控制器',
@@ -111,6 +111,7 @@ export const PROJECTS = {
       { figs: [['拿起棋子，就会显示它能怎么走。', '一只手拿起棋子，下方有五个发橙光的方格'], ['第一代桌子和地形。', '桌上摆着废墟和棋子']] },
       { h: '第二代：运动', p: ['现在桌子也能动手了。桌面下的 CoreXY 滑台带着磁铁，可以吸住棋子、拖动它，再放开。这一整套动作已经在真实硬件上多次跑通。', '试玩中，有人希望颜色提示更清楚，有人不知道怎么开始，有人觉得摄像头用的标记分散注意力。我设计了一段开场灯光，依次介绍棋子、宝藏和出口，并让棋盘在每个回合亮起。这些改动还需要再测试一轮。'] },
       { h: '一个做灯光的工具', p: ['靠输入数字给 64 × 96 的 LED 屏做动画太慢，所以我做了一个编辑器，可以直接绘制和预览。'], figs: [['灯光效果编辑器。', '编辑器截图，有像素网格和效果设置']] },
+      { h: '造型草图', p: ['智能棋盘的草图。六边形模块可以拼成一整片地形，棋子下面的小屏幕显示生命值这类数值。'], figs: [['造型和拼接方式的草图。', '一页草图：六边形棋盘模块、棋子下面的圆形显示屏、水晶形的收发器，以及拼好的地形']] },
       { h: '接下来', p: ['我计划做一次对照实验，测量数字提示如何影响人的表现和认知负担。'] },
     ],
   },
@@ -404,7 +405,7 @@ export const WORKS = {
 };
 
 /* The Gallery: same names as in gallery.js */
-export const GALLERY_INTRO = '插画和海报。我在画上署名“石门”（Stones Gate）。';
+export const GALLERY_INTRO = '插画、草图和海报。我在画上署名“石门”（Stones Gate）。';
 export const GALLERY = {
   mask02: { title: '石门 02', alt: '穿西装的人物，戴黑色面具，长着金色的角' },
   mask03: { title: '石门 03', alt: '金色兽首，长着黑色长耳，戴面罩，张着嘴' },
@@ -417,6 +418,11 @@ export const GALLERY = {
   ronin: { title: '浪人', alt: '穿宽松红蓝外衣的斗士' },
   cosmonaut: { title: '宇航员', alt: '光脚的人物，穿红色宇航服，身后是月球海报' },
   knight: { title: '骑士', alt: '白蓝两色的金发骑士，手里拿着剑' },
+  'dragonfly-sketch': { title: '蜻蜓飞行器', text: '飞行器草图，有蜻蜓的身体和四只翅膀。', alt: '一页草图：橙白相间的飞行器，红色翅膀，传感器细节和手写笔记' },
+  'winter-1': { title: 'Winter Show 2025：灯泡', text: '为 Winter Show 2025 设计的海报方案，共四张。', alt: '黄色灯泡，灯丝是发光的大脑形状' },
+  'winter-2': { title: 'Winter Show 2025：面包板', text: '为 Winter Show 2025 设计的海报方案，共四张。', alt: '面包板上用橙色导线围成的灯泡，中间是霓虹大脑' },
+  'winter-3': { title: 'Winter Show 2025：草图', text: '为 Winter Show 2025 设计的海报方案，共四张。', alt: '铅笔画的灯泡，里面是大脑，旁边有手写字' },
+  'winter-4': { title: 'Winter Show 2025：圆点', text: '为 Winter Show 2025 设计的海报方案，共四张。', alt: '紫色海报，圆点阵里显出一只灯泡' },
   spectrums: { text: '工业设计班毕业展的海报。', alt: '深色海报，有发光图标和标题 Spectrums and Lenses' },
   festival: { title: '秋日祭', text: '动漫社秋日祭的海报。', alt: '色彩强烈的海报，有红发角色' },
   ultraboost: { title: 'Ultraboost：怎么做出来', text: '同一双跑鞋的两张海报之一。', alt: '小工人搭建巨鞋的画' },
