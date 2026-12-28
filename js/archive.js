@@ -1,6 +1,6 @@
 /* The Archive: every work in one list. The formal projects come from js/projects.js and link to their own pages;
    the other works are below and have a page each at #archive/<id>.
-   cut    cover: one object cut out on the plain page, like the project covers
+   cut    cover: the original picture with its background (Kevin, 2026-12-28); only CAD drawings, logos and plain line work stay without one
    type   what it is, in a few words; kinds decide the filter: object | code | installation | poster | illustration
           One entry is one work. A kind of work, such as posters, is a filter, never an entry.
    figs   the real photos, videos and screenshots, in order
@@ -46,39 +46,39 @@ export const WORKS = {
     figs: [{ img: 'arc-trap', cap: 'Playtest.', alt: 'Hands move pawns on a colourful board surrounded by cards and tokens' }, { img: 'arc-trap-4', cap: 'The first paper version.', alt: 'A small paper board with dice and handwritten notes' }, { img: 'arc-trap-2', cap: 'The final board, 14 by 14 spaces. Each kind of space has its own colour and symbol.', alt: 'Board layout with grey mountains, blue rivers and coloured special spaces' }, { img: 'arc-trap-3', cap: 'Tiles and board base in CAD.', alt: 'CAD drawings of engraved tiles and a modular board base' }],
   },
   rain: {
-    title: 'A Cup of Rain', year: '2026', type: 'Light object', kinds: ['object'], cut: 'cover-rain', course: 'Connected Devices, NYU ITP',
+    title: 'A Cup of Rain', year: '2026', type: 'Light object', kinds: ['object'], cut: 'play-rain', course: 'Connected Devices, NYU ITP',
     text: 'A beaker of light that shows how much rain is forecast for New York. More rain means more lights. Tilt it and the light runs like water.',
     facts: [['Made with', 'Arduino, LED matrix, 3D print']],
     figs: [{ video: 'play-rain', img: 'play-rain', cap: 'Tilt test with an earlier version of the code.', alt: 'A hand tilts a flat translucent beaker and the lights inside flow to one corner' }],
   },
   mask: {
-    title: 'Mask in a Frame', year: '2025', type: 'Interactive installation', kinds: ['installation'], cut: 'cover-mask', course: 'Physical Computing, NYU ITP',
+    title: 'Mask in a Frame', year: '2025', type: 'Interactive installation', kinds: ['installation'], cut: 'play-mask', course: 'Physical Computing, NYU ITP',
     text: 'Stand close for a few seconds and a mask pushes out through the cut paper, lit from behind.',
     facts: [['With', 'Lingwu Li'], ['Made with', 'Arduino, distance sensor, linear actuator']],
     links: [blog('Midterm-Project-Week-6-2840213a130b801ebd6fd7080769f21d')],
     figs: [{ video: 'play-mask', img: 'play-mask', alt: 'A white mask pushes out of a black paper panel with red paper details' }],
   },
   sword: {
-    title: 'Infrared Sword', year: '2026', type: 'Game controller', kinds: ['object'], cut: 'cover-sword', course: 'New Arcade, NYU ITP',
+    title: 'Infrared Sword', year: '2026', type: 'Game controller', kinds: ['object'], cut: 'play-sword', course: 'New Arcade, NYU ITP',
     text: 'A model sword, cut short and fitted with infrared lights so a webcam can follow it. It became the controller for a fruit-slicing game.',
     facts: [['Made with', 'Unity, OpenCV, 3D-printed mounts']],
     links: [blog('New-Arcade-Midterm-Collection-3420213a130b800f892ec85fa2e3b028')],
     figs: [{ img: 'play-sword', cap: 'The infrared lights sit on the guard.', alt: 'A hand holds a short black sword with wires and infrared lights on the guard' }, { img: 'play-sword-2', cap: 'The game being set up in Unity.', alt: 'Unity scene with a wooden board and an apple' }],
   },
   arm: {
-    title: 'Robot Arm', year: '2026', type: 'Robot arm', kinds: ['object'], cut: 'cover-arm', course: 'OK Robot, NYU ITP',
+    title: 'Robot Arm', year: '2026', type: 'Robot arm', kinds: ['object'], cut: 'play-arm-2', course: 'OK Robot, NYU ITP',
     text: 'A human-shaped arm that starts to move when its camera sees a face. I modelled the shell, built it and wrote the code.',
     facts: [['With', 'Shentong (idea)'], ['Made with', 'Two ESP32 boards, LeRobot joints, hand model from the web']],
     figs: [{ img: 'play-arm-2', cap: 'Shell and joints in CAD.', alt: 'CAD render of a forearm, upper arm and hand' }, { img: 'play-arm', cap: 'The built arm.', alt: 'A 3D-printed arm with a realistic hand and visible motors lies on a table' }],
   },
   crank: {
-    title: 'Paper Crank', year: '2026', type: 'Paper mechanism', kinds: ['object'], cut: 'cover-crank', course: 'Automatons, NYU ITP',
+    title: 'Paper Crank', year: '2026', type: 'Paper mechanism', kinds: ['object'], cut: 'play-crank', course: 'Automatons, NYU ITP',
     text: 'A cardboard crank and slider that pulls folded paper open and pushes it shut again. A first test for an automaton.',
     facts: [['Made with', 'Cardboard and paper']],
     figs: [{ video: 'play-crank', img: 'play-crank', alt: 'Hands turn a cardboard crank and a strip of folded paper opens and closes' }],
   },
   switch: {
-    title: 'Pull Switch', year: '2026', type: 'Wearable light switch', kinds: ['object'], cut: 'cover-switch', course: 'Connected Devices, NYU ITP',
+    title: 'Pull Switch', year: '2026', type: 'Wearable light switch', kinds: ['object'], cut: 'play-switch', course: 'Connected Devices, NYU ITP',
     text: 'A wristband that turns a lamp on or off when you pull at the air, as if a cord were hanging there.',
     facts: [['Made with', 'Arduino with a motion sensor, smart lamp']],
     figs: [{ img: 'play-switch', alt: 'An Arduino board in a white 3D-printed case on a grey woven wristband' }, { img: 'play-switch-2', cap: 'The full idea also lets you pick the lamp by looking at it. That part is only a sketch.', alt: 'Sketch of a person looking at a lamp and pulling with one hand' }],
@@ -90,7 +90,7 @@ export const WORKS = {
     figs: [{ video: 'arc-bin', img: 'arc-bin', cap: 'Test with paper and a battery. The video has no sound.', alt: 'Paper and then a battery lie in the upper tray of a white bin' }, { img: 'arc-bin-2', cap: 'Section in CAD, with the planned mechanism below the tray.', alt: 'Coloured CAD section of the bin' }],
   },
   kitchen: {
-    title: 'Kitchen Safety Monitor', year: '2026', type: 'Sensor and dashboard', kinds: ['object', 'code'], cut: 'cover-kitchen', course: 'Connected Devices, NYU ITP',
+    title: 'Kitchen Safety Monitor', year: '2026', type: 'Sensor and dashboard', kinds: ['object', 'code'], cut: 'arc-kitchen', course: 'Connected Devices, NYU ITP',
     text: 'A sensor by the stove that watches heat and humidity, and a web page that turns red when the kitchen gets too hot and dry.',
     facts: [['With', 'Shentong, who set up the data connection, the server and the first dashboard'], ['My part', 'I rebuilt the server and the chart on my own to learn how they work, with help from AI']],
     figs: [{ img: 'arc-kitchen', cap: 'The device on the stove.', alt: 'A small white box with a sensor and a red light on a stove' }, { img: 'arc-kitchen-2', cap: 'The chart in my version, running on simulated data.', alt: 'Line chart of temperature and humidity' }],
@@ -102,43 +102,43 @@ export const WORKS = {
     figs: [{ video: 'arc-aidraw', img: 'arc-aidraw', cap: 'One recorded drawing, played back step by step.', alt: 'A line drawing of a flower appears stroke by stroke' }, { img: 'arc-aidraw-2', cap: 'The interface.', alt: 'Dark drawing software with an empty canvas, colours and a timeline' }],
   },
   spikes: {
-    title: 'Spiky Ball', year: '2026', type: 'Shader', kinds: ['code'], cut: 'cover-spikes', course: SHADER,
+    title: 'Spiky Ball', year: '2026', type: 'Shader', kinds: ['code'], cut: 'still-spikes', course: SHADER,
     text: 'A ball that grows long spikes when it is far from the ring, and turns smooth and white as it passes through. The vertex shader moves every point by its distance to the ring.',
     facts: [['Made with', 'three.js, GLSL'], ['Based on', `the course example ${template('2dqvd', 'blob portal')} from Elias Zananiri’s class. I replaced its soft, coloured blob with the spikes and the change from dark to white.`]], links: [box('xkt4s7')],
     figs: [{ video: 'play-spikes', img: 'play-spikes', cap: 'Recorded from the code.', alt: 'A white ball leaves a ring, turns dark and grows long spikes, then comes back smooth' }],
   },
   ripple: {
-    title: 'Pixel Ripple', year: '2026', type: 'Shader', kinds: ['code'], cut: 'cover-ripple', course: SHADER,
+    title: 'Pixel Ripple', year: '2026', type: 'Shader', kinds: ['code'], cut: 'still-ripple', course: SHADER,
     text: 'A blue surface that never lies quite still. Click it and a ripple spreads from that point. A second shader then turns the whole picture into large pixels.',
     facts: [['Made with', 'three.js, GLSL'], ['Based on', 'the course example “st-index-extent” from Elias Zananiri’s class. I added the ripple and the pixels.']], links: [box('3z2wfw')],
     figs: [{ video: 'play-ripple', img: 'play-ripple', cap: 'Recorded from the code, with three clicks added for the video.', alt: 'Bright rings appear and fade on a blue pixelated square' }],
   },
   galaxy: {
-    title: 'Particle Galaxy', year: '2026', type: 'Shader', kinds: ['code'], cut: 'cover-galaxy', course: SHADER,
+    title: 'Particle Galaxy', year: '2026', type: 'Shader', kinds: ['code'], cut: 'play-galaxy', course: SHADER,
     text: '16,384 particles circle one centre. Gravity pulls each of them at every step, all calculated on the graphics card, and a slider makes the pull stronger or weaker.',
     facts: [['Made with', 'three.js, GLSL'], ['Based on', `the course example ${template('87njd', 'particles instanced')} from Elias Zananiri’s class. I turned its box of coloured particles into a spinning disc with gravity.`]], links: [box('86hph6')],
     figs: [{ video: 'play-galaxy', img: 'play-galaxy', cap: 'Recorded from the same formulas, seen from slightly above.', alt: 'A disc of small white particles spins around a bright centre and slowly spreads' }],
   },
   planets: {
-    title: 'Small Solar System', year: '2026', type: 'three.js scene', kinds: ['code'], cut: 'cover-planets', course: SHADER,
+    title: 'Small Solar System', year: '2026', type: 'three.js scene', kinds: ['code'], cut: 'play-planets', course: SHADER,
     text: 'A sun, two planets and a moon. Each one is attached to the one it circles, so a single turn of the sun moves everything around it. The sun is also the only strong light.',
     facts: [['Made with', 'three.js']],
     figs: [{ video: 'play-planets', img: 'play-planets', cap: 'Recorded from the code.', alt: 'Two green planets and a small moon circle a yellow sun on black' }],
   },
   grass: {
-    title: 'Grass in the Wind', year: '2026', type: 'p5.js sketch', kinds: ['code'], cut: 'cover-grass', course: SHADER,
+    title: 'Grass in the Wind', year: '2026', type: 'p5.js sketch', kinds: ['code'], cut: 'play-grass', course: SHADER,
     text: 'A field of 2,500 blades of grass. Noise moves them like wind, and the mouse pushes them aside and turns their tips purple.',
     facts: [['Made with', 'p5.js; the noise part with help from Gemini']], links: [['Open the sketch', p5('AEqr1vY20')]],
     figs: [{ video: 'play-grass', img: 'play-grass', cap: 'Recorded from the code, with a mouse path added for the video.', alt: 'Green grass sways while a purple dent moves through it' }],
   },
   starwave: {
-    title: 'Star Waves', year: '2026', type: 'Shader', kinds: ['code'], cut: 'cover-starwave', course: SHADER,
+    title: 'Star Waves', year: '2026', type: 'Shader', kinds: ['code'], cut: 'play-starwave', course: SHADER,
     text: 'Waves run outwards from the centre, but the angle bends them, so the circles become six-pointed stars. The whole picture is one fragment shader.',
     facts: [['Made with', 'p5.js, GLSL']], links: [['Open the sketch', p5('KBWkvOibz')]],
     figs: [{ video: 'play-starwave', img: 'play-starwave', cap: 'Recorded from the code.', alt: 'Orange and turquoise star-shaped stripes move outwards' }],
   },
   portrait: {
-    title: 'Self-Portrait in Dots', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'cover-portrait', course: ICM,
+    title: 'Self-Portrait in Dots', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'play-portrait', course: ICM,
     text: 'The first assignment was a self-portrait. I wanted to look blurry and easy to miss, so the sketch reads colours from a photo and draws each one as a circle of random size.',
     facts: [['Made with', 'p5.js']], links: [ICM_BLOG, ['Open the sketch', p5('42iMRKLxW')]],
     figs: [{ img: 'play-portrait', alt: 'A portrait made of overlapping coloured circles on black' }],
@@ -156,7 +156,7 @@ export const WORKS = {
     figs: [{ img: 'play-roads', alt: 'A grey tiled road and a road of coloured dots grow in opposite directions' }],
   },
   flow: {
-    title: 'Flow Lines', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'cover-flow', course: ICM,
+    title: 'Flow Lines', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'play-flow', course: ICM,
     text: 'Hundreds of dots leave the left edge and follow the same invisible current. Each keeps its own colour, so together they draw the waves.',
     facts: [['Made with', 'p5.js, a vector field from sine waves and noise']], links: [ICM_BLOG, ['Open the sketch', p5('ECVE0Y5fQ')]],
     figs: [{ img: 'play-flow', alt: 'Rainbow-coloured dots form waves on black' }],
@@ -168,13 +168,13 @@ export const WORKS = {
     figs: [{ video: 'play-garden', img: 'play-garden', cap: 'Recorded from the code. Two rings are planted along the way.', alt: 'Green cells spread over white and turn into small red, blue and orange flowers' }],
   },
   rhythm: {
-    title: 'Four-Key Rhythm', year: '2025', type: 'Browser game', kinds: ['code'], cut: 'cover-rhythm', course: ICM,
+    title: 'Four-Key Rhythm', year: '2025', type: 'Browser game', kinds: ['code'], cut: 'play-rhythm-2', course: ICM,
     text: 'A rhythm game for four keys. The second version listens to a song, finds its beats and turns them into falling notes, and a hit bursts into sparks.',
     facts: [['Made with', 'p5.js and p5.sound, first version with help from ChatGPT']], links: [ICM_BLOG, ['Play the second version', p5('jDtkEMNqM')], ['First version', p5('Z9gIyIwkA')]],
     figs: [{ img: 'play-rhythm-2', cap: 'First version.', alt: 'Blue and green circles fall in four lanes towards a yellow line' }, { img: 'play-rhythm', cap: 'Second version, with sparks after a hit.', alt: 'Green circles fall in the second of four lanes above yellow sparks' }],
   },
   life: {
-    title: 'Game of Music Life', year: '2025', type: 'Music sketch', kinds: ['code'], cut: 'cover-life', course: `${ICM}, final weeks`,
+    title: 'Game of Music Life', year: '2025', type: 'Music sketch', kinds: ['code'], cut: 'play-life', course: `${ICM}, final weeks`,
     text: 'Conway’s Game of Life turned into a score. The grid freezes block by block, each block becomes a note, and the finished pattern plays as a loop.',
     facts: [['Made with', 'p5.js, final version written with help from Gemini']], links: [ICM_BLOG, ['Play it with sound', p5('xYElfG36N')], ['First version', p5('z6kcivP7c')]],
     figs: [{ video: 'play-life', img: 'play-life', cap: 'Final version. The video has no sound.', alt: 'Green cells move on a black grid and turn white, block by block, with note names' }, { img: 'play-life-1', cap: 'First version: a bar scans the grid, and the height of a cell decides melody, chord or bass.', alt: 'Blue and green cells on a black grid with a grey scanning bar' }],
@@ -228,25 +228,25 @@ export const WORKS = {
     figs: [{ img: 'arc-poster-2', alt: 'Dark isometric infographic of a fabric factory' }],
   },
   device: {
-    title: 'Desktop Device', year: '', when: 'Before 2025', type: 'Product study', kinds: ['object'], cut: 'cover-render', course: '',
+    title: 'Desktop Device', year: '', when: 'Before 2025', type: 'Product study', kinds: ['object'], cut: 'arc-render', course: '',
     text: 'A red box with a tilted dark front and a handle.',
     facts: [],
     figs: [{ img: 'arc-render', alt: 'Render of a red box with a dark slanted front' }],
   },
   bike: {
-    title: 'Cargo Bike', year: '', when: 'Before 2025', type: 'Product study', kinds: ['object'], cut: 'cover-bike', course: '',
+    title: 'Cargo Bike', year: '', when: 'Before 2025', type: 'Product study', kinds: ['object'], cut: 'arc-render-2', course: '',
     text: 'A cargo bike whose load is split into boxes that lift out one by one.',
     facts: [],
     figs: [{ img: 'arc-render-2', alt: 'Yellow cargo bike with blue boxes' }],
   },
   dragonfly: {
-    title: 'Dragonfly Aircraft', year: '', when: 'Before 2025', type: 'Product study', kinds: ['object'], cut: 'cover-dragonfly', course: '',
+    title: 'Dragonfly Aircraft', year: '', when: 'Before 2025', type: 'Product study', kinds: ['object'], cut: 'arc-render-4', course: '',
     text: 'An aircraft with the body and the four wings of a dragonfly.',
     facts: [],
     figs: [{ img: 'arc-render-4', cap: 'Model.', alt: 'Grey model of an aircraft with four long wings' }, { img: 'arc-render-3', cap: 'Sketches.', alt: 'Sketches of an orange aircraft with dragonfly wings' }],
   },
   mask02: {
-    title: 'Stones Gate 02', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'cover-drawings', course: '',
+    title: 'Stones Gate 02', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-1', course: '',
     text: 'A masked figure in a suit. Stones Gate, 石门, is the name I sign with.',
     facts: [],
     figs: [{ img: 'arc-draw-1', alt: 'A figure with a black mask and golden horns' }],
@@ -264,19 +264,19 @@ export const WORKS = {
     figs: [{ img: 'arc-draw-3', alt: 'A figure with blue hair in a red and green storm' }],
   },
   scarf: {
-    title: 'Orange Scarf', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'cover-scarf', course: '',
+    title: 'Orange Scarf', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-4', course: '',
     text: 'A young knight with a scarf in the wind.',
     facts: [],
     figs: [{ img: 'arc-draw-4', alt: 'A knight with an orange scarf' }],
   },
   ronin: {
-    title: 'Ronin', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'cover-ronin', course: '',
+    title: 'Ronin', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-5', course: '',
     text: 'A fighter in a loose red and blue coat.',
     facts: [],
     figs: [{ img: 'arc-draw-5', alt: 'A fighter in a red and blue coat' }],
   },
   cosmonaut: {
-    title: 'Cosmonaut', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'cover-cosmonaut', course: '',
+    title: 'Cosmonaut', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-6', course: '',
     text: 'A barefoot cosmonaut in a red space suit.',
     facts: [],
     figs: [{ img: 'arc-draw-6', alt: 'A figure in a red space suit in front of a poster of the moon' }],
@@ -288,7 +288,7 @@ export const WORKS = {
     figs: [{ img: 'arc-draw-7', alt: 'Two friends, one blowing bubble gum' }],
   },
   knight: {
-    title: 'Knight', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'cover-knight', course: '',
+    title: 'Knight', year: '', when: 'Before 2025', type: 'Illustration', kinds: ['illustration'], cut: 'arc-draw-8', course: '',
     text: 'A knight in white and blue.',
     facts: [],
     figs: [{ img: 'arc-draw-8', alt: 'A blond knight with a sword' }],
