@@ -187,6 +187,24 @@ li:has(+li .first) .row{padding-bottom:22px}
 .sling.ways{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--gap)}.sling.ways>div{display:grid;grid-template-columns:3fr 2fr;gap:18px;align-items:end}.sling.ways img{background:none;aspect-ratio:auto;width:auto;height:clamp(170px,19vw,290px);margin:0 auto}.sling.ways svg{width:auto;height:clamp(140px,14vw,210px);margin:0 auto}.sling.ways p{grid-column:1/-1}
 .sling.survey{display:grid;grid-template-columns:repeat(4,1fr);gap:32px var(--gap)}.sling.survey>div{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:8px}.sling.survey h3{font-size:16px;line-height:1.35;letter-spacing:0;text-wrap:balance}.sling.survey small{color:var(--soft);font-size:13px}.sling.survey svg{max-width:210px;margin:6px 0 8px}.sling.survey dl>div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #ddd}.sling.survey dt i{display:inline-block;width:9px;height:9px;margin-right:7px}.sling.survey dd{font-weight:600}
 @container (max-width:880px){.sling .art ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 22px;margin-top:18px}.sling .art li{position:static;width:auto!important}.sling .marks{display:block}.sling svg .marks circle{fill:var(--orange-text);stroke:none}.sling .marks text{fill:#fff;font-size:34px;font-weight:700;text-anchor:middle;dominant-baseline:central}}
+/* Reverse Slingshot (look: 'vfc'). Titles left, text right; the page opens and closes on the grey of the renders, so the pictures have no edges there. */
+.vfc{--night:#3b3b3b;--space:clamp(72px,8.4vw,136px)}
+.vfc .hero{margin:0 calc(-1*var(--pad)) var(--space) 0}.vfc .part{margin-bottom:var(--space)}
+.vfc .say{display:grid;grid-template-columns:subgrid;gap:0 var(--gap);align-content:start;margin-bottom:clamp(12px,1.8vw,28px)}.vfc .say>*{grid-column:6/-1}
+.vfc .say h2{grid-column:1/6;grid-row:1/9;margin:0;padding-right:6%;font-size:clamp(28px,2.7vw,44px);line-height:1.12;letter-spacing:-.035em}
+.vfc .broad img{aspect-ratio:2.1;object-fit:cover}.vfc .fill pre{flex:1}.vfc .c5.fill img{object-position:2% 50%}
+.vfc pre{display:flex;flex-direction:column;justify-content:center;height:100%;padding:24px 28px;background:var(--night);color:#eee}
+.vfc .sling{line-height:1.5}
+.vfc .posters figure{margin:0}.vfc .ways{gap:var(--gap)}.vfc .ways>div{position:relative;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;align-items:start;background:#ebebeb}.vfc .ways>:last-child{background:#f8d8ca}
+.vfc .ways p{grid-row:1;padding:22px clamp(120px,11.5vw,180px) 0 24px;min-height:clamp(120px,11vw,170px)}.vfc .ways p b{font-size:19px;line-height:1.3;margin-bottom:4px}.vfc .ways span{max-width:42ch;color:#333}.vfc .ways img{align-self:end;height:clamp(250px,29vw,470px);max-width:none;margin:12px auto 0}.vfc .ways svg{position:absolute;right:20px;top:20px;width:auto;height:clamp(104px,10.4vw,160px)}
+.vfc .survey svg{max-width:none;margin:12px 0 14px}.vfc .survey h3{font-size:17px}
+.vfc .aside .say{grid-column:1/5;grid-row:1/3;display:block;position:sticky;top:32px;align-self:start}.vfc .aside .say h2{padding:0;margin-bottom:.6em}.vfc .aside figure{grid-column:5/-1}
+.vfc .night{position:relative;z-index:0;margin-right:calc(-1*var(--pad));margin-bottom:0;padding:clamp(40px,4.6vw,76px) 0 0 clamp(24px,3vw,48px);gap:0 var(--gap);background:var(--night);color:#fff}
+.vfc .night .say{margin:0 var(--pad) clamp(32px,4vw,64px) 0}.vfc .night figcaption{position:relative;color:#d6d6d6}
+.vfc .night .bleed{margin-left:calc(-1*clamp(24px,3vw,48px))}.vfc .night .bleed figcaption{position:absolute;left:clamp(24px,3vw,48px);bottom:22px;padding:0;color:#fff}.vfc .night .bleed{position:relative}
+.vfc .night .gun{margin:0 var(--pad) 0 0}.vfc .night .gun img{aspect-ratio:3.7;object-fit:cover}.vfc .night .short{margin-top:clamp(20px,3vw,48px)}.vfc .night .short img{transform:translateX(-4.3%);clip-path:inset(0 0 0 4.3%)}.vfc .night .gun figcaption{padding:0}
+.vfc .night .c6 figcaption{padding:0 0 clamp(28px,3vw,48px)}
+.vfc+.next{margin-top:clamp(44px,5vw,80px)}
 /* The flow chart of Sustainable Memory (js/flow.js): one drawing for wide screens, one for phones */
 .flow{display:block;width:100%;height:auto;overflow:visible;font-size:15px}.flow text{fill:currentColor;text-anchor:middle;dominant-baseline:central}.flow .verb,.flow .group{fill:var(--soft,#5f5f5f);font-size:14px}.flow .group{text-anchor:start;font-weight:600}
 .flow path{fill:none;stroke:currentColor}.flow .back{stroke-dasharray:4 4}.flow :is(rect,circle){fill:none;stroke:currentColor}.flow .on{fill:currentColor}.flow .on+text{fill:#fff;font-weight:600}.flow .tip{fill:currentColor;stroke:none}.flow.tall{display:none;font-size:13.5px}.flow.tall .verb{font-size:12.5px;text-anchor:start}
@@ -359,6 +377,9 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   .row .year{display:none}.row.first .year{display:block;grid-column:1/-1;grid-row:auto;padding:0 0 8px;color:#000}.row.first .mini{grid-row:2/4}
   .part.two figure{grid-column:1/-1}
   .plan{grid-template-columns:1fr 1fr}.plan figure[class],.plan.beside .say{grid-column:1/-1;grid-row:auto}.beside.flip .c7{grid-column:1/-1;grid-row:auto}.plan figure.half{grid-column:auto}
+  .vfc .hero{margin-inline:calc(-1*var(--pad))}.vfc .say,.vfc .aside .say{display:block;position:static;grid-column:1/-1;grid-row:auto}.vfc .say h2{padding:0;margin-bottom:.5em}.vfc .aside figure{grid-column:1/-1}.vfc pre{display:block;height:auto;padding:16px}.vfc .broad img{aspect-ratio:3/2}
+  .vfc .ways img{height:270px;margin-top:18px}.vfc .ways svg{height:112px;top:16px;right:14px}.vfc .ways p{padding:18px 118px 0 18px}
+  .vfc .night{margin-inline:calc(-1*var(--pad));padding-left:var(--pad)}.vfc .night figure.bleed{margin-inline:calc(-1*var(--pad)) 0}.vfc .night .bleed figcaption{left:var(--pad);bottom:12px}.vfc .night .c6{margin-right:var(--pad)}
   .sling.ages .grow{display:none}.sling.ages ol{grid-template-columns:1fr;gap:18px}.sling.ages li{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}.sling.ages li svg{width:72px;margin:0}.sling.ways{grid-template-columns:1fr}.sling.survey{grid-template-columns:1fr 1fr}.sling .refs>div{grid-template-rows:auto 90px 1fr}.sling .refs svg{height:90px}
   .flow.wide{display:none}.flow.tall{display:block}.plan .fill img{flex:none;height:auto}.plan .half img{aspect-ratio:1;object-fit:cover}
   .system .notes p{display:none}.system .notes>div{right:-8px}.system .notes b{font-size:13px}.system .key{display:grid;gap:8px;order:1}.system .chain{order:2}.system dd{margin:0;color:#333}.system h3 span{padding-right:0}.system .inner{margin-inline:8px}.system .inner .cell,.system .first{margin-inline:8px}.system .inner .first .cell{margin-inline:0}.system .inner ul{gap:6px;padding-inline:8px}.system .inner li{padding:5px 6px;font-size:13px}.system .pair{margin-inline:17px;gap:6px}
@@ -384,4 +405,5 @@ html:lang(zh) :is(.lede,.who,.sub,.viewer figcaption){line-height:1.75}
 html:lang(zh) .facts{line-height:1.5;gap:9px;margin-top:18px}
 html:lang(zh) :is(figcaption,.demo small,.diagram,.loop p,.time>span,.row,.cap){line-height:1.6}
 html:lang(zh) :is(.part p,.lede,.viewer figcaption p){text-wrap:pretty}
+html:lang(zh) .vfc .say h2{word-break:keep-all;overflow-wrap:break-word;line-height:1.3}
 html:lang(zh) .say p+p{margin-top:1em}
