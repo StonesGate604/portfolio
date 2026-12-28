@@ -151,7 +151,6 @@ export default {
  "assist-hand-1": [320, 350],
  "assist-hand-2": [320, 320],
  "assist-hand-3": [320, 283],
- "assist-layers": [1087, 2030],
  "assist-detect": [696, 570],
  "assist-hand": [696, 570],
  "tabletop-exploded": [1218, 1336],

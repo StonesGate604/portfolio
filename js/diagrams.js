@@ -1,20 +1,17 @@
 /* Diagrams for the Translucent Board Game Assistance System. The drawings are Kevin's pixel art, cut out; words, lines and grids are drawn here, so both languages stay readable at any size. */
 import SIZES from './sizes.js';
+import { system } from './system.js';
 
 const T = {
   en: {
     input: 'Input', output: 'Output', camera: 'Camera and computer vision', light: 'Light under the map',
     hands: [['Point', 'A resource, a target, a place.'], ['Select', 'Just before picking something up.'], ['Grasp', 'Holding a piece or a resource.']],
-    layers: ['Camera', 'Hand', 'Pieces', 'Translucent board', 'LED board', 'Support plate', 'Aluminium frame', 'Connectors', 'Arduino'],
-    flow: [['Camera', 'Films the table from above.'], ['OpenCV', 'Finds the objects and the hand in each picture.'], ['Unity', 'Puts them on a grid, applies the rule, draws the light.'], ['USB', 'Carries one colour value for every light.'], ['Arduino', 'Sets the LEDs, then waits for the next picture.']],
     grid: ['Pointer: the hand', 'Two pieces', 'Rule grid', 'Light grid'],
     number: 'Light', value: 'Value',
   },
   zh: {
     input: '输入', output: '输出', camera: '摄像头和计算机视觉', light: '地图下面的光',
     hands: [['指', '资源、攻击目标、位置。'], ['选', '拿起东西之前的那一刻。'], ['抓', '拿着棋子或资源。']],
-    layers: ['摄像头', '手', '棋子', '半透明板', 'LED 板', '支撑板', '铝型材框架', '连接件', 'Arduino'],
-    flow: [['摄像头', '从上方拍摄桌面。'], ['OpenCV', '在每帧画面里找到物体和手。'], ['Unity', '把它们放到网格上，套用规则，画出灯光。'], ['USB', '传送每一颗灯的颜色值。'], ['Arduino', '点亮 LED，再等下一帧。']],
     grid: ['光标：手的位置', '两个棋子', '规则网格', '灯光网格'],
     number: '灯号', value: '数值',
   },
@@ -51,8 +48,7 @@ export const diagram = (name, lang) => {
     question: () => loop(pic('assist-board'), '', `${t.input}<b>?</b>`, `${t.output}<b>?</b>`),
     answer: () => loop(pic('assist-stack'), pic('assist-camera', 'cam'), t.camera, t.light),
     hands: () => `<ul class="hands">${t.hands.map(([h, p], i) => `<li>${pic(`assist-hand-${i + 1}`)}<b>${h}</b><span>${p}</span></li>`).join('')}</ul>`,
-    layers: () => labelled(pic('assist-layers'), '1000/1120', [[59, 1.9], [90, 17.2], [60, 25], [98, 30.7], [93, 42.4], [94, 57.2], [91, 72], [90, 87.5], [59, 97.7]], t.layers),
-    flow: () => `<ol class="flow">${t.flow.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol>`,
+    system: () => system(lang),
     grids: () => labelled(grids(), '1000/660', [[73, 2.6], [77.5, 26], [96.5, 33.2], [97, 71.7]], t.grid, 'low'),
     values: () => `<dl class="values"><div><dt>${t.number}</dt><dd></dd><dd>${t.value}</dd></div>${VALUES.map((v, i) => `<div><dt>${i + 6}</dt><dd><i style="background:${v ? colour(v) : '#2b2b2b'}"></i></dd><dd>${v}</dd></div>`).join('')}</dl>`,
   }[name]();

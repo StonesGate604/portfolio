@@ -180,8 +180,21 @@ figure .cutout,.part.two figure .cutout{display:block;width:100%;height:auto;asp
 .labelled{position:relative;max-width:780px;font-size:16px}.labelled>.cutout{position:absolute;inset:0 auto auto 0;width:60%}
 .labelled ul{position:absolute;inset:0}.labelled li{position:absolute;left:67%;right:0;padding-left:8px;transform:translateY(-50%)}
 .labelled li i{position:absolute;right:100%;top:50%;border-top:1px solid #000}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0 26px;font-size:15px}.flow li{position:relative;padding-top:12px;border-top:2px solid #000}
-.flow li:not(:last-child):after{content:"";position:absolute;right:-17px;top:-7px;border:6px solid transparent;border-left:10px solid #000;border-right:0}.flow b{display:block;font-size:17px;font-weight:600}.flow span{color:var(--soft)}
+/* The whole system: the table on the left, the programs on the right (js/system.js) */
+.system{display:grid;max-width:1120px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);font-size:15px}.system svg{display:block;width:100%;height:auto;aspect-ratio:740/988;max-height:none;overflow:visible}.system .ends{display:none}
+.system text{font-size:18px;fill:#000;stroke:none}.back path{fill:none;stroke:var(--orange);stroke-width:3}.back .head{fill:var(--orange);stroke:none}
+.chain{display:flex;flex-direction:column}.down{position:relative;flex:1 0 26px}
+.step{position:relative;border:1.5px solid #000}.step h3{margin:0;padding:3px 12px 4px;background:#000;color:#fff;font-size:15px;font-weight:600;line-height:1.5}
+.system p,.system p+p{max-width:none;margin:0;color:var(--soft);line-height:1.4}.step>p{padding:8px 12px 10px}.system b{display:block;font-weight:600}
+.inner{position:relative;margin:12px 12px 0;padding:8px 12px 12px;border:1px solid #000}.inner:last-child{margin-bottom:12px}.inner+.inner{margin-top:20px}
+.inner ul{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.inner li{padding:5px 8px;border:1px solid #000;line-height:1.3}
+.unity{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 10px}.unity>b{grid-column:1/-1;margin-bottom:-14px}.unity>div{position:relative;grid-column:1/-1;padding:6px 10px 8px;border:1px solid #000}.unity>.map{grid-column:1/3}
+/* Arrows down: from box to box, and the gesture, which goes straight to the game program */
+.down:before,.inner+.inner:before,.unity>div+div:before,.map+.past+div:before,.past:before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:20px;margin-left:-1px;background:#000}
+.down:after,.inner+.inner:after,.unity>div+div:after,.map+.past+div:after,.past:after{content:"";position:absolute;left:50%;bottom:100%;margin-left:-5.5px;border:5px solid transparent;border-top:8px solid #000;border-bottom:0}
+.unity>.map+.past+div:before{left:33.3%}.unity>.map+.past+div:after{left:33.3%}
+.down:before{top:0;bottom:0;height:auto}.down:after{bottom:0}
+.past{position:relative;margin:-14px 0 -20px}.past:before{top:-56px;bottom:0;height:auto}.past:after{bottom:0}
 .values{display:grid;grid-template-columns:auto repeat(7,1fr);max-width:780px;font-size:15px;font-variant-numeric:tabular-nums}.values div{display:grid;gap:8px;justify-items:center}.values>:first-child{justify-items:start;padding-right:14px;color:var(--soft)}
 .values dt{color:var(--soft)}.values dd{min-height:1.4em}.values dd:nth-of-type(1){display:grid;place-items:center;width:100%;height:52px;background:#000}.values>:first-child dd:nth-of-type(1){background:none}.values i{width:26px;height:26px;border-radius:50%}
 pre{margin:0;padding:18px 20px;overflow-x:auto;background:var(--panel);font:14px/1.6 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;letter-spacing:0;tab-size:2}
@@ -270,6 +283,7 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   .facts{gap:7px;margin-top:14px;font-size:14px;line-height:1.4}
   .facts dt{font-size:13px}
 }
+@media(max-width:1359px){.system{grid-template-columns:minmax(0,1fr);gap:28px;max-width:620px}.system .ends{display:inline}.system .link{display:none}}
 @media(max-width:1199px){.row3{grid-template-columns:1fr 1fr}}
 @media(max-width:1023px){
   .archive{display:block}.peek{display:none}
@@ -317,7 +331,7 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   .row{grid-template-columns:56px minmax(0,1fr)}.mini{grid-column:1}.row strong,.row .type{grid-column:2}
   .row .year{display:none}.row.first .year{display:block;grid-column:1/-1;grid-row:auto;padding:0 0 8px;color:#000}.row.first .mini{grid-row:2/4}
   .part.two figure{grid-column:1/-1}
-  .flow{grid-template-columns:1fr;gap:0}.flow li{padding:0 0 18px 24px;border-top:0;border-left:2px solid #000}.flow li:last-child{padding-bottom:0}.flow li:not(:last-child):after{right:auto;top:auto;left:-7px;bottom:0;border:6px solid transparent;border-top:10px solid #000;border-bottom:0}
+  .system{font-size:14px}.system text{font-size:25px}.step h3{font-size:14px}.inner{margin-inline:8px;padding-inline:8px}.inner li{padding:4px 6px}
   .labelled{font-size:14px}.labelled li{padding-left:6px;line-height:1.2}.loop{font-size:14px}.hands li{font-size:14px}.values{font-size:12.5px}.values>:first-child{padding-right:8px}pre{padding:14px;font-size:13px}
   .part.two figure img{aspect-ratio:auto}
   .cv li{grid-template-columns:1fr}
