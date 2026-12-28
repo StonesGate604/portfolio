@@ -1,6 +1,7 @@
 import { SHOWN } from './projects.js';
 import { EMAIL, GITHUB } from './about.js';
 import { TEXT, firstLang, keepLang } from './lang.js';
+import { diagram } from './diagrams.js';
 import { sentence, playSentence } from './home.js';
 import SIZES from './sizes.js';
 
@@ -24,7 +25,9 @@ const clip = (m, alt, controls) => {
 /* A drawing that draws itself when it comes into view; a click draws it again */
 const drawn = (m, alt) => `<div class="draw${m.loop ? '' : ' again'}" data-draw="${m.draw}" ${m.loop ? 'role="img"' : 'role="button" tabindex="0"'} aria-label="${alt}"></div>`;
 /* The playable F'all cabinet, filled in by js/fall.js */
-const show = (m, alt, controls) => m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
+/* A piece of the project's own code */
+const listing = m => `<pre tabindex="0" lang="en" aria-label="${m.alt}"><code>${m.code.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre>`;
+const show = (m, alt, controls) => m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
 
 /* Browser tab icon: a project can bring its own, every other page uses the site's.
    The link is replaced, because some browsers ignore a changed href. */
@@ -78,7 +81,7 @@ const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTR
   `<div class="filters" role="group" aria-label="${UI.filterArchive}">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${name}<small>${rows.filter(r => !k || r.kinds.includes(k)).length}</small></button>`).join('')}</div>
   <div class="archive"><ol class="rows">${rowsHTML()}</ol><div class="peek" aria-hidden="true"><img alt=""></div></div>${foot()}`];
 
-const figure = f => `<figure>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
+const figure = f => `<figure${f.wide ? ' class="wide"' : ''}>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
 const projectView = (id, f) => {
   const p = PROJECTS[id], list = f.list.includes(id) ? f.list : SHOWN.includes(id) ? SHOWN : archived;
   const next = list[(list.indexOf(id) + 1) % list.length];

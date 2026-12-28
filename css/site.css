@@ -43,9 +43,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .hello{display:flex;flex-direction:column;min-height:calc(100vh - 46px - 98px)}
 .line{margin:auto 0 0;max-width:7.9em;font-size:clamp(56px,min(8.6vw,16vh),176px);line-height:1.08;letter-spacing:-.045em;text-wrap:wrap}
 .keep{white-space:nowrap}
-:lang(zh) .line{max-width:7.5em;font-size:clamp(56px,min(8.4vw,15vh),168px);line-height:1.2;letter-spacing:-.02em}
-:lang(zh) :is(h1,h2,h3,.filters,.next strong,.row strong){letter-spacing:0}
-:lang(zh) .line b{letter-spacing:-.02em}
+:lang(zh) .line{max-width:7.5em;font-size:clamp(56px,min(8.4vw,15vh),168px);line-height:1.22;letter-spacing:0}
+:lang(zh) .line b{letter-spacing:0}
 :lang(zh) .stop{margin-left:.12em}
 .act{position:relative;display:inline-block;white-space:nowrap;cursor:default;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .act b{display:inline-block;font-weight:inherit;transform-origin:50% 82%}
@@ -167,7 +166,25 @@ li:has(+li .first) .row{padding-bottom:22px}
 .part p{max-width:62ch}.part p+p{margin-top:.8em}
 /* A bar of minutes: each stretch as wide as it took */
 .time{display:flex;gap:4px;margin:6px 0}.time>span{min-width:0;padding-top:10px;border-top:14px solid #000;font-size:15px;line-height:1.35}.time>:nth-child(2){border-color:var(--orange)}.time>:last-child{border-color:#c9c9c9}.time b{display:block;font-size:clamp(22px,1.8vw,28px);line-height:1.2}
-.part.two figure{grid-column:auto}
+.part.two figure{grid-column:auto}.part.two .wide{grid-column:1/-1}
+/* Diagrams: cut-outs straight on the page, with real text beside them (js/diagrams.js) */
+.diagram{padding:clamp(12px,1.6vw,28px) 0;line-height:1.4}.diagram :is(ul,ol,dl,dd){margin:0;padding:0;list-style:none}
+figure .cutout,.part.two figure .cutout{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:none}
+.loop{display:grid;grid-template-columns:1.35fr 1fr .85fr;gap:clamp(8px,1vw,16px);align-items:center;font-size:15px}
+.loop>div{display:grid;gap:12px;text-align:center}.loop p,.loop p+p{margin:0;line-height:1.35}.loop p b{display:block;font-size:22px;line-height:1.2;color:var(--orange-text)}
+.loop span{position:relative;display:block;height:12px}.loop .arrow{position:absolute;inset:0;width:100%;height:100%}.arrow path{stroke:#000;stroke-width:2}
+.tip{position:absolute;right:-1px;top:0;border:6px solid transparent;border-left:10px solid #000;border-right:0}.tip.left{right:auto;left:-1px;border:6px solid transparent;border-right:10px solid #000;border-left:0}
+.part figure .loop .cam{width:48px;margin:0 auto 8px}
+.hands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px clamp(16px,4vw,64px)}.hands li{display:grid;align-content:end;font-size:15px}
+.hands .cutout{height:clamp(84px,11vw,170px);object-position:left bottom;margin-bottom:14px}.hands b{font-size:17px;font-weight:600}.hands span{color:var(--soft)}
+.labelled{position:relative;max-width:780px;font-size:16px}.labelled>.cutout{position:absolute;inset:0 auto auto 0;width:60%}
+.labelled ul{position:absolute;inset:0}.labelled li{position:absolute;left:67%;right:0;padding-left:8px;transform:translateY(-50%)}
+.labelled li i{position:absolute;right:100%;top:50%;border-top:1px solid #000}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0 26px;font-size:15px}.flow li{position:relative;padding-top:12px;border-top:2px solid #000}
+.flow li:not(:last-child):after{content:"";position:absolute;right:-17px;top:-7px;border:6px solid transparent;border-left:10px solid #000;border-right:0}.flow b{display:block;font-size:17px;font-weight:600}.flow span{color:var(--soft)}
+.values{display:grid;grid-template-columns:auto repeat(7,1fr);max-width:780px;font-size:15px;font-variant-numeric:tabular-nums}.values div{display:grid;gap:8px;justify-items:center}.values>:first-child{justify-items:start;padding-right:14px;color:var(--soft)}
+.values dt{color:var(--soft)}.values dd{min-height:1.4em}.values dd:nth-of-type(1){display:grid;place-items:center;width:100%;height:52px;background:#000}.values>:first-child dd:nth-of-type(1){background:none}.values i{width:26px;height:26px;border-radius:50%}
+pre{margin:0;padding:18px 20px;overflow-x:auto;background:var(--panel);font:14px/1.6 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;letter-spacing:0;tab-size:2}
 [data-bare],.again{cursor:pointer}
 figure>.draw{aspect-ratio:4/3;padding:9%;background:var(--panel)}
 .hero .draw{padding:0 9%}
@@ -278,9 +295,27 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   .row{grid-template-columns:56px minmax(0,1fr)}.mini{grid-column:1}.row strong,.row .type{grid-column:2}
   .row .year{display:none}.row.first .year{display:block;grid-column:1/-1;grid-row:auto;padding:0 0 8px;color:#000}.row.first .mini{grid-row:2/4}
   .part.two figure{grid-column:1/-1}
+  .flow{grid-template-columns:1fr;gap:0}.flow li{padding:0 0 18px 24px;border-top:0;border-left:2px solid #000}.flow li:last-child{padding-bottom:0}.flow li:not(:last-child):after{right:auto;top:auto;left:-7px;bottom:0;border:6px solid transparent;border-top:10px solid #000;border-bottom:0}
+  .labelled{font-size:14px}.labelled li{padding-left:6px;line-height:1.2}.loop{font-size:14px}.hands li{font-size:14px}.values{font-size:12.5px}.values>:first-child{padding-right:8px}pre{padding:14px;font-size:13px}
   .part.two figure img{aspect-ratio:auto}
   .cv li{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   *,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}
 }
+
+/* Chinese: characters fill their whole square, so they need more room between lines than Latin letters and no tightening between characters.
+   Quotes, dashes and dots come from the Chinese font; in Open Sans they are too narrow beside Chinese characters. */
+@font-face{font-family:"Zh marks";src:local("PingFangSC-Regular"),local("PingFang SC"),local("Microsoft YaHei"),local("MicrosoftYaHei"),local("Noto Sans SC"),local("Noto Sans CJK SC");unicode-range:U+B7,U+2014,U+2018-201D,U+2026}
+@font-face{font-family:"Zh marks";font-weight:600 700;src:local("PingFangSC-Semibold"),local("Microsoft YaHei Bold"),local("MicrosoftYaHei-Bold"),local("Noto Sans SC Bold"),local("Noto Sans CJK SC Bold");unicode-range:U+B7,U+2014,U+2018-201D,U+2026}
+html:lang(zh) body{font-family:"Zh marks","Open Sans","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.8;line-break:strict}
+html:lang(zh) :is(h1,h2,h3,.filters,.next strong,.row strong,.cv h3){letter-spacing:0}
+html:lang(zh) :is(.info h1,.next strong){line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
+html:lang(zh) .cv h3{line-height:1.6}
+@media(min-width:768px){html:lang(zh) .hello{min-height:calc(100vh - 46px - 102px)}}
+html:lang(zh) :is(.part h2,.viewer h2,.cap h3,.cv h2){line-height:1.4}
+html:lang(zh) :is(.lede,.who,.sub,.viewer figcaption){line-height:1.75}
+html:lang(zh) .facts{line-height:1.5;gap:9px;margin-top:18px}
+html:lang(zh) :is(figcaption,.demo small,.diagram,.loop p,.time>span,.row,.cap){line-height:1.6}
+html:lang(zh) :is(.part p,.lede,.viewer figcaption p){text-wrap:pretty}
+html:lang(zh) .say p+p{margin-top:1em}
