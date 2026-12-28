@@ -2,6 +2,7 @@
 import SIZES from './sizes.js';
 import { system } from './system.js';
 import { flow } from './flow.js';
+import { slingshot } from './slingshot.js';
 
 const T = {
   en: {
@@ -44,6 +45,7 @@ const VALUES = [0, 0, 13973, 7602, 7602, 0, 0];
 const colour = v => `rgb(${(v >> 11) * 255 / 31 | 0},${(v >> 5 & 63) * 255 / 63 | 0},${(v & 31) * 255 / 31 | 0})`;
 
 export const diagram = (name, lang) => {
+  if (name.startsWith('sling-')) return slingshot(name.slice(6), lang);
   const t = T[lang] || T.en;
   return {
     question: () => loop(pic('assist-board'), '', `${t.input}<b>?</b>`, `${t.output}<b>?</b>`),
