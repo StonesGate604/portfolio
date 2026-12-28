@@ -1,6 +1,6 @@
 // Pixel size of every image, so the page can reserve its space before it loads.
 export default {
- "about": [1080, 1162],
+ "about": [1200, 1292],
  "arc-aidraw-2": [1500, 1142],
  "arc-aidraw": [1280, 600],
  "arc-bag-2": [1200, 792],
