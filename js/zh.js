@@ -407,9 +407,12 @@ export const WORKS = {
 export const GALLERY_INTRO = '插画和海报。我在画上署名“石门”（Stones Gate）。';
 export const GALLERY = {
   mask02: { title: '石门 02', alt: '穿西装的人物，戴黑色面具，长着金色的角' },
+  mask03: { title: '石门 03', alt: '金色兽首，长着黑色长耳，戴面罩，张着嘴' },
   samurai: { title: '武士', alt: '黄底上穿现代野战装备的武士' },
   storm: { title: '风暴', alt: '红绿风暴里的蓝发人物，穿着刺绣衣服' },
+  'rina-quin': { text: '为学生动漫社的吉祥物 RINA 和 QUIN 画的插画。', alt: '两个长着兽耳的女孩，一个白发，一个橙发，在亮蓝色图案前眨眼' },
   bubblegum: { title: '泡泡糖', alt: '两个朋友，一个在吹泡泡糖' },
+  earring: { title: '十字耳坠', alt: '黑发遮住眼睛的人，戴十字耳坠，粉色背景' },
   scarf: { title: '橙色围巾', alt: '年轻的骑士，橙色围巾在风里飘' },
   ronin: { title: '浪人', alt: '穿宽松红蓝外衣的斗士' },
   cosmonaut: { title: '宇航员', alt: '光脚的人物，穿红色宇航服，身后是月球海报' },

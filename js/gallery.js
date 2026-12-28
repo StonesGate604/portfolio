@@ -7,14 +7,17 @@ export const GALLERY_INTRO = 'Illustrations and posters. I sign my drawings Ston
 
 export const SHELVES = [['', 'All'], ['illustration', 'Illustrations'], ['poster', 'Posters']];
 
-const drawing = (img, title, alt) => ({ kind: 'illustration', img, title, when: 'Before 2025', alt });
+const drawing = (img, title, alt, more) => ({ kind: 'illustration', img, title, when: 'Before 2025', alt, ...more });
 const poster = (img, title, text, alt, more) => ({ kind: 'poster', img, title, text, when: 'Between 2020 and 2024', course: 'Industrial Design, XJTLU', alt, ...more });
 
 export const GALLERY = {
   mask02: drawing('arc-draw-1', 'Stones Gate 02', 'A figure in a suit with a black mask and golden horns'),
+  mask03: drawing('arc-draw-9', 'Stones Gate 03', 'A golden beast head with long black ears, a visor and open jaws'),
   samurai: drawing('arc-draw-2', 'Samurai', 'A samurai in modern field gear on yellow'),
   storm: drawing('arc-draw-3', 'Storm', 'A figure with blue hair and embroidered clothes in a red and green storm'),
+  'rina-quin': drawing('arc-draw-10', 'RINA & QUIN', 'Two girls with animal ears, one with white and one with orange hair, wink in front of a bright blue pattern', { text: 'Illustration of RINA and QUIN, the mascots of the student ACG club.', course: 'ACG Club, XJTLU' }),
   bubblegum: drawing('arc-draw-7', 'Bubble Gum', 'Two friends, one blowing bubble gum'),
+  earring: drawing('arc-draw-11', 'Cross Earring', 'A person with black hair over the eyes and a cross earring, on pink'),
   scarf: drawing('arc-draw-4', 'Orange Scarf', 'A young knight with an orange scarf in the wind'),
   ronin: drawing('arc-draw-5', 'Ronin', 'A fighter in a loose red and blue coat'),
   cosmonaut: drawing('arc-draw-6', 'Cosmonaut', 'A barefoot figure in a red space suit in front of a poster of the moon'),
