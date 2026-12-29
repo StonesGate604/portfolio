@@ -169,7 +169,7 @@ export default {
  "cover-tabletop": [885, 576],
  "cover-trap": [907, 939],
  "cover-vase": [763, 1100],
- "cover-waterfall": [924, 992],
+ "cover-waterfall": [1200, 1135],
  "fall-1": [1707, 1280],
  "fall-2": [1245, 759],
  "fall-hinge": [1400, 1050],
