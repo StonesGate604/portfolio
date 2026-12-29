@@ -123,9 +123,9 @@ const PADS = [
 ];
 const shot = `<g class="shot"><linearGradient id="sl-trail"><stop stop-color="${SIGNAL}" stop-opacity="0"/><stop offset="1" stop-color="${SIGNAL}" stop-opacity=".75"/></linearGradient><path class="bare" d="M-210 75L-34 71V79z" fill="url(#sl-trail)"/><path class="bare" d="M-36 69.5H-16C-8 69.5 -2 72.5 0 75C-2 77.5 -8 80.5 -16 80.5H-36z" fill="${SIGNAL}"/><path d="M-30 69.5V80.5" style="stroke:#fff"/></g>`;   // its nose is at 0: js/ages.js flies it
 const ages = t => {
-  const shape = (i, id) => `<path class="bare" data-age="${i}" fill="url(#${id})" d="M${i * 200} 0C${i * 200 + 48} 2 ${i * 200 + 52} 30 ${i * 200 + 92} 33C${i * 200 + 230} 35 ${i * 200 + 345} 58 ${i * 200 + 345} 75C${i * 200 + 345} 92 ${i * 200 + 230} 115 ${i * 200 + 92} 117C${i * 200 + 52} 120 ${i * 200 + 48} 148 ${i * 200} 150z"/>`;
+  const shape = (i, id) => `<path class="bare" data-age="${i}" fill="url(#${id})" d="M${i * 200} 0C${i * 200 + 48} 2 ${i * 200 + 52} 30 ${i * 200 + 92} 33C${i * 200 + 248} 35 ${i * 200 + 372} 58 ${i * 200 + 372} 75C${i * 200 + 372} 92 ${i * 200 + 248} 115 ${i * 200 + 92} 117C${i * 200 + 52} 120 ${i * 200 + 48} 148 ${i * 200} 150z"/>`;
   const all = HUES.map((c, i) => { const id = `sl${++ids}`; return `<linearGradient id="${id}"><stop stop-color="${c}" stop-opacity=".12"/><stop offset="1" stop-color="${c}" stop-opacity=".8"/></linearGradient>${shape(i, id)}`; }).join('');
-  return `<div class="sling ages" data-ages>${svg('0 -1 1150 152', all + `<path class="bare" d="M0 70H1118Q1136 71 1138 75Q1136 79 1118 80H0z" fill="#fff" opacity=".4"/>` + shot, 'grow')}<ol>${t.ages.map(([h, p], i) => `<li style="--hue:${HUES[i]}">${svg('-2 0 100 88', PADS[i])}<p><b>${h}</b><span>${p}</span></p></li>`).join('')}</ol></div>`;
+  return `<div class="sling ages" data-ages>${svg('0 -1 1173 152', all + `<path class="bare" d="M0 70H1145Q1163 71 1165 75Q1163 79 1145 80H0z" fill="#fff" opacity=".4"/>` + shot, 'grow')}<ol>${t.ages.map(([h, p], i) => `<li style="--hue:${HUES[i]}">${svg('-2 0 100 88', PADS[i])}<p><b>${h}</b><span>${p}</span></p></li>`).join('')}</ol></div>`;
 };
 
 /* How well a controller fits shooting: an even shape, or one stretched towards the gun */

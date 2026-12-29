@@ -197,29 +197,37 @@ li:has(+li .first) .row{padding-bottom:22px}
 @container (max-width:1040px){.sling:is(.one,.two) .art{display:contents}.sling:is(.one,.two) :is(.how,ul){order:1}.sling .art~.how{order:0;margin-top:14px}.sling:is(.one,.two) .draw{order:-1}}
 @container (max-width:520px){.sling svg .marks circle{r:44px}.sling .marks text{font-size:54px}.hold::before{inset:19px}}
 /* Reverse Slingshot (look: 'vfc'). Titles left, text right; the page opens and closes on the grey of the renders, so the pictures have no edges there. */
-/* One system for the whole page: a large title across the page, the lead and the detail side by side under it, then the pictures on the same 12 columns.
-   Two spaces only: --space between parts, --near between words and pictures. One colour, orange, and greys. */
-.vfc{--night:#3b3b3b;--space:clamp(68px,8.6vw,148px);--near:clamp(28px,3.6vw,60px)}
-.vfc .hero{margin:0 calc(-1*var(--pad)) var(--space) 0}.vfc .part{margin-bottom:var(--space)}
-.vfc .say{display:grid;grid-template-columns:subgrid;gap:0 var(--gap);align-content:start;margin-bottom:calc(var(--near) - 20px)}.vfc .say p:first-of-type{grid-column:1/8}.vfc .say p+p{grid-column:9/-1}
-.vfc .say h2{grid-column:1/-1;margin:0 0 clamp(20px,2.5vw,42px);max-width:15em;font-size:clamp(34px,4.7vw,80px);font-weight:600;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
-.vfc .broad img{aspect-ratio:2.1;object-fit:cover}.vfc .fill pre{flex:1}.vfc .c5.fill img{object-position:2% 50%}
-.vfc pre{display:flex;flex-direction:column;justify-content:center;height:100%;padding:24px 28px;background:var(--night);color:#eee}
-.vfc .sling{line-height:1.5}
+/* One grid for the whole page: 12 columns, in thirds. Titles stand in the first third, words and pictures in the two others: from column 5, a pair at 5 and 9. Only the model, the five ages and the first render take the whole width.
+   Some columns stay empty on purpose. Four heights only: --s1 inside a block, --s2 between a block and its note, --s3 between blocks, --s4 between parts. One colour, orange, and greys. */
+.vfc{--night:#3b3b3b;--gap:clamp(16px,1.8vw,32px);--s1:16px;--s2:32px;--s3:clamp(48px,5.6vw,96px);--s4:clamp(88px,12vw,208px);--inset:clamp(24px,3vw,48px);--wide:max(0px,100vw - 2146px);--pad:calc(clamp(20px,3.4vw,56px) + var(--wide));padding-right:var(--wide)}
+.vfc .hero{margin:0 calc(-1*var(--pad)) var(--s4) 0}.vfc .part{gap:var(--s3) var(--gap);margin-bottom:var(--s4)}
+.vfc .say{display:grid;grid-template-columns:subgrid;gap:var(--s1) var(--gap);align-content:start}.vfc .say p{grid-column:5/11;max-width:40em}
+.vfc .say h2{grid-column:1/5;grid-row:1/3;margin:0;font-size:clamp(25px,2.3vw,40px);font-weight:600;line-height:1.2;letter-spacing:-.018em;text-wrap:balance}
+.vfc :is(.m8,.r8){grid-column:5/-1}.vfc .m6{grid-column:5/11}.vfc .l4{grid-column:5/9}.vfc .r4{grid-column:9/-1}
+@media(min-width:1500px){.vfc .s8{grid-column:5/-1}}@media(min-width:2050px){.vfc .d8{grid-column:5/-1}}
+.vfc pre{display:flex;flex-direction:column;justify-content:center;height:100%;padding:24px 28px;background:var(--night);color:#eee;font-size:clamp(11.5px,.88vw,14px)}
+.vfc .sling{line-height:1.5}.vfc .sling .how{margin-top:var(--s2)}
 .vfc .posters figure{margin:0}.vfc .ways{gap:var(--gap)}.vfc .ways>div{position:relative;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;align-items:start;background:#ebebeb}.vfc .ways>:last-child{background:#f8d8ca}
-.vfc .ways p{grid-row:1;padding:22px clamp(120px,11.5vw,180px) 0 24px;min-height:clamp(120px,11vw,170px)}.vfc .ways p b{font-size:19px;line-height:1.3;margin-bottom:4px}.vfc .ways span{max-width:42ch;color:#333}.vfc .ways img{align-self:end;height:clamp(250px,29vw,470px);max-width:none;margin:12px auto 0}.vfc .ways svg{position:absolute;right:20px;top:20px;width:auto;height:clamp(104px,10.4vw,160px)}
-.vfc .survey svg{max-width:none;margin:12px 0 14px}.vfc .survey h3{font-size:17px}
+.vfc .ways p{grid-row:1;padding:var(--s2) clamp(120px,11.5vw,180px) 0 var(--s2);min-height:clamp(120px,11vw,170px)}.vfc .ways p b{font-size:16px;line-height:1.3;margin-bottom:4px}.vfc .ways span{max-width:42ch;color:#333}.vfc .ways img{align-self:end;height:clamp(230px,18vw,360px);max-width:none;margin:var(--s2) auto 0}.vfc .ways svg{position:absolute;right:var(--s2);top:var(--s2);width:auto;height:clamp(96px,9vw,140px)}
+/* Two questions in a row, each a ring with its answers beside it */
+.vfc .survey{grid-template-columns:1fr 1fr;gap:var(--s3) var(--gap)}.vfc .survey>div{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;grid-row:auto;gap:0 var(--gap);padding-top:var(--s1);border-top:1px solid rgb(0 0 0/.2)}.vfc .survey svg{grid-column:1;grid-row:1/4;width:84%;max-width:210px;margin:var(--s1) 0 0}.vfc .survey :is(h3,small,dl){grid-column:2}.vfc .survey dl{margin-top:var(--s2)}
 /* Pictures side by side share one line for their lower edges and one for their captions */
-.vfc figure:is(.c5,.c6,.c7){display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}.vfc .c5.fill img{height:0;min-height:100%;object-fit:cover}.vfc .part:not(.night) .c6 img{aspect-ratio:5/3;object-fit:cover}
-.vfc .part:not(.night) .broad{margin-right:calc(-1*var(--pad))}
-.vfc .night{overflow-x:clip;position:relative;z-index:0;margin-right:calc(-1*var(--pad));margin-bottom:0;padding:clamp(40px,4.6vw,76px) 0 0 clamp(24px,3vw,48px);gap:0 var(--gap);background:var(--night);color:#fff}
-.vfc .night .say{margin:0 var(--pad) clamp(32px,4vw,64px) 0}.vfc .night figcaption{position:relative;color:#d6d6d6}
-.vfc .night .bleed{margin-left:calc(-1*clamp(24px,3vw,48px))}.vfc .night .bleed figcaption{position:absolute;left:clamp(24px,3vw,48px);bottom:22px;padding:0;color:#fff}.vfc .night .bleed{position:relative}.vfc .night .bleed img[src*="recoil-1."]{width:calc(100% + 4px);max-width:none;margin:-6px 0;clip-path:inset(6px 4px 6px 0)}
-.vfc .night .gun{margin:0 var(--pad) 0 0}.vfc .night .gun img{aspect-ratio:3.7;object-fit:cover}.vfc .night .short{margin-top:clamp(20px,3vw,48px)}.vfc .night .short img{transform:translateX(-4.3%);clip-path:inset(0 0 0 4.3%)}.vfc .night .gun figcaption{padding:0 0 18px}.vfc .night img{background:none}
-.vfc .night .c6 figcaption{padding:0 0 clamp(28px,3vw,48px)}
+.vfc figure:is(.c4,.r8,.l4,.r4){display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}.vfc .part:not(.night) :is(.c4,.l4,.r4) img{aspect-ratio:4/3;object-fit:cover}.vfc .part:not(.night) .m6 img{aspect-ratio:3/2;max-height:62vh;object-fit:cover}.vfc .c4 img{height:0;min-height:100%;object-position:0 50%}.vfc img[src*="recoil-three"]{aspect-ratio:5/3!important}
+/* The dark part keeps to the same columns, only its ground is wider */
+.vfc .night{overflow-x:clip;position:relative;z-index:0;margin:0 calc(-1*var(--pad)) 0 calc(-1*var(--inset));padding:var(--s3) var(--pad) 0 var(--inset);gap:0 var(--gap);background:var(--night);color:#fff}
+.vfc .night .say{margin:0 0 var(--s3)}.vfc .night figcaption{position:relative}
+.vfc .night .bleed{margin:0 calc(-1*var(--pad)) 0 calc(-1*var(--inset))}.vfc .night .bleed img{max-height:72vh;object-fit:cover}.vfc .night img{background:none}
+.vfc .night figure:not(.bleed){margin-top:var(--s3)}.vfc .night .gun img{aspect-ratio:3.7;object-fit:cover}.vfc .night .short img{transform:translateX(-4.3%);clip-path:inset(0 0 0 4.3%)}.vfc .night figure:last-child{margin-bottom:var(--s3)}
 
 /* The two references of the idea read like every other pair of columns */
 .vfc .refs>div{justify-items:start;text-align:left;border-top:1px solid rgb(0 0 0/.2);padding-top:14px}.vfc .refs svg{max-width:100%}.vfc .join{margin-top:30px}.vfc .sling .gun{max-width:none}
+/* Narrow windows beside the menu: words use the whole half, the five ages and the questions stand under each other */
+.vfc .survey dd{flex:none}.vfc .sling .how{font-size:14px}
+@media(min-width:768px) and (max-width:1100px){.vfc .say p{grid-column:5/-1}}
+@media(min-width:768px) and (max-width:960px){.vfc .survey{grid-template-columns:1fr}.vfc .survey svg{max-width:210px}}
+/* Two columns of the grid for each age, and the last one grows into the two that are left */
+@media(max-width:960px){.vfc .ages .grow{display:none}.vfc .ages ol{grid-template-columns:1fr;gap:18px}.vfc .ages li{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}.vfc .ages li svg{width:72px;margin:0}}
+@media(min-width:961px){.vfc .ages .grow{width:calc((100% + var(--gap))*.9775)}.vfc .ages ol{grid-template-columns:repeat(6,minmax(0,1fr));gap:0 var(--gap)}.vfc .ages li{padding-right:0}}
 /* The five ages, shot through from left to right: js/ages.js */
 .ages .shot{opacity:0;pointer-events:none}.ages.shooting .grow{cursor:pointer}.ages.shooting li{transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}.ages li.wait{opacity:0;transform:translateX(-10px)}
 /* The survey, drawn in: js/survey.js */
@@ -227,15 +235,15 @@ li:has(+li .first) .row{padding-bottom:22px}
 .vfc+.next{margin-top:clamp(44px,5vw,80px)}
 /* Reading: the first paragraph leads, the words that carry the story stand out, notes in the drawings are full-size */
 
-.vfc .part:not(.night){padding-top:clamp(22px,2.2vw,36px);border-top:1px solid #000}
-.vfc .say p{max-width:none;margin:0;font-size:clamp(16px,1.18vw,20px);line-height:1.6;color:#333}.vfc .say p:first-of-type{font-size:clamp(20px,1.86vw,32px);line-height:1.4;letter-spacing:-.012em}.vfc .say p+p{padding-top:.35em}.vfc .say strong{font-weight:600;color:#000}.vfc .night .say p{color:#cfcfcf}.vfc .night .say strong{color:#fff}
+.vfc .part:not(.night){padding-top:var(--s2);border-top:1px solid #000}
+.vfc .say p{max-width:none;margin:0;font-size:clamp(15px,1.02vw,15.5px);line-height:1.65;color:#333}.vfc .say p:first-of-type{font-size:clamp(17px,1.2vw,20px);line-height:1.55;letter-spacing:0}.vfc .say strong{font-weight:600;color:#000}.vfc .night .say p{color:#cfcfcf}.vfc .night .say strong{color:#fff}
 /* The sketches: a row for each subject, its name on the left */
-.sheet section{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;padding:clamp(22px,2.4vw,40px) 0;border-top:1px solid rgb(0 0 0/.2)}.sling.sheet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gap)}
-.sheet section>p{grid-column:1/4;align-self:start}.sheet b{font-size:19px;line-height:1.35;margin-bottom:4px}.sheet section>div{grid-column:4/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,2.2vw,38px) 2%}
+.sheet section{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;padding:var(--s1) 0 var(--s3);border-top:1px solid rgb(0 0 0/.2)}.sling.sheet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gap)}
+.sheet section>p{grid-column:1/5;padding-right:var(--gap);align-self:start}.sheet b{font-size:15.5px;line-height:1.35;margin-bottom:4px}.sheet section>div{grid-column:5/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,2.2vw,38px) 2%}
 .sheet img{width:calc(var(--w)*var(--k)*1%);height:auto;aspect-ratio:auto;background:none}
-.sheet .of-turn{--k:.088}.sheet .of-turn div{justify-content:space-around}.sheet .of-gun{--k:.0655}.sheet .of-gun div{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}.sheet .of-gun img{width:calc(var(--w)*.19%)}.sheet .of-body{--k:.0405}.sheet .of-coil{--k:.066}.sheet .of-grip{--k:.0525}.sheet .of-side{--k:.063}
-.vfc .sling{font-size:16px}.vfc .ages b{font-size:17px;margin-bottom:3px}.vfc .key{font-size:19px}.vfc .survey h3{font-size:19px}.vfc .survey small{font-size:15px}.vfc .survey dl>div{padding:7px 0}.vfc .survey dl>:first-child{font-weight:600}.sling .share{font-size:31px;font-weight:600;letter-spacing:-.04em;text-anchor:middle;dominant-baseline:central;fill:#000}
-.vfc figcaption{font-size:16px;color:#4a4a4a}.vfc .night figcaption{font-size:17px;color:#fff}
+.sheet .of-turn{--k:.056}.sheet .of-turn div{justify-content:space-around}.sheet .of-gun{--k:.0655}.sheet .of-gun div{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}.sheet .of-gun img{width:calc(var(--w)*.145%)}.sheet .of-body{--k:.031}.sheet .of-coil{--k:.05}.sheet .of-grip{--k:.042}.sheet .of-side{--k:.054}
+.vfc .sling{font-size:14.5px}.vfc .ages b{font-size:15px;margin-bottom:3px}.vfc .key{font-size:16px}.vfc .survey h3{font-size:15px}.vfc .survey small{font-size:14px}.vfc .survey dl>div{padding:7px 0}.vfc .survey dl>:first-child{font-weight:600}.sling .share{font-size:31px;font-weight:600;letter-spacing:-.04em;text-anchor:middle;dominant-baseline:central;fill:#000}
+.vfc figcaption{padding-top:var(--s1);font-size:14px;color:#4a4a4a}.vfc .night figcaption{font-size:14px;color:#fff}
 .chapters{display:none}
 @media(min-width:768px){.info.reading .facts{display:none}.info.reading .chapters{display:grid;margin-top:26px;border-left:1px solid rgb(0 0 0/.22);animation:vfc-in .35s}.chapters button{position:relative;padding:6px 0 6px 16px;border:0;background:none;color:var(--soft);font:inherit;font-size:15.5px;line-height:1.4;text-align:left;cursor:pointer}.chapters button:hover{color:#000}.chapters [aria-current]{color:#000;font-weight:600}.chapters [aria-current]::before{content:"";position:absolute;left:-2px;top:4px;bottom:4px;width:3px;background:var(--orange)}}
 @media(min-width:768px) and (max-height:800px){.info.reading .lede{display:none}.info.reading .chapters{margin-top:14px}.chapters button{padding-block:4px;font-size:15px}}
@@ -250,9 +258,9 @@ li:has(+li .first) .row{padding-bottom:22px}
 .vfc3d-tip{position:absolute;left:0;top:0;z-index:2;padding:7px 11px;background:#000;color:#fff;font-size:14px;line-height:1.35;pointer-events:none;white-space:nowrap}
 .vfc3d-names span{position:absolute;left:0;top:0;font-size:15px;font-weight:600;line-height:1.3;color:#000;white-space:nowrap;pointer-events:none}
 .vfc3d-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;padding:0 var(--pad) 22px 0}
-.vfc3d-say{margin:0;min-height:4.9em;max-width:46em;font-size:16px;line-height:1.55}.vfc3d-say b{display:block;margin-bottom:2px;font-size:clamp(22px,1.9vw,30px);line-height:1.3;letter-spacing:-.02em}.vfc3d-say span{color:var(--soft)}html:lang(zh) .vfc3d-say b{letter-spacing:0}
+.vfc3d-say{margin:0;min-height:4.9em;max-width:46em;font-size:15px;line-height:1.55}.vfc3d-say b{display:block;margin-bottom:2px;font-size:clamp(20px,1.5vw,24px);line-height:1.3;letter-spacing:-.02em}.vfc3d-say span{color:var(--soft)}html:lang(zh) .vfc3d-say b{letter-spacing:0}
 .vfc3d :is(.vfc3d-set,.vfc3d-act)[hidden]{display:none}.vfc3d :is(.vfc3d-set,.vfc3d-act) button{position:relative;border:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.vfc3d-set{--mm:clamp(.05px,.0074vw,.12px);display:grid;grid-template-columns:repeat(4,1fr) .7fr;margin-right:var(--pad)}
+.vfc3d-set{--mm:clamp(.05px,.0074vw,.12px);display:grid;grid-template-columns:repeat(4,calc((100% + var(--gap))/6)) 1fr;margin-right:var(--pad)}
 .vfc3d-set button{display:grid;align-items:center;justify-items:start;height:clamp(76px,7.4vw,112px);padding:0;border-top:1px solid rgb(0 0 0/.22)!important}
 .hero .vfc3d-set img{width:calc(var(--w)*var(--mm));height:auto;aspect-ratio:auto;object-fit:contain;background:none;opacity:.5;filter:grayscale(1);transition:opacity .25s,filter .25s}.vfc3d-set button:hover img{opacity:.75;filter:none}.vfc3d-set [aria-pressed=true] img{opacity:1!important;filter:none}
 .vfc3d-set button::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.2,1)}.vfc3d-set [aria-pressed=true]::before{transform:none}
@@ -436,10 +444,10 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   .row .year{display:none}.row.first .year{display:block;grid-column:1/-1;grid-row:auto;padding:0 0 8px;color:#000}.row.first .mini{grid-row:2/4}
   .part.two figure{grid-column:1/-1}
   .plan{grid-template-columns:1fr 1fr}.plan figure[class],.plan.beside .say{grid-column:1/-1;grid-row:auto}.beside.flip .c7{grid-column:1/-1;grid-row:auto}.plan figure.half{grid-column:auto}
-  .vfc .hero{margin-inline:calc(-1*var(--pad))}.vfc .say{display:block;position:static;grid-column:1/-1;grid-row:auto}.vfc .say p+p{margin-top:1em;padding:0}.vfc figure:is(.c5,.c6,.c7){display:flex;grid-row:auto}.vfc .c5.fill img{height:auto;min-height:0}.sheet section{display:block}.sheet section>div{margin-top:20px}.sheet .of-turn{--k:.125}.sheet .of-gun div{grid-template-columns:1fr 1fr}.sheet .of-gun img{width:calc(var(--w)*.2%)}.sheet .of-body{--k:.08}.sheet .of-body div,.sheet .of-coil div{justify-content:flex-start;column-gap:7%}.sheet .of-coil{--k:.125}.sheet .of-grip{--k:.12}.sheet .of-side{--k:.17}.sheet .of-side div{justify-content:center}.vfc pre{display:block;height:auto;padding:16px}.vfc .broad img{aspect-ratio:3/2}
-  .vfc .ways img{height:270px;margin-top:18px}.vfc .ways svg{height:112px;top:16px;right:14px}.vfc .ways p{padding:18px 118px 0 18px}
-  .vfc .night{margin-inline:calc(-1*var(--pad));padding-left:var(--pad)}.vfc .night figure.bleed{margin-inline:calc(-1*var(--pad)) 0}.vfc .night .bleed figcaption{left:var(--pad);bottom:12px}.vfc .night .c6{margin-right:var(--pad)}
-  .sling.ages .grow{display:none}.sling.ages ol{grid-template-columns:1fr;gap:18px}.sling.ages li{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}.sling.ages li svg{width:72px;margin:0}.sling.ways{grid-template-columns:1fr}.sling.survey{grid-template-columns:1fr 1fr}.sling .refs>div{grid-template-rows:auto 90px 1fr}.sling .refs svg{height:90px}
+  .vfc{--s2:24px}.vfc .hero{margin-inline:calc(-1*var(--pad))}.vfc .part{row-gap:36px}.vfc .say{display:block}.vfc .say h2{margin-bottom:var(--s1)}.vfc .say p+p{margin-top:1em}.vfc figure:is(.c4,.r8,.l4,.r4){display:flex;grid-row:auto}.vfc .c4 img{height:auto;min-height:0}.sheet section{display:block}.sheet section>div{margin-top:20px}.sheet .of-turn{--k:.125}.sheet .of-gun div{grid-template-columns:1fr 1fr}.sheet .of-gun img{width:calc(var(--w)*.2%)}.sheet .of-body{--k:.08}.sheet .of-body div,.sheet .of-coil div{justify-content:flex-start;column-gap:7%}.sheet .of-coil{--k:.125}.sheet .of-grip{--k:.12}.sheet .of-side{--k:.17}.sheet .of-side div{justify-content:center}.vfc pre{display:block;height:auto;padding:16px}
+  .vfc .ways img{height:270px;margin-top:18px}.vfc .ways svg{height:112px;top:16px;right:14px}.vfc .ways p{padding:18px 118px 0 18px}.vfc .survey{grid-template-columns:1fr}.vfc .survey svg{width:100%}
+  .vfc .night{--inset:var(--pad)}
+  .sling.ages .grow{display:none}.sling.ages ol{grid-template-columns:1fr;gap:18px}.sling.ages li{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}.sling.ages li svg{width:72px;margin:0}.sling.ways,.sling.survey{grid-template-columns:1fr}.sling .refs>div{grid-template-rows:auto 90px 1fr}.sling .refs svg{height:90px}
   .flow.wide{display:none}.flow.tall{display:block}.plan .fill img{flex:none;height:auto}.plan .half img{aspect-ratio:1;object-fit:cover}
   .system .notes p{display:none}.system .notes>div{right:-8px}.system .notes b{font-size:13px}.system .key{display:grid;gap:8px;order:1}.system .chain{order:2}.system dd{margin:0;color:#333}.system h3 span{padding-right:0}.system .inner{margin-inline:8px}.system .inner .cell,.system .first{margin-inline:8px}.system .inner .first .cell{margin-inline:0}.system .inner ul{gap:6px;padding-inline:8px}.system .inner li{padding:5px 6px;font-size:13px}.system .pair{margin-inline:17px;gap:6px}
   .labelled{font-size:14px}.labelled li{padding-left:6px;line-height:1.2}.loop{font-size:14px}.hands li{font-size:14px}.values{font-size:12.5px}.values>:first-child{padding-right:8px}pre{padding:14px;font-size:13px}
@@ -464,6 +472,6 @@ html:lang(zh) :is(.lede,.who,.sub,.viewer figcaption){line-height:1.75}
 html:lang(zh) .facts{line-height:1.5;gap:9px;margin-top:18px}
 html:lang(zh) :is(figcaption,.demo small,.diagram,.loop p,.time>span,.row,.cap){line-height:1.6}
 html:lang(zh) :is(.part p,.lede,.viewer figcaption p){text-wrap:pretty}
-html:lang(zh) .vfc .say h2{word-break:keep-all;overflow-wrap:break-word;line-height:1.2;font-size:clamp(31px,4.1vw,70px)}
+html:lang(zh) .vfc .say h2{word-break:keep-all;overflow-wrap:break-word;line-height:1.3;font-size:clamp(24px,2.1vw,36px)}
 html:lang(zh) .say p+p{margin-top:1em}@media(min-width:768px){html:lang(zh) .vfc .say p+p{margin-top:0}}
-html:lang(zh) .vfc .say p{line-height:1.8}html:lang(zh) .vfc .say p:first-of-type{line-height:1.65;letter-spacing:0;font-size:clamp(19px,1.7vw,29px)}
+html:lang(zh) .vfc .say p{line-height:1.8}html:lang(zh) .vfc .say p:first-of-type{line-height:1.65;letter-spacing:0;font-size:clamp(16.5px,1.15vw,19px)}

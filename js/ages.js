@@ -1,6 +1,6 @@
 /* The five ages of controllers. The first time they are on screen a bullet flies along the middle of the drawing. Each age grows behind its nose, starting where the age begins, and its words follow.
    A click on the drawing fires again. Without this file, and with reduced motion, the finished drawing is simply there. */
-const TIME = 2300, FROM = -40, TO = 1145, STEP = 200, LONG = 345, STAY = 350;
+const TIME = 2300, FROM = -40, TO = 1172, STEP = 200, LONG = 372, STAY = 350;
 /* Fast out of the barrel, slower towards the present */
 const ease = t => 1 - (1 - t) ** 1.7;
 
