@@ -34,7 +34,11 @@ const decks = t => `<div class="tap-decks" data-tap-decks><div class="piles">${[
 const traps = t => `<div class="tap-traps" data-tap-traps data-all="${t.all}" data-back="${t.back}"><div class="tell"><p>${t.turn}</p><button type="button" class="all">${t.all}</button></div><ul class="hand">${t.trap.map(([name, text, effect], i) => `<li><button type="button" class="flip" aria-label="${t.hidden(i + 1)}" data-down="${t.hidden(i + 1)}" data-up="${[name, text, effect].filter(Boolean).join('. ')}"><span class="turn-over">${back(t, 'trap')}${face(t, 'trap', i)}</span></button></li>`).join('')}</ul></div>`;
 const changes = t => `<dl class="tap-changes">${t.changes.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 
-export const trap = (name, lang) => ({ board, decks, traps, changes })[name](T[lang] || T.en);
+/* The board to play on is fetched when it comes near (js/tapgame.js). Until then, and without WebGL, the drawing of the board stands there. */
+const game = (t, lang) => `<div class="tap-game" data-tap-game data-lang="${lang}"><div class="tap-stage"><img src="assets/img/trap-board.webp" width="1500" height="1508" alt="" loading="lazy" decoding="async"></div></div>`;
+export const words = lang => T[lang] || T.en;
+export const cardFace = (lang, deck, i) => face(words(lang), deck, i), cardBack = (lang, deck) => back(words(lang), deck);
+export const trap = (name, lang) => ({ board, decks, traps, changes, game })[name](words(lang), lang);
 
 export const wireTrap = view => {
   const b = view.querySelector('[data-tap-board]'), d = view.querySelector('[data-tap-decks]'), t = view.querySelector('[data-tap-traps]');

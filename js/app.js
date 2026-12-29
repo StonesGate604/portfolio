@@ -173,6 +173,7 @@ const wire = () => {
   wireModel();
   wireChapters();
   if ($('[data-tap-board]', view)) import('./trap.js').then(m => m.wireTrap(view));
+  wireBoard();
   if ($('.sling .hold', view)) import('./firing.js').then(m => m.wireFiring(view));
   if ($('[data-ages]', view)) import('./ages.js').then(m => m.wireAges($('[data-ages]', view)));
   if ($('[data-survey]', view)) import('./survey.js').then(m => m.wireSurvey($('[data-survey]', view)));
@@ -196,6 +197,9 @@ const wireCabinet = async () => {
   const put = await cabinet, slot = $('[data-cabinet]', view);
   put(slot, slot && UI.cabinet);
 };
+/* Tap & Trap to play, the same way: see js/tapgame.js */
+let table;
+const wireBoard = async () => { if (!table && !$('[data-tap-game]', view)) return; table ||= import('./tapgame.js').then(m => m.put); (await table)($('[data-tap-game]', view)); };
 /* The Reverse Slingshot at the top of its page, the same way: see js/vfc.js */
 let model;
 const wireModel = async () => {
