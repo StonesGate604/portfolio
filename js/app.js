@@ -86,6 +86,8 @@ const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTR
   <div class="archive"><ol class="rows">${rowsHTML()}</ol><div class="peek" aria-hidden="true"><img alt=""></div></div>${foot()}`];
 
 const figure = f => `<figure${f.wide || f.at ? ` class="${f.at || 'wide'}"` : ''}>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
+/* One part of a long page: its title and words, then its pictures */
+const section = s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`;
 const projectView = (id, f) => {
   const p = PROJECTS[id], list = f.list.includes(id) ? f.list : SHOWN.includes(id) ? SHOWN : archived;
   const next = list[(list.indexOf(id) + 1) % list.length];
@@ -94,7 +96,7 @@ const projectView = (id, f) => {
     <h1>${p.title}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
     ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(t => `<button type="button">${t}</button>`).join('')}</nav>` : ''}`,
   `<article${p.look ? ` class="${p.look}"` : ''}><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
-    ${p.parts.map(s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`).join('')}
+    ${p.parts.map(section).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
 
@@ -103,7 +105,9 @@ const workView = id => {
   const lines = [[UI.year, p.year || p.when], ...p.facts, p.course && [UI.context, p.course]].filter(Boolean);
   return [`${backLink()}<h1>${p.title}</h1><p class="lede">${p.text}</p>
     ${facts(lines, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
-  `<article class="${p.plan ? 'plan' : p.small ? 'work small' : 'work'}">${p.figs.map((f, i) => i ? figure(f) : figure(f).replace('<figure', `<figure style="view-transition-name:p-${id}"`)).join('')}</article>
+  p.parts ? `<article class="${p.look}">${p.parts.map(section).join('').replace('<figure', `<figure style="view-transition-name:p-${id}"`)}</article>
+    <a class="next" href="#archive/${next}"><span>${UI.nextWork}</span><strong>${WORKS[next].title}</strong></a>${foot()}`
+  : `<article class="${p.plan ? 'plan' : p.small ? 'work small' : 'work'}">${p.figs.map((f, i) => i ? figure(f) : figure(f).replace('<figure', `<figure style="view-transition-name:p-${id}"`)).join('')}</article>
     <a class="next" href="#archive/${next}"><span>${UI.nextWork}</span><strong>${WORKS[next].title}</strong></a>${foot()}`];
 };
 
@@ -168,6 +172,7 @@ const wire = () => {
   wireCabinet();
   wireModel();
   wireChapters();
+  if ($('[data-tap-board]', view)) import('./trap.js').then(m => m.wireTrap(view));
   if ($('.sling .hold', view)) import('./firing.js').then(m => m.wireFiring(view));
   if ($('[data-ages]', view)) import('./ages.js').then(m => m.wireAges($('[data-ages]', view)));
   if ($('[data-survey]', view)) import('./survey.js').then(m => m.wireSurvey($('[data-survey]', view)));

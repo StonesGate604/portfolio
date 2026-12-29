@@ -1,4 +1,5 @@
 /* Diagrams for the Translucent Board Game Assistance System. The drawings are Kevin's pixel art, cut out; words, lines and grids are drawn here, so both languages stay readable at any size. */
+import { trap } from './trap.js';
 import SIZES from './sizes.js';
 import { system } from './system.js';
 import { flow } from './flow.js';
@@ -46,6 +47,7 @@ const colour = v => `rgb(${(v >> 11) * 255 / 31 | 0},${(v >> 5 & 63) * 255 / 63 
 
 export const diagram = (name, lang) => {
   if (name.startsWith('sling-')) return slingshot(name.slice(6), lang);
+  if (name.startsWith('trap-')) return trap(name.slice(5), lang);
   const t = T[lang] || T.en;
   return {
     question: () => loop(pic('assist-board'), '', `${t.input}<b>?</b>`, `${t.output}<b>?</b>`),
