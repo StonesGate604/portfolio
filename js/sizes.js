@@ -29,7 +29,6 @@ export default {
  "realinker-headset": [500, 300],
  "realinker-set": [1167, 1000],
  "waterfall-turn": [850, 638],
- "waterfall-final": [950, 790],
  "waterfall-back": [1134, 1204],
  "waterfall-inside": [988, 1056],
  "waterfall-plan-4": [1200, 1073],
