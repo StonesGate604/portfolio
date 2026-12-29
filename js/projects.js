@@ -23,7 +23,7 @@ export const TAGS = {
   installation: { name: 'Installation' },
 };
 /* The Projects page, in this order. A project that is not listed is only in the Archive. */
-export const SHOWN = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'dont-be-too-close', 'realinker', 'board-game-assistant', 'sustainable-memory', 'candle-holder', 'reverse-slingshot', 'containight'];
+export const SHOWN = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'dont-be-too-close', 'realinker', 'board-game-assistant', 'sustainable-memory', 'vr-rehab', 'candle-holder', 'reverse-slingshot', 'containight'];
 
 export const PROJECTS = {
   'tabletop-os': {
@@ -269,6 +269,60 @@ void Update()
       { h: 'It grows with the collection', layout: 'plan', p: ['One capsule is a lamp. Many are a wall.'], figs: [{ at: 'm8', steps: [{ img: 'containight-use-1', h: 'Display shelf', t: 'Rows of capsules for a whole collection.' }, { img: 'containight-use-2', h: 'Living room', t: 'A tree of light beside the sofa.' }, { img: 'containight-use-3', h: 'Reading light', t: 'Even a single capsule is enough.' }], alt: 'Three ways to use it' }] },
       { h: 'Putting something in', layout: 'plan', p: ['The piece stands on a sheet of glass. <strong>The sheet slides into a groove in the end cap,</strong> so cap, glass and piece move in and out together.'], figs: [{ at: 'm8', steps: [{ img: 'containight-put-1', h: 'A closed capsule' }, { img: 'containight-put-2', h: 'Take off one end' }, { img: 'containight-put-3', h: 'Place the piece on the glass' }, { img: 'containight-put-4', h: 'Bring the glass to the cap' }, { img: 'containight-put-5', h: 'Slide it into the groove' }, { img: 'containight-put-6', h: 'Push it into the tube' }, { img: 'containight-put-7', h: 'Close the capsule' }, { img: 'containight-put-8', h: 'Hang it on the frame' }], alt: 'Eight steps' }] },
       { h: 'In the room', layout: 'plan', p: ['From a single tree in a living room to a wall that fills a dark space.'], figs: [{ img: 'containight-2', at: 'm8 as', cap: 'In a living room.', alt: 'Render of a living room with a red capsule floor lamp' }, { img: 'containight-tree', at: 'l4', cap: 'A tree in a corner.', alt: 'A small red lamp with six capsules in a dark corner' }, { img: 'containight-column', at: 'r4', cap: 'A narrow column.', alt: 'Two rows of glowing capsules in a dark room' }, { img: 'containight-slant', at: 'm8 as', cap: 'Tilted, each with a shoe inside.', alt: 'Rows of tilted capsules with lit shoes' }, { img: 'containight-4', at: 'm8 as', cap: 'Different lengths for different objects.', alt: 'Row of capsules with figures inside, from short to long' }, { img: 'containight-1', at: 'm6 as', cap: 'As a wall.', alt: 'Render of many capsules in rows' }] },
+    ],
+  },
+  'vr-rehab': {
+    title: 'VR Rehab Table', year: '2024', tags: ['xr', 'games', 'electronics'],
+    line: 'A turning table of real tools. Each one trains an arm movement and controls a VR game.',
+    cut: 'cover-vr-rehab', cover: { img: 'rehab-system', fit: true },
+    alt: 'A person with a headset reaches for a round wooden table. Six white tools float above its six segments, in front of a game town',
+    heroCap: 'The system: six tools on six segments. Turn the table to change the exercise.',
+    role: 'Research assistant: pin game in Unity, controller prototype, help with user tests and analysis', team: 'Mengjie Huang’s lab, Design School', context: 'Research project, XJTLU, June to August 2024', status: 'Tested in three studies; paper by the team at ICVR 2025',
+    links: [['The team’s paper, ICVR 2025', 'https://doi.org/10.1109/ICVR66534.2025.11172402']],
+    look: 'vfc wk', chapters: ['The question', 'Tools and games', 'The pin game', 'Three studies', 'Study 1: texture', 'Study 2: touch and view', 'Study 3: the clinic'],
+    parts: [
+      { h: 'Holding a tool you cannot see', layout: 'plan', p: ['With a headset on, patients see the game but not the tool in their hands, and between two exercises they have to find the next one. <strong>Would real texture under the hand, and a look at the real table between tasks, make that easier?</strong>', 'The lab built a table about one metre wide with six segments. Each holds a tool for one movement. During a game the headset shows the virtual world. To change tools it shows the real room, and the table turns.'] },
+      { h: 'Each movement has its own tool and game', layout: 'plan', p: ['The movement that the arm needs to train is the one that plays the game. A sensor in each tool sends it to Unity.'], figs: [{ at: 'm8', steps: [{ img: 'rehab-tool-1', h: 'Elbow', t: 'Sliding track, shooting balls.' }, { img: 'rehab-tool-2', h: 'Forearm rotation', t: 'Doorknob, sticking pins.' }, { img: 'rehab-tool-3', h: 'Both arms', t: 'Handbike, cycling.' }, { img: 'rehab-tool-4', h: 'Hand grip', t: 'Grip strengthener, claw machine.' }], alt: 'Four tools, each with a picture of its game' }] },
+      { h: 'My part: the pin game', layout: 'plan', p: ['I made the game for forearm rotation. <strong>Turn the knob far enough and a pin flies at a turning target.</strong> A pin that lands scores 100 points. One that hits another pin costs 100, so you wait for a gap, and then turn.', 'The rule sets the exercise: a full turn, a pause, and a full turn again. The spring brings the knob back. The knob in the game turns with the real one, so you see what your hand is doing.'], figs: [{ diagram: 'rehab-pins', at: 'm8', cap: 'A small version to try, with the same rules. Hold the button, then let go.', alt: 'A knob, the number its sensor sends, and a turning target with pins' }, { at: 'm8', alt: 'Code of the pin game', folds: [{ h: 'From the knob to a pin', t: 'Unity, C#, with the Ardity library', code: `void OnMessageArrived(string msg)
+{
+    compareNumber = int.Parse(msg);      // 0, 1 or 2, from the knob
+    if (compareNumber == 2)
+    {
+        GameObject Niddle = Instantiate(NiddlePrefab);
+        Niddle.transform.position = this.transform.position;
+        Niddle.transform.forward = this.transform.forward;
+    }
+}` }, { h: 'Landing, and hitting another pin', t: 'Unity, C#', code: `// on the target
+void Update()
+{
+    transform.Rotate(0, 0.3f, 0);
+}
+
+private void OnCollisionEnter(Collision collision)
+{
+    if (collision.gameObject.name == "niddle(Clone)")
+    {
+        GameObject fakeNiddle = GameObject.Instantiate(prefab);
+        Vector3 closestPoint = collision.collider.ClosestPoint(this.transform.position);
+        fakeNiddle.transform.parent = this.transform;     // from now on it turns with the target
+        fakeNiddle.transform.position = closestPoint;
+        score += 100;
+    }
+}
+
+// on the flying pin
+void OnCollisionEnter(Collision collision)
+{
+    Destroy(this.gameObject);
+    if (collision.gameObject.name == "fakeNiddlePrefab")
+    {
+        self_Rotation.score = self_Rotation.score - 100;
+    }
+}` }] }] },
+      { h: 'Three studies, each deciding the next', layout: 'plan', p: ['The team tested the material first, then the experience, then the whole system with doctors.'], figs: [{ at: 'm8', steps: [{ h: 'Which grip texture feels right?', t: '12 people, blindfolded. Four silicone pads, each tried by everyone. Three rating scales and interviews.' }, { h: 'Do touch and a view of the real table help?', t: '12 people, three training tasks. Four conditions, each tried by everyone. Four rating scales, a usability scale and interviews.' }, { h: 'Does it hold up in a clinic?', t: 'Rehabilitation doctors in Kunshan. A hands-on test of the full system, and their comments.' }], alt: 'Three studies in order' }] },
+      { h: 'Study 1: which texture feels right?', layout: 'plan', p: ['The pads wrap around the handle. People wore a blindfold, so only touch counted. <strong>The pad with 2 mm bumps scored highest for comfort and tactile perception,</strong> and more than 65% named it their favourite. It went onto every handle.', 'The largest bumps were the easiest to feel, but less comfortable over time. “The small bumps felt natural and didn’t distract me,” one participant said.'], figs: [{ img: 'rehab-blind', at: 'm8 as ink', cap: 'The sliding track with a silicone pad on its handle, in green.', alt: 'A hand holds the green handle of a white sliding tool on a wooden table' }, { img: 'rehab-pad-1', at: 'q1 as', cap: '2 mm', alt: 'Green silicone with very small bumps' }, { img: 'rehab-pad-2', at: 'q2 as', cap: '5 mm', alt: 'Green silicone with medium bumps' }, { img: 'rehab-pad-3', at: 'q3 as', cap: '8 mm', alt: 'Green silicone with large bumps' }, { img: 'rehab-pad-4', at: 'q4 as', cap: 'Flat', alt: 'Flat green silicone' }, { diagram: 'rehab-pads', at: 'm8', cap: 'Mean and standard deviation, 12 people, scale from −3 to 3. Orange: the pad the team chose.', alt: 'Ratings of four pads on three scales' }] },
+      { h: 'Study 2: touch, and a look at the real table', layout: 'plan', p: ['Now with the headset on. <strong>On average, ratings were higher with the touch pad on all four scales.</strong> “The visuals can guide me, and the tactile feedback reinforced what I was doing right.”', 'The view of the real table changed the scores little, but people said that it made switching smoother. The final design keeps both. The differences between conditions are small compared with the spread between people.'], figs: [{ img: 'rehab-headset', at: 'm6 as ink', cap: 'The same tool, now with a headset on.', alt: 'A hand holds the green handle of the white sliding tool' }, { diagram: 'rehab-sets', at: 'm8', cap: 'Mean and standard deviation, 12 people, upper half of a scale from −3 to 3. Orange: with the touch pad.', alt: 'Ratings of four conditions on four scales' }, { diagram: 'rehab-sus', at: 'm8', cap: 'The system scored 72.3 for usability.', alt: 'System Usability Scale: overall 72.3, usability 72.9, learnability 69.8' }] },
+      { h: 'Study 3: into the hospital', layout: 'plan', p: ['The team took the tools to Kunshan Rehabilitation Hospital, and doctors tried them. <strong>They found the system feasible, and asked for two things: difficulty that can be adjusted, and a record of each patient’s progress.</strong>'], figs: [{ img: 'rehab-doctor', at: 'l4 as', cap: 'A doctor turns the knob of the pin game.', alt: 'A hand in a white coat turns a white knob wired to an Arduino beside a laptop that shows the game' }, { img: 'rehab-hospital', at: 'r4 as', cap: 'Talking about the sliding track.', alt: 'Two tools on wooden segments, and the hands of people around them' }] },
     ],
   },
   'candle-holder': {

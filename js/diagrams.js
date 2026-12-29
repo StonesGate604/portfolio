@@ -4,6 +4,7 @@ import { realinker } from './realinker.js';
 import SIZES from './sizes.js';
 import { system } from './system.js';
 import { flow } from './flow.js';
+import { rehab } from './rehab.js';
 import { slingshot } from './slingshot.js';
 
 const T = {
@@ -71,6 +72,7 @@ const colour = v => `rgb(${(v >> 11) * 255 / 31 | 0},${(v >> 5 & 63) * 255 / 63 
 
 export const diagram = (name, lang) => {
   if (name.startsWith('sling-')) return slingshot(name.slice(6), lang);
+  if (name.startsWith('rehab-')) return rehab(name.slice(6), lang);
   if (name.startsWith('rl-')) return realinker(name.slice(3), lang);
   if (name === 'robocam-boards') return boards(lang);
   if (name === 'vase-idea') return vase(lang);

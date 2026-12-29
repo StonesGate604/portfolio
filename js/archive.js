@@ -29,6 +29,7 @@ export const PROJECT_ROWS = {
   'candle-holder': { type: 'Candle holder', kinds: ['object'] },
   'sustainable-memory': { type: 'Interactive installation', kinds: ['object', 'installation'] },
   'reverse-slingshot': { type: 'VR controller', kinds: ['object'] },
+  'vr-rehab': { type: 'VR rehabilitation system', kinds: ['object', 'code'] },
 };
 
 const ICM = 'Introduction to Computational Media, NYU ITP';

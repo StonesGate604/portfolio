@@ -1,6 +1,6 @@
 # Portfolio
 
-Zekai Wang's portfolio: a physics-driven cover, twelve projects that can be filtered by tag, fourteen project pages, an archive of all other works, a gallery of posters and illustrations, and an about page. The left column stays in place while the right one scrolls.
+Zekai Wang's portfolio: a physics-driven cover, thirteen projects that can be filtered by tag, fifteen project pages, an archive of all other works, a gallery of posters and illustrations, and an about page. The left column stays in place while the right one scrolls.
 
 No build step. Serve the folder and open it:
 
@@ -25,6 +25,7 @@ python3 -m http.server 8000
 | Dot-to-page transition | `enter` and `leave` in `js/app.js` |
 | F’all’s playable cabinet: buttons, loading, when it stops | `js/fall.js`; the 3D cabinet and the Unity game are in `assets/fall/` |
 | A “try it” button on a project page | `demo` in `js/projects.js`, with its own address and words in `js/zh.js` |
+| The VR Rehab Table’s small pin game and its charts | `js/pins.js`, `js/rehab.js` |
 | Recoil of Reverse Slingshot’s cover on hover (rate of fire, push, muzzle climb) | `EVERY`, `push` and `climb` in `js/recoil.js` |
 
 When you add a picture to `assets/img`, also add its width and height to `js/sizes.js`.
