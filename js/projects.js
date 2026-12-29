@@ -48,12 +48,12 @@ export const PROJECTS = {
     ],
   },
   'stack-anyway': {
-    title: 'Stack Anyway', year: '2026', tags: ['uiux', 'ai'], icon: 'icon-stack', paper: 'sand',
+    title: 'Stack Anyway', year: '2026', ongoing: true, tags: ['uiux', 'ai'], icon: 'icon-stack', paper: 'sand',
     line: 'An AI workbench that takes a hardware idea from sketch to parts to handover.',
     cut: 'cover-stack', cover: { video: 'stack-en', img: 'stack-team-en', ground: '#e4e3db', bare: true },
     alt: 'Animation: nine block-shaped characters, the AI team, drop in and stack up beside the title “One idea, full team.”',
     heroCap: 'Intro animation. The logo and the characters come from the product.',
-    role: 'Concept, UX, UI, front-end with AI assistance', context: 'Internship at Stack Anyway, Shanghai', status: 'Interactive concept prototype',
+    role: 'Concept, UX, UI, front-end with AI assistance', context: 'Internship at Stack Anyway, Shanghai', status: 'Interactive concept prototype, in progress',
     demo: { url: 'https://stonesgate604.github.io/StackAnyway/en/', label: 'Try the prototype', note: 'New tab, best on a computer.', here: 'Runs on this page.' },
     links: [['Code on GitHub', 'https://github.com/StonesGate604/StackAnyway']],
     parts: [
@@ -66,11 +66,11 @@ export const PROJECTS = {
     ],
   },
   robocam: {
-    title: 'RoboCam', year: '2026', tags: ['industrial', 'electronics', 'ai'],
+    title: 'RoboCam', year: '2026', ongoing: true, tags: ['industrial', 'electronics', 'ai'],
     line: 'A webcam with a face, so an AI agent can look at you, nod, and ask.',
     cut: 'cover-robocam', bleed: true, cover: { video: 'robocam', img: 'robocam-poster' },
     alt: 'A yellow robot camera with glowing eyes blinks',
-    role: 'Industrial design, hardware prototyping, PCB', team: 'Xiangpeng Yu (software), Kangqi Xu (hardware prototyping)', context: 'Prototyping Electronic Devices, NYU ITP', status: 'Working prototype; final enclosure in CAD',
+    role: 'Industrial design, hardware prototyping, PCB', team: 'Xiangpeng Yu (software), Kangqi Xu (hardware prototyping)', context: 'Prototyping Electronic Devices, NYU ITP', status: 'Working prototype, in progress; final enclosure in CAD',
     heroCap: 'Working prototype. The face is an LED matrix.',
     look: 'vfc wk', chapters: ['Why a webcam', 'Storyboard', 'Sketches', 'Prototype', 'Inside the prototype', 'From words to a gesture', 'Enclosure', 'Two boards', 'Assembly', 'For production'],
     parts: [
@@ -87,11 +87,11 @@ export const PROJECTS = {
     ],
   },
   'co-stroke': {
-    title: 'co-Stroke', year: '2026', tags: ['uiux', 'ai'], icon: 'icon-costroke',
+    title: 'co-Stroke', year: '2026', ongoing: true, tags: ['uiux', 'ai'], icon: 'icon-costroke',
     line: 'Drawing with an AI, one stroke at a time, on a canvas that remembers.',
     cut: 'cover-costroke', live: 'redraw', cover: { draw: 'intro', img: 'costroke-1' },
     alt: 'Animation: a flower is drawn in black and magenta strokes, then the name co-Stroke is written beside it. Click to draw it again.',
-    role: 'Interaction design, UI, front-end', context: 'NYU ITP', status: 'Interactive prototype',
+    role: 'Interaction design, UI, front-end', context: 'NYU ITP', status: 'Interactive prototype, in progress',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/co-Stroke']],
     parts: [
       { figs: [{ img: 'costroke-1', cap: 'The canvas with a bundled example drawing.', alt: 'Drawing software with a simple line drawing of a house on a white canvas' }] },

@@ -152,7 +152,7 @@ export const PROJECTS = {
     line: '一个 AI 工作台，把硬件想法从草图带到零件，再带到交付。',
     alt: '动画：九个方块角色组成的 AI 团队落下来叠在一起，旁边是中文标题',
     heroCap: '开场动画，标题是“一个想法，全队到齐。”标志和角色来自产品本身。',
-    role: '概念、UX、UI，以及 AI 辅助的前端开发', context: '在观点跃迁（上海）实习期间完成', status: '可交互的概念原型',
+    role: '概念、UX、UI，以及 AI 辅助的前端开发', context: '在观点跃迁（上海）实习期间完成', status: '可交互的概念原型，进行中',
     demo: { url: 'https://stonesgate604.github.io/StackAnyway/', label: '试玩原型', note: '新标签页打开，建议用电脑。', here: '就在这一页里运行。' },
     parts: [
       { h: '直接试玩', p: ['这就是浏览器原型本身。打开后是示例产品 RoboCam：可以转动模型，在白板、工作台和交付之间切换，也可以让 AI 团队改点什么。'], app: { url: 'https://stonesgate604.github.io/StackAnyway/#project/robocam-v2', img: 'stack-1', alt: '软件工作台，有橙色机器人摄像头模型和 AI 聊天面板' } },
@@ -166,7 +166,7 @@ export const PROJECTS = {
   robocam: {
     line: '一个有脸的摄像头，让 AI 助手可以看着你、点头、提问。',
     alt: '黄色的机器人摄像头眨着发光的眼睛',
-    role: '工业设计、硬件原型、PCB', team: 'Xiangpeng Yu（软件）、Kangqi Xu（硬件原型）', context: 'Prototyping Electronic Devices 课程，纽约大学 ITP', status: '原型可运行，最终外壳为 CAD',
+    role: '工业设计、硬件原型、PCB', team: 'Xiangpeng Yu（软件）、Kangqi Xu（硬件原型）', context: 'Prototyping Electronic Devices 课程，纽约大学 ITP', status: '原型可运行，进行中，最终外壳为 CAD',
     heroCap: '可运行的原型。脸是一块 LED 点阵。',
     chapters: ['为什么是摄像头', '故事板', '草图', '原型', '原型内部', '从一句话到一个动作', '外壳', '两块电路板', '装配', '如果量产'],
     parts: [
@@ -185,7 +185,7 @@ export const PROJECTS = {
   'co-stroke': {
     line: '和 AI 一人一笔地画画，画布会记住每一笔。',
     alt: '动画：一朵花由黑色和洋红色的笔画画成，旁边写出 co-Stroke。点一下重新画。',
-    role: '交互设计、UI、前端', status: '可交互的原型',
+    role: '交互设计、UI、前端', status: '可交互的原型，进行中',
     parts: [
       { figs: [['画布和自带的示例画。', '绘画软件，白色画布上有一幅简单的房子线稿']] },
       { h: '轮流画', p: ['图像生成器直接给出完成的图，人能回应的余地很少。在 co-Stroke 里，人和 AI 轮流在同一幅画上添笔。两者各有颜色，所以谁画了什么一直很清楚。'] },
