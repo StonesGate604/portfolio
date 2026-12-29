@@ -5,7 +5,7 @@
           One entry is one work. A kind of work is a filter, never an entry.
    figs   the real photos, videos and screenshots, in order
           { img } or { video, img }, with cap and alt ;
-          { run, img } runs in the page: a name in play/, or the address of another page. ask: 'sound' | 'start' waits for a click;
+          { run, img } runs in the page: a name in play/, or the address of another page. ask: 'sound' | 'camera' | 'start' waits for a click;
           shape: [w, h] when the picture has other proportions, least: the width the other page needs ; small:true puts figures side by side
    facts  extra lines for the left column; links [[label, url]]
    To remove a work, delete its entry here and its media in assets. */
@@ -333,6 +333,19 @@ void fetchRainfall() {
     text: 'Conway’s Game of Life, where cells that survive grow up and bloom into one of three flowers. A cell that dies leaves a small cross. Click to plant a ring and see what it does to its neighbours.',
     facts: [['Made with', 'p5.js. The basic game follows a video tutorial, written with help from AI.']], links: [ICM_BLOG, ['Open the sketch', p5('kgjoSqi_u')]],
     figs: [{ run: 'garden', img: 'play-garden', cap: 'Running live. Click anywhere to plant a ring of cells.', alt: 'Green cells spread over white and turn into small red, blue and orange flowers' }],
+  },
+  poster: {
+    title: 'Poster Mirror', year: '2025', type: 'Webcam sketch', kinds: ['code'], cut: 'play-poster', course: ICM,
+    text: 'The webcam as a campaign poster. The sketch sorts every block of the picture by brightness and paints it in one of five colours, after the Obama “Hope” poster.',
+    facts: [['Made with', 'p5.js. The dark outlines were added with ChatGPT.']], links: [ICM_BLOG, ['Open the sketch', p5('kCL5lFSm3')]],
+    figs: [{ run: 'poster', img: 'play-poster', ask: 'camera', cap: 'Runs with your own camera. The picture stays on your device; the slider changes the size of the blocks.', alt: 'A webcam portrait with a peace sign in navy, blue, red, pink and cream' }],
+  },
+  window: {
+    title: 'Foggy Window', year: '2025', type: 'Webcam sketch', kinds: ['code'], cut: 'play-window', course: ICM,
+    text: 'The camera image fogs up like a car window on a rainy day. Wipe it clear with a finger.',
+    facts: [['Made with', 'p5.js, ml5 hand tracking']],
+    links: [ICM_BLOG],
+    figs: [{ run: 'window', img: 'play-window', ask: 'camera', shape: [4, 3], cap: 'Runs with your own camera, and the picture stays on your device. Wipe with your index finger in front of the camera, or with the mouse held down.', alt: 'A blurred webcam portrait with clear marks where a finger wiped the fog away' }],
   },
   rhythm: {
     title: 'Four-Key Rhythm', year: '2025', type: 'Browser game', kinds: ['code'], cut: 'play-rhythm-2', course: ICM,

@@ -212,6 +212,8 @@ export default {
  "play-life-1": [480, 478],
  "play-life": [640, 640],
  "play-mask": [880, 660],
+ "play-poster": [800, 600],
+ "play-window": [634, 476],
  "play-portrait": [720, 719],
  "play-rain": [720, 720],
  "play-rhythm-2": [900, 1200],
