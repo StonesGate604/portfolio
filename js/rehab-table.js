@@ -1,80 +1,83 @@
-/* The VR Rehab Table at work, flat and from above. Left: the person, the table, the tool. Right: what the headset shows.
-   One round: see the real table, put the hands on the tool, play the game, see the table again and turn it to the next tool.
-   Grey and wood are real, warm colours are virtual, the orange line is the border, green is the touch pad.
+/* The VR Rehab Table at work, flat, in the manner of the Realinker drawings. One picture with one border.
+   Grey is real: the table from above and the person at it. Warm is virtual: what the headset shows.
+   The orange line between them slides away when the headset shows the real room, and the whole table is there to turn.
+   Orange inside the picture is the touch pad, and the thing that it moves in the game.
    Every frame is drawn from the time t, the place of the tool v (0 to 1) and the small state g of the game. */
 const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
 const ramp = (t, a, b) => ease((t - a) / (b - a)), mix = (a, b, u) => a + (b - a) * u, n = v => v.toFixed(1), sin = Math.sin, cos = Math.cos;
 const many = (k, f) => [...Array(k)].map((_, i) => f(i)).join('');
 
-/* When each step of a round begins, in seconds */
-const REACH = 1.3, SWITCH = 2, PLAY = 2.6, PLAYED = 9, BACK = 9.5, FREE = 10.1, END = 11.6;
+/* When each step of a round begins, in seconds: reach for the tool, the game comes in, play, it leaves, let go, turn */
+const REACH = 1, SWITCH = 1.5, PLAY = 2.4, PLAYED = 8.8, BACK = 9.6, FREE = 9.9, END = 11.4;
 
-const line = (d, c, w, more = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const shape = (d, c) => `<path d="${d}" fill="${c}"/>`;
 const box = (x, y, w, h, c, r = 0) => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${r}" fill="${c}"/>`;
 const ball = (x, y, r, c) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${c}"/>`;
-const WHITE = '#fff', SHADE = '#d9d9d6', MID = '#a9a9a6', DARK = '#4a4a4a', PAD = '#58b947', BRASS = '#b9934a';
+const HOT = '#e05b32', RUST = '#b8431d', PEACH = '#ffc09b', CREAM = '#fff6e0', GOLD = '#ffb84d', BROWN = '#5c4a48', INK = '#2b2b2b', PART = '#fbfbfa', EDGE = '#a5a5a2';
+const part = d => `<path d="${d}" fill="${PART}" stroke="${EDGE}" stroke-width="3" stroke-linejoin="round"/>`;
 
-/* ---- The six tools. The person sits below, so y grows toward them; 0,0 is the middle of the segment. ----
+/* ---- The six tools. y grows toward the person; 0,0 is the middle of the segment. ----
    draw(v) is the tool, hands(v) where the left and the right hand hold it, auto(u) how it moves by itself. */
 const TOOLS = [
   { // sliding track, for the elbow
-    draw: v => { const y = mix(-30, 26, v); return box(-29, -62, 58, 130, SHADE, 3) + box(-25, -58, 50, 122, WHITE, 2) + line(`M0 -54${many(12, i => `L${i % 2 ? 7 : -7} ${n(-52 + (y + 46) * (i + .5) / 12)}`)}L0 ${n(y - 6)}`, MID, 2) + box(-35, y - 14, 70, 30, SHADE, 3) + box(-33, y - 14, 66, 26, WHITE, 3) + line(`M-24 ${n(y + 20)}V${n(y - 2)}H24V${n(y + 20)}`, SHADE, 7) + line(`M-26 ${n(y + 20)}H26`, PAD, 13); },
+    draw: v => { const y = mix(-30, 26, v); return part('M-27 -64H27V68H-27Z') + line(`M0 -56${many(12, i => `L${i % 2 ? 8 : -8} ${n(-54 + (y + 44) * (i + .5) / 12)}`)}L0 ${n(y - 8)}`, EDGE, 3) + part(`M-36 ${n(y - 14)}H36V${n(y + 12)}H-36Z`) + line(`M-30 ${n(y + 22)}H30`, HOT, 16); },
     hands: v => [null, [6, mix(-30, 26, v) + 22]],
     auto: u => { u %= 2.1; return ramp(u, .1, 1.15) - clamp((u - 1.4) / .14); },
   },
   { // two cranks, for both arms
-    draw: v => { const y = 34 * cos(v * TAU * 2), end = s => `${s * 34} ${n(s * y - 8)}`; return line('M-42 -52H42M0 -52V44M-30 48H30', SHADE, 15) + line('M-42 -54H42M0 -54V42M-30 46H30', WHITE, 11) + line('M-34 -8H34', MID, 7) + box(-17, -26, 34, 36, SHADE, 4) + box(-17, -28, 34, 34, MID, 4) + [-1, 1].map(s => line(`M${s * 34} -8L${end(s)}`, SHADE, 9) + line(`M${s * 38} ${n(s * y - 8)}H${s * 72}`, PAD, 14)).join(''); },
+    draw: v => { const y = 34 * cos(v * TAU * 2); return part('M-8 -58H8V44H34V58H-34V44H-8Z') + line('M-36 -8H36', EDGE, 8) + part('M-19 -28H19V10H-19Z') + [-1, 1].map(s => line(`M${s * 36} -8V${n(s * y - 8)}`, EDGE, 8) + line(`M${s * 44} ${n(s * y - 8)}H${s * 74}`, HOT, 16)).join(''); },
     hands: v => { const y = 34 * cos(v * TAU * 2); return [[-58, -y - 8], [58, y - 8]]; },
     auto: u => u * .42,
   },
   { // doorknob with a spring, for the forearm
-    draw: v => { const a = mix(-1.1, 1.1, v); return ball(0, 6, 34, SHADE) + ball(0, 4, 32, WHITE) + shape('M-22 28L-9 -22H9L22 28Z', '#ececea') + box(-10, -62, 20, 52, BRASS, 3) + box(-6, -70, 12, 12, '#94733a', 2) + box(-9, -12, 18, 22, SHADE) + `<ellipse cx="0" cy="34" rx="29" ry="27" fill="${SHADE}"/><ellipse cx="0" cy="32" rx="28" ry="26" fill="${PAD}"/>` + line(`M${n(sin(a) * 23)} ${n(33 - 15 * cos(a))}V${n(33 + 12 * cos(a))}`, WHITE, 5) + line('M-40 50A44 44 0 0 1 -40 12', MID, 2.5) + line('M40 50A44 44 0 0 0 40 12', MID, 2.5) + ball(a > 0 ? 40 : -40, mix(50, 12, Math.abs(a) / 1.1), 4, DARK); },
-    hands: () => [null, [0, 50]],
+    draw: v => { const a = mix(-1.1, 1.1, v); return part('M-32 34L-12 -26H12L32 34Z') + part('M-11 -66H11V-10H-11Z') + ball(0, 28, 31, HOT) + `<g transform="translate(0 28) rotate(${n(a * 57.3)})">${line('M0 -12V-23', CREAM, 6)}</g>`; },
+    hands: () => [null, [0, 46]],
     auto: u => { u %= 1.9; return ramp(u, .1, .7) - ramp(u, .95, 1.35); },
   },
-  { // a rope through a board, for pulling with one arm and then the other
-    draw: v => { const l = mix(6, 46, 1 - v), r = mix(6, 46, v); return line(`M-28 ${n(l)}V-36Q-28 -56 0 -58Q28 -56 28 -36V${n(r)}`, '#b4432e', 4) + ball(0, -50, 15, SHADE) + ball(0, -52, 14, WHITE) + ball(0, -52, 7, BRASS) + box(-60, -18, 120, 12, SHADE, 2) + box(-60, -20, 120, 10, WHITE, 2) + many(9, i => ball(-48 + i * 12, -15, 1.8, MID)) + [[-28, l], [28, r]].map(([x, y]) => line(`M${x - 15} ${n(y + 14)}L${x} ${n(y - 2)}L${x + 15} ${n(y + 14)}`, WHITE, 6) + line(`M${x - 16} ${n(y + 16)}H${x + 16}`, PAD, 12)).join(''); },
+  { // a rope through a board, one arm and then the other
+    draw: v => { const l = mix(6, 46, 1 - v), r = mix(6, 46, v); return line(`M-28 ${n(l)}V-36Q-28 -58 0 -58Q28 -58 28 -36V${n(r)}`, INK, 4) + `<circle cy="-52" r="15" fill="${PART}" stroke="${EDGE}" stroke-width="3"/>` + part('M-62 -22H62V-8H-62Z') + [[-28, l], [28, r]].map(([x, y]) => line(`M${x - 15} ${n(y + 16)}H${x + 15}`, HOT, 16)).join(''); },
     hands: v => [[-28, mix(6, 46, 1 - v) + 18], [28, mix(6, 46, v) + 18]],
     auto: u => .5 - .5 * cos(u * TAU / 2.4),
   },
   { // a wheel, for the shoulder. It stands on the table; here it lies down so that it can be read
-    draw: v => { const a = mix(-1.35, 1.35, v); return box(-8, -76, 16, 60, DARK, 2) + ball(0, 2, 58, '#c9cdce') + ball(0, 2, 50, '#eceeee') + `<g transform="translate(0 2) rotate(${n(a * 57.3)})">` + line('M0 -48V48M-41.6 -24L41.6 24M-41.6 24L41.6 -24', '#c9cdce', 4) + ball(0, 38, 13, PAD) + '</g>' + ball(0, 2, 11, WHITE); },
+    draw: v => { const a = mix(-1.35, 1.35, v); return part('M-9 -80H9V-30H-9Z') + `<circle cy="2" r="57" fill="${PART}" stroke="${EDGE}" stroke-width="3"/><g transform="translate(0 2) rotate(${n(a * 57.3)})">` + line('M0 -54V54M-46.8 -27L46.8 27M-46.8 27L46.8 -27', EDGE, 3) + ball(0, 38, 14, HOT) + '</g>' + ball(0, 2, 10, EDGE); },
     hands: v => { const a = mix(-1.35, 1.35, v); return [null, [-38 * sin(a), 2 + 38 * cos(a)]]; },
     auto: u => .5 + .5 * sin(u * TAU / 3.6),
   },
   { // grip strengthener, for the hand
-    draw: v => { const s = 1 - .26 * v; return box(-11, -66, 22, 44, SHADE, 3) + box(-10, -66, 20, 42, WHITE, 3) + `<g transform="translate(0 8) scale(${s.toFixed(3)} 1)">` + line('M22 -30C38 -8 34 26 14 38C-6 48 -30 34 -28 12C-27 -8 -20 -30 -4 -38C8 -42 16 -38 22 -30Z', '#e58fa6', 17) + many(4, i => ball(-31 + (i % 3 ? 0 : 5), -22 + i * 16, 7, '#e58fa6')) + line('M31 -14C35 4 31 22 20 32', PAD, 10) + '</g>'; },
-    hands: v => [null, [mix(24, 16, v), 26]],
+    draw: v => { const s = 1 - .3 * v; return part('M-12 -72H12V-28H-12Z') + `<g transform="translate(0 8) scale(${s.toFixed(3)} 1)"><ellipse rx="31" ry="42" fill="none" stroke="${EDGE}" stroke-width="23"/><ellipse rx="31" ry="42" fill="none" stroke="${PART}" stroke-width="17"/>` + line('M30 -11Q33 8 26 25', HOT, 17) + '</g>'; },
+    hands: v => [null, [mix(24, 14, v), 22]],
     auto: u => { u %= 4.6; return ramp(u, 1.1, 1.6) - ramp(u, 3.7, 3.95); },
   },
 ];
 
-/* ---- The town behind every game ---- */
-const house = (x, y, w, h, c) => box(x, y - h, w, h, c) + many(Math.max(1, w / 34 | 0), i => box(x + 10 + i * 34, y - h * .62, 14, 20, '#fff6e0')) + shape(`M${x - 16} ${y - h + 4}Q${x + 4} ${y - h - 4} ${x + 12} ${y - h - 24}H${x + w - 12}Q${x + w - 4} ${y - h - 4} ${x + w + 16} ${y - h + 4}Z`, '#b8431d');
-const sky = box(0, 0, 540, 400, '#fff1e7') + ball(432, 70, 30, '#ffb84d') + [[90, 62, 1], [330, 44, .7]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">${shape('M-46 14A15 15 0 0 1 -30 -10A23 23 0 0 1 12 -12A17 17 0 0 1 44 14Z', WHITE)}</g>`).join('');
-const town = sky + house(-20, 236, 104, 92, '#ffc09b') + house(98, 236, 74, 62, '#ffd3b6') + house(370, 236, 76, 66, '#ffd3b6') + house(462, 236, 110, 100, '#ffc09b') + box(0, 236, 540, 164, '#ffe0cd') + line('M196 236L60 400M344 236L480 400M0 262H540M0 306H540', '#ffd0b3', 2.5);
+/* ---- The town of the games, as a skyline ---- */
+const roof = (x, y, w, h, wall, top) => box(x, y - h, w, h, wall) + shape(`M${x - 18} ${y - h + 2}Q${x + 6} ${y - h - 6} ${x + 16} ${y - h - 32}H${x + w - 16}Q${x + w - 6} ${y - h - 6} ${x + w + 18} ${y - h + 2}Z`, top);
+const sky = box(-100, 0, 650, 480, '#ffe0cd') + ball(372, 86, 40, GOLD);
+const roofs = y => [[-90, 100, 120], [28, 76, 70], [330, 84, 84], [436, 110, 140]].map(([x, w, h]) => roof(x, y, w, h, '#ffd0b3', PEACH)).join('');
+const ground = y => box(-100, y, 650, 480 - y, RUST);
 
-/* ---- The six games. step(g, v, dt) moves the state, draw(g, v) returns the picture ---- */
+/* ---- The six games, in a field 450 wide and 480 high. step(g, v, dt) moves the state, draw(g, v) returns the picture ---- */
 const GAMES = [
   { // the slingshot
     new: () => ({ fly: -1, ring: 0, was: 0, top: 0 }),
     step(g, v, dt) { g.top = v > g.was ? v : g.top; if (g.fly < 0 && g.top > .5 && v < g.top - .25) { g.fly = 0; g.top = 0; } g.was = v; if (g.fly >= 0 && (g.fly += dt / .38) >= 1) { g.fly = -1; g.ring = 1; } g.ring = Math.max(0, g.ring - dt / .6); },
     draw(g, v) {
-      const y = 226 + 82 * v, away = g.fly >= 0, u = clamp(g.fly);
-      return town + box(262, 180, 16, 60, '#5c4a48') + ball(270, 128, 70, '#5c4a48') + ball(270, 128, 54, '#7db9cf') + ball(270, 128, 37, '#dc3f22') + ball(270, 128, 18, '#ffb84d') + (g.ring ? `<circle cx="270" cy="128" r="${n(20 + 70 * (1 - g.ring))}" fill="none" stroke="#e05b32" stroke-width="5" opacity="${g.ring.toFixed(2)}"/>` : '')
-        + line('M270 410V318Q222 300 220 230M270 318Q318 300 320 230', '#e07a35', 19) + line(`M220 228L${away ? '270 236' : `256 ${n(y)}`}M320 228L${away ? '270 236' : `284 ${n(y)}`}`, '#5c4a48', 6) + (away ? ball(270, mix(230, 128, u), mix(17, 6, u), '#e05b32') : ball(270, y, 17, '#e05b32'));
+      const y = 268 + 92 * v, away = g.fly >= 0, u = clamp(g.fly), tie = away ? '225 270' : `${n(225 - 16)} ${n(y)}`, tie2 = away ? '225 270' : `${n(225 + 16)} ${n(y)}`;
+      return sky + roofs(330) + ground(330) + box(213, 230, 24, 100, BROWN) + ball(225, 146, 108, BROWN) + ball(225, 146, 84, CREAM) + ball(225, 146, 58, PEACH) + ball(225, 146, 30, GOLD) + (g.ring ? `<circle cx="225" cy="146" r="${n(30 + 100 * (1 - g.ring))}" fill="none" stroke="${HOT}" stroke-width="7" opacity="${g.ring.toFixed(2)}"/>` : '')
+        + line('M225 500V392Q150 372 150 268M225 392Q300 372 300 268', INK, 26) + line(`M150 268L${tie}M300 268L${tie2}`, HOT, 7) + (away ? ball(225, mix(270, 146, u), mix(24, 10, u), HOT) : ball(225, y, 24, HOT));
     },
   },
   { // the bicycle, turned by hand
     new: () => ({ way: 0, was: null, speed: 0 }),
     step(g, v, dt) { if (g.was != null && dt) { let d = Math.abs(v - g.was); if (d > .5) d = 1 - d; g.speed = mix(g.speed, Math.min(1.6, d / dt * 1.7), .12); } g.was = v; g.way += g.speed * dt; },
     draw(g, v) {
-      const far = z => 1 / z, y = 34 * cos(v * TAU * 2), put = (z, x) => [270 + x * far(z), 176 + 118 * far(z)];
-      const row = [...Array(7)].map((_, i) => 7.6 - ((g.way * 1.6 + i * 1.05) % 7.35)).sort((a, b) => b - a);
-      return sky + box(0, 176, 540, 224, '#ffd3b6') + shape('M262 176H278L620 400H-80Z', '#ffe9dc')
-        + row.map(z => { const s = far(z), [x1, y1] = put(z, 0), w = 9 * s, h = 22 * s; return shape(`M${n(x1 - w)} ${n(y1)}H${n(x1 + w)}L${n(x1 + w * 1.25)} ${n(y1 + h)}H${n(x1 - w * 1.25)}Z`, '#ffc09b') + [-1, 1].map(k => { const [x, yy] = put(z, k * 330); return `<g transform="translate(${n(x)} ${n(yy)}) scale(${(s * 1.5).toFixed(3)})" opacity="${clamp((7.4 - z) * 1.5).toFixed(2)}">${house(-55, 0, 110, 96, z * 7 % 2 > 1 ? '#ffc09b' : '#f7ab80')}</g>`; }).join(''); }).join('')
-        + line(`M${270 - 40} 300L${270 - 74} ${n(300 - y * .8)}M${270 + 40} 300L${270 + 74} ${n(300 + y * .8)}`, WHITE, 11) + line(`M196 ${n(300 - y * .8)}H136M344 ${n(300 + y * .8)}H404`, '#f28c28', 22) + line('M232 300H308', WHITE, 11) + shape('M236 276H304V310Q300 334 270 340Q240 334 236 310Z', '#5c4a48') + box(262, 338, 16, 70, WHITE);
+      const y = 52 * cos(v * TAU * 2), put = (z, x) => [225 + x / z, 190 + 150 / z];
+      const row = [...Array(7)].map((_, i) => [7.6 - ((g.way * 1.6 + i * 1.05) % 7.35), i]).sort((a, b) => b[0] - a[0]);
+      return sky + box(-100, 190, 650, 300, PEACH) + shape('M219 190H231L620 480H-170Z', RUST)
+        + row.map(([z, i]) => { const s = 1 / z, [x1, y1] = put(z, 0), w = 8 * s, h = 34 * s; return shape(`M${n(x1 - w)} ${n(y1)}H${n(x1 + w)}L${n(x1 + w * 1.3)} ${n(y1 + h)}H${n(x1 - w * 1.3)}Z`, CREAM) + [-1, 1].map(k => { const [x, yy] = put(z, k * 400); return `<g transform="translate(${n(x)} ${n(yy)}) scale(${(s * 1.7).toFixed(3)})" opacity="${clamp((7.4 - z) * 1.5).toFixed(2)}">${roof(-60, 0, 120, 96, ['#ffd0b3', '#f3a37b', '#ffb48f'][i % 3], ['#e58a5f', RUST, '#d9774b'][i % 3])}</g>`; }).join(''); }).join('')
+        + line(`M225 480V360M165 372H285M165 372V${n(372 - y)}M285 372V${n(372 + y)}`, INK, 16) + line(`M150 ${n(372 - y)}H78M300 ${n(372 + y)}H372`, HOT, 32) + box(193, 338, 64, 66, INK, 10);
     },
   },
   { // the pins
@@ -86,31 +89,30 @@ const GAMES = [
       g.lost = Math.max(0, g.lost - dt / .5);
     },
     draw(g, v) {
-      const pin = (y, more = '') => `<g transform="translate(${n(270 + (g.lost ? 60 * (1 - g.lost) : 0))} ${n(y)})" ${more}>${line('M0 0V34', '#5c4a48', 5) + ball(0, 38, 8, '#e05b32')}</g>`;
-      return town + shape('M130 94Q168 84 184 54H356Q372 84 410 94Z', '#5c4a48') + box(160, 94, 12, 150, '#b8431d') + box(368, 94, 12, 150, '#b8431d') + box(172, 94, 196, 150, '#fff6e0') + box(262, 150, 16, 150, '#5c4a48')
-        + `<g transform="translate(270 158) rotate(${n(g.turn)})">${g.stuck.map(a => `<g transform="rotate(${n(a)})">${line('M0 40V74', '#5c4a48', 5) + ball(0, 78, 8, '#e05b32')}</g>`).join('') + ball(0, 0, 52, '#f28c28') + ball(0, 0, 34, '#ffb84d') + ball(0, 0, 13, '#fff6e0')}</g>`
-        + (g.fly >= 0 ? pin(mix(270, 198, g.fly)) : g.lost ? pin(mix(300, 200, g.lost), `opacity="${g.lost.toFixed(2)}"`) : '') + box(66, 318, 408, 24, '#e07a35', 3) + box(96, 342, 18, 70, '#b8431d') + box(426, 342, 18, 70, '#b8431d') + box(226, 278, 88, 42, '#5c4a48', 4)
-        + `<g transform="translate(270 298) rotate(${n(mix(-60, 60, v))})">${ball(0, 0, 17, '#fff6e0') + line('M0 -5V-12', '#e05b32', 6)}</g>`;
+      const pin = (y, x = 0, a = 1) => `<g transform="translate(${n(225 + x)} ${n(y)})" opacity="${a.toFixed(2)}">${line('M0 0V44', HOT, 7) + ball(0, 48, 11, HOT)}</g>`;
+      return sky + roofs(380) + ground(380) + box(214, 180, 22, 200, BROWN)
+        + `<g transform="translate(225 160) rotate(${n(g.turn)})">${g.stuck.map(a => `<g transform="rotate(${n(a)})">${line('M0 60V122', INK, 6) + ball(0, 127, 10, INK)}</g>`).join('') + ball(0, 0, 84, BROWN) + ball(0, 0, 62, CREAM) + ball(0, 0, 38, PEACH) + ball(0, 0, 14, GOLD)}</g>`
+        + (g.fly >= 0 ? pin(mix(330, 238, g.fly)) : g.lost ? pin(mix(350, 240, g.lost), 90 * (1 - g.lost), g.lost) : '')
+        + ball(225, 396, 58, INK) + many(9, i => { const a = (-120 + i * 30) / 57.3; return line(`M${n(225 + 68 * sin(a))} ${n(396 - 68 * cos(a))}L${n(225 + 80 * sin(a))} ${n(396 - 80 * cos(a))}`, i / 8 <= v + .02 ? HOT : PEACH, 6); }) + `<g transform="translate(225 396) rotate(${n(mix(-120, 120, v))})">${line('M0 -18V-40', HOT, 11)}</g>`;
     },
   },
   { // the boat
     new: () => ({ way: 0, was: .5, x: 0 }),
     step(g, v, dt) { const d = v - g.was; g.was = v; g.way += Math.abs(d) * 90 + 16 * dt; g.x = mix(g.x, (v - .5) * 26, .06); },
     draw(g, v) {
-      const wave = (x, i) => { const y = (i * 67 + g.way) % 470 - 40; return line(`M${x} ${n(y)}q14 -9 28 0t28 0`, '#fff6e0', 5); }, oar = (s, u) => `<g transform="translate(${s * 40} 34) rotate(${n(s * mix(-34, 30, u))})">${line(`M${s * -14} 0H${s * 118}`, '#5c4a48', 7) + line(`M${s * 104} 0H${s * 134}`, '#e05b32', 20)}</g>`;
-      return box(0, 0, 540, 400, '#8cc3d4') + many(7, i => wave([84, 384, 210, 440, 130, 330, 40][i], i)) + shape('M0 0H56Q28 110 50 210T34 400H0Z', '#ffd3b6') + shape('M540 0H492Q512 120 486 220T508 400H540Z', '#ffd3b6')
-        + many(4, i => { const y = (i * 150 + g.way) % 600 - 90; return (i % 2 ? ball(20, y, 24, '#f28c28') + ball(20, y, 11, '#ffb84d') : ball(522, y, 24, '#e07a35') + ball(522, y, 11, '#ffb84d')); })
-        + `<g transform="translate(${n(270 + g.x)} 206) rotate(${n(g.x * .35)})">${oar(-1, 1 - v) + oar(1, v) + shape('M0 -120Q56 -60 48 40Q44 100 26 118H-26Q-44 100 -48 40Q-56 -60 0 -120Z', '#b8431d') + shape('M0 -96Q42 -46 36 38Q33 84 20 102H-20Q-33 84 -36 38Q-42 -46 0 -96Z', '#ffc09b') + box(-38, -30, 76, 13, '#b8431d') + box(-36, 24, 72, 15, '#b8431d')}</g>`;
+      const wave = (x, i) => { const y = (i * 79 + g.way * 1.2) % 560 - 40; return line(`M${x} ${n(y)}q16 -11 32 0t32 0`, '#a9d7e4', 7); }, oar = (s, u) => `<g transform="translate(${s * 52} 30) rotate(${n(s * mix(-36, 32, u))})">${line(`M${s * -16} 0H${s * 116}`, HOT, 9) + line(`M${s * 104} 0H${s * 138}`, HOT, 28)}</g>`;
+      return box(-100, 0, 650, 480, '#7db9cf') + many(7, i => wave([30, 330, 150, 380, 60, 270, 0][i], i)) + shape('M-100 0H18Q-14 120 14 240T0 480H-100Z', PEACH) + shape('M550 0H438Q462 130 430 250T448 480H550Z', PEACH)
+        + `<g transform="translate(${n(225 + g.x * 1.2)} 238) rotate(${n(g.x * .4)})">${oar(-1, 1 - v) + oar(1, v) + shape('M0 -168Q76 -84 64 60Q58 136 34 160H-34Q-58 136 -64 60Q-76 -84 0 -168Z', BROWN) + shape('M0 -132Q56 -62 47 58Q43 118 25 138H-25Q-43 118 -47 58Q-56 -62 0 -132Z', CREAM) + box(-52, -40, 104, 18, BROWN) + box(-50, 34, 100, 18, BROWN)}</g>`;
     },
   },
   { // the airship
     new: () => ({ x: 0, way: 0 }),
     step(g, v, dt) { g.x = mix(g.x, (v - .5) * 210, 1 - Math.exp(-dt * 3)); g.way += dt; },
     draw(g, v) {
-      const tilt = (v - .5) * 34, clouds = [...Array(5)].map((_, i) => ({ i, u: ((g.way * .24 + i * .2) % 1) })).sort((a, b) => a.u - b.u);
-      return box(0, 0, 540, 400, '#fff1e7') + ball(432, 84, 34, '#ffb84d') + many(7, i => house(-10 + i * 82, 400, 62, 34 + i * 29 % 38, i % 2 ? '#ffc09b' : '#ffd3b6'))
-        + clouds.map(({ i, u }) => { const s = .25 + 1.7 * u * u, side = i % 2 ? 1 : -1; return `<g transform="translate(${n(270 + side * (50 + 330 * u * u) - g.x * .5 * u)} ${n(150 + (i % 3 - 1) * 90 * u)}) scale(${s.toFixed(2)})" opacity="${clamp(Math.min(u * 5, (1 - u) * 6)).toFixed(2)}">${shape('M-46 14A15 15 0 0 1 -30 -10A23 23 0 0 1 12 -12A17 17 0 0 1 44 14Z', WHITE)}</g>`; }).join('')
-        + `<g transform="translate(${n(270 + g.x)} 178) rotate(${n(tilt)})">${shape('M-112 -26L-138 -44V44L-112 26ZM112 -26L138 -44V44L112 26ZM-14 -60L-20 -98H20L14 -60Z', '#b8431d') + line('M-30 58L-26 84M30 58L26 84', '#5c4a48', 5) + box(-44, 80, 88, 34, '#5c4a48', 10) + box(-32, 88, 64, 12, '#ffb84d', 3) + `<ellipse rx="120" ry="66" fill="#e05b32"/><ellipse rx="78" ry="66" fill="#f28c28"/><ellipse rx="30" ry="66" fill="#ffb84d"/>`}</g>`;
+      const tilt = (v - .5) * 30, clouds = [0, 1, 2, 3].map(i => ({ i, u: (g.way * .2 + i * .25) % 1 })).sort((a, b) => a.u - b.u);
+      return sky + shape('M-100 480V390L20 300L96 362L210 262L330 372L420 310L550 400V480Z', PEACH) + shape('M-100 480V440L60 396L190 440L340 392L550 450V480Z', RUST)
+        + clouds.map(({ i, u }) => { const s = .3 + 2 * u * u, k = i % 2 ? 1 : -1; return `<g transform="translate(${n(225 + k * (60 + 330 * u * u) - g.x * .5 * u)} ${n(170 + (i % 3 - 1) * 110 * u)}) scale(${s.toFixed(2)})" opacity="${clamp(Math.min(u * 5, (1 - u) * 6)).toFixed(2)}">${line('M-30 0H30M-10 -13H18', CREAM, 15)}</g>`; }).join('')
+        + `<g transform="translate(${n(225 + g.x * .62)} 190) rotate(${n(tilt)})">${shape('M-118 -24L-158 -52V52L-118 24ZM118 -24L158 -52V52L118 24ZM-16 -70L-24 -118H24L16 -70Z', BROWN) + line('M-36 70L-30 104M36 70L30 104', INK, 6) + box(-54, 98, 108, 40, INK, 12) + many(3, i => box(-38 + i * 28, 109, 20, 14, GOLD)) + `<ellipse rx="140" ry="82" fill="${HOT}"/><ellipse rx="88" ry="82" fill="#f28c28"/><ellipse rx="32" ry="82" fill="${GOLD}"/>`}</g>`;
     },
   },
   { // the claw machine
@@ -123,54 +125,61 @@ const GAMES = [
       if (g.has) { if (g.y > .02) g.y = Math.max(0, g.y - dt / .7); else g.x = Math.min(1, g.x + dt / .8); } else if (!shut) { if (g.x > 0) g.x = Math.max(0, g.x - dt / .45); else g.y = Math.min(1, g.y + dt / .5); }
     },
     draw(g, v) {
-      const X = 226 + 92 * g.x, Y = 112 + 74 * g.y, o = 17 * (1 - v), bear = (x, y, c = '#e07a35') => ball(x - 11, y - 13, 7, c) + ball(x + 11, y - 13, 7, c) + ball(x, y, 17, c) + ball(x, y + 5, 7, '#ffe0cd') + ball(x - 6, y - 4, 2.2, '#5c4a48') + ball(x + 6, y - 4, 2.2, '#5c4a48');
-      const [fx, fy] = g.from || [1, 0];
-      return town + box(170, 22, 200, 52, '#e05b32', 5) + box(178, 74, 184, 176, '#d6edf2') + box(170, 74, 10, 180, '#b8431d') + box(360, 74, 10, 180, '#b8431d') + line('M182 84H358', '#5c4a48', 5) + bear(258, 234, '#c98a5c') + bear(200, 236, '#f28c28') + (g.has || g.drop >= 0 || g.y < .3 && g.x > .05 ? '' : bear(226, 226)) + box(292, 206, 5, 46, '#b8431d')
-        + (g.has ? bear(X, Y + 40) : '') + (g.drop >= 0 ? bear(226 + 92 * fx, mix(112 + 74 * fy + 40, 250, g.drop * g.drop)) : '') + line(`M${n(X)} 84V${n(Y)}`, '#5c4a48', 4) + box(X - 12, Y - 6, 24, 14, '#5c4a48', 4) + [-1, 1].map(s => line(`M${n(X + s * 6)} ${n(Y + 8)}L${n(X + s * (19 + o))} ${n(Y + 24)}L${n(X + s * (13 + o))} ${n(Y + 46)}`, '#5c4a48', 6)).join('')
-        + box(166, 250, 208, 150, '#fff6e0') + many(4, i => box(166, 264 + i * 36, 208, 17, '#e05b32')) + box(292, 286, 60, 46, '#5c4a48', 4) + many(g.got, i => `<g transform="translate(${422 + i % 2 * 48} ${344 - (i > 1 ? 36 : 0)})">${bear(0, 0)}</g>`);
+      const X = 130 + 190 * g.x, Y = 126 + 92 * g.y, o = 26 * (1 - v), bear = (x, y, c) => ball(x - 23, y - 26, 14, c) + ball(x + 23, y - 26, 14, c) + ball(x, y, 35, c) + ball(x, y + 11, 14, CREAM) + ball(x - 13, y - 7, 4, INK) + ball(x + 13, y - 7, 4, INK), [fx, fy] = g.from || [1, 0];
+      return sky + box(24, 62, 402, 278, CREAM) + box(12, 62, 426, 30, BROWN) + box(24, 92, 14, 248, BROWN) + box(412, 92, 14, 248, BROWN) + bear(206, 306, PEACH) + (g.has || g.drop >= 0 || g.y < .3 && g.x > .05 ? '' : bear(130, 304, GOLD)) + (g.has ? bear(X, Y + 90, GOLD) : '') + (g.drop >= 0 ? bear(130 + 190 * fx, mix(126 + 92 * fy + 90, 400, g.drop * g.drop), GOLD) : '')
+        + box(252, 262, 10, 80, BROWN) + line(`M${n(X)} 92V${n(Y)}`, INK, 7) + box(X - 24, Y - 8, 48, 24, HOT, 6) + [-1, 1].map(s => line(`M${n(X + s * 14)} ${n(Y + 14)}L${n(X + s * (42 + o))} ${n(Y + 50)}L${n(X + s * (30 + o))} ${n(Y + 98)}`, HOT, 12)).join('')
+        + box(0, 340, 450, 140, RUST) + many(3, i => box(0, 366 + i * 44, 450, 20, PEACH)) + box(272, 340, 130, 78, INK, 0);
     },
   },
 ];
 
-/* ---- The table and the person ---- */
-const R = 270, seg = i => `rotate(${-60 * i})`;
-const wood = ball(0, 0, R, '#ecc594') + many(6, i => { const a = (i * 60 + 30) * TAU / 360, x = sin(a), y = cos(a); return line(`M${n(x * 38)} ${n(y * 38)}L${n(x * R)} ${n(y * R)}`, '#b98c56', 3.5); }) + many(6, i => `<g transform="${seg(i)}">${line('M-60 150H60M-78 218H78M-34 96H34', '#e0b57f', 2)}</g>`) + ball(0, 0, 38, '#b98c56') + ball(0, 4, 34, '#f8f8f8');
+/* ---- The table and the person, seen from above. The person sits at y 415 of a table with its middle at 0,0 ---- */
+const R = 330, FAR = 212, BIG = 1.3, seg = i => `rotate(${-60 * i})`;
+const top = ball(0, 0, R, '#dededb') + many(6, i => { const a = (i * 60 + 30) * TAU / 360; return line(`M${n(sin(a) * 40)} ${n(cos(a) * 40)}L${n(sin(a) * (R + 6))} ${n(cos(a) * (R + 6))}`, '#efefed', 7); }) + ball(0, 0, 46, '#efefed');
 /* From the shoulder to the hand by way of an elbow that points outward */
-const arm = (s, [hx, hy]) => { const x = s * 66, y = 372, dx = hx - x, dy = hy - y, d = Math.hypot(dx, dy), l = Math.max(112, d / 2 + 1), h = Math.sqrt(l * l - d * d / 4), ex = (x + hx) / 2 - s * dy / d * h, ey = (y + hy) / 2 + s * dx / d * h; return line(`M${x} ${y}L${n(ex)} ${n(ey)}L${n(hx)} ${n(hy)}`, '#6b6b6b', 30) + line(`M${n(mix(ex, hx, .72))} ${n(mix(ey, hy, .72))}L${n(hx)} ${n(hy)}`, '#e9b795', 21) + ball(hx, hy, 15, '#e9b795') + many(4, i => line(`M${n(hx - 10.5 + i * 7)} ${n(hy - 6)}v-9`, '#e9b795', 7)) + line(`M${n(hx - 7)} ${n(hy - 12)}v7M${n(hx)} ${n(hy - 12)}v7M${n(hx + 7)} ${n(hy - 12)}v7`, '#c98f69', 1.5); };
-const REST = [[-104, 262], [104, 262]];
+const arm = (s, [hx, hy]) => { const x = s * 62, y = 428, dx = hx - x, dy = hy - y, d = Math.hypot(dx, dy) || 1, l = Math.max(78, d * .56), h = Math.sqrt(l * l - d * d / 4); return line(`M${x} ${y}L${n((x + hx) / 2 - s * dy / d * h)} ${n((y + hy) / 2 + s * dx / d * h)}L${n(hx)} ${n(hy)}`, INK, 21) + ball(hx, hy, 16, INK); };
+const REST = [[-92, 304], [92, 304]];
+/* Wide: the person on the left, the game on the right. Tall, on a phone or tablet: the person below, the game above */
+const WIDE = { view: '0 0 900 480', place: 'translate(470 240) rotate(90)', world: 'translate(450 0)', clip: u => [900 - 450 * u, 0, 450 * u, 480], edge: u => `M${n(900 - 450 * u)} 0V480`, real: [24, 40], game: [474, 40] };
+const TALL = { view: '0 0 450 760', place: 'translate(225 366) scale(.86)', world: 'translate(45 0) scale(.8)', clip: u => [0, 0, 450, 384 * u], edge: u => `M0 ${n(384 * u)}H450`, real: [16, 744], game: [16, 34] };
 
-export const wireTable = box => {
-  const $ = q => box.querySelector(q), all = q => [...box.querySelectorAll(q)], el = Object.fromEntries(all('[data-e]').map(e => [e.dataset.e, e]));
-  const range = $('input'), hold = $('.rl-hold'), words = hold.dataset.words.split('|'), picks = all('[data-tool]'), steps = all('.rt-steps li'), saw = el.saw.dataset.words.split('|');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, t = calm ? PLAY : 0, v = calm ? .6 : 0, g = GAMES[0].new(), hand = 0, held = calm, seen = false, raf = 0, last = 0, now = -1, playing = false;
-  el.disc.innerHTML = wood + many(6, k => `<g transform="${seg(k)}"><g transform="translate(0 176)" data-t="${k}">${TOOLS[k].draw(0)}</g></g>`);
+export const wireTable = root => {
+  const all = q => [...root.querySelectorAll(q)], el = Object.fromEntries(all('[data-e]').map(e => [e.dataset.e, e])), svg = el.stage;
+  const hold = root.querySelector('.rl-hold'), words = hold.dataset.words.split('|'), picks = all('[data-tool]'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 1100px)');
+  let i = 0, t = calm ? PLAY : 0, v = calm ? .6 : 0, g = GAMES[0].new(), hand = 0, held = calm, seen = false, raf = 0, last = 0, playing = false, said = null, L = WIDE, grip = null;
+  el.disc.innerHTML = top + many(6, k => `<g transform="${seg(k)} translate(0 ${FAR}) scale(${BIG})" data-t="${k}">${TOOLS[k].draw(0)}</g>`);
   const tools = all('[data-t]');
-  const start = k => { tools[i].innerHTML = TOOLS[i].draw(k === i ? v : 0); i = k; g = GAMES[k].new(); picks.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); el.does.textContent = picks[k].dataset.does; tools.forEach((e, j) => { e.style.opacity = j === k ? 1 : .5; }); };
+  const lay = () => { L = narrow.matches ? TALL : WIDE; svg.setAttribute('viewBox', L.view); el.place.setAttribute('transform', L.place); el.world.setAttribute('transform', L.world); for (const k of ['real', 'game']) { el[k].setAttribute('x', L[k][0]); el[k].setAttribute('y', L[k][1]); } draw(0); };
+  const say = s => { if (s !== said) el.does.textContent = said = s; };
+  const start = k => { tools[i].innerHTML = TOOLS[i].draw(k === i ? v : 0); i = k; g = GAMES[k].new(); picks.forEach((b, j) => { b.setAttribute('aria-pressed', j === k); b.style.removeProperty('--p'); }); tools.forEach((e, j) => { e.style.opacity = j === k ? 1 : .42; }); };
   const draw = dt => {
-    const auto = !hand && !(held && !dt), inGame = t >= PLAY && t < PLAYED;
-    if (auto) v = inGame ? TOOLS[i].auto(t - PLAY) : i === 3 || i === 4 ? mix(v, .5, .12) : i === 1 ? v : mix(v, 0, .2);
-    if (i === 1) v %= 1;
+    const inGame = t >= PLAY && t < PLAYED;
+    if (!hand && !(held && !dt)) v = inGame ? TOOLS[i].auto(t - PLAY) : i === 3 || i === 4 ? mix(v, .5, .12) : i === 1 ? v : mix(v, 0, .2);
+    if (i === 1) v = (v % 1 + 1) % 1;
     if (inGame && !playing) g = GAMES[i].new(); playing = inGame;
     if (inGame && dt) GAMES[i].step(g, v, dt);
     const on = t < PLAYED ? ramp(t, REACH, SWITCH) : 1 - ramp(t, BACK, FREE), vr = ramp(t, SWITCH, PLAY) - ramp(t, PLAYED, BACK), turn = ramp(t, FREE, END);
-    tools[i].innerHTML = TOOLS[i].draw(v); el.disc.setAttribute('transform', `rotate(${n(60 * (i + turn))})`);
-    el.arms.innerHTML = TOOLS[i].hands(v).map((h, k) => { const r = REST[k], to = h ? [h[0], h[1] + 176] : r; return arm(k ? 1 : -1, [mix(r[0], to[0], on), mix(r[1], to[1], on)]); }).join('');
-    el.lens.setAttribute('fill', vr > .5 ? '#f28c28' : '#cfd3d4');
-    const x = 540 * vr; el.wipe.setAttribute('width', n(x)); el.edge.setAttribute('transform', `translate(${n(x)} 0)`); el.edge.style.opacity = vr > .01 && vr < .99 ? 1 : 0;
-    if (vr > .005) el.game.innerHTML = GAMES[i].draw(g, v);
-    if (!hand) range.value = v;
-    const s = t < REACH ? 0 : t < SWITCH ? 1 : t < PLAYED ? 2 : 3; if (s !== now) { now = s; steps.forEach((l, j) => { l.classList.toggle('on', j === s); }); el.saw.textContent = saw[s === 2 ? 1 : 0]; }
+    tools[i].innerHTML = TOOLS[i].draw(v); el.disc.setAttribute('transform', `rotate(${n(60 * (i + turn))})`); tools[i].style.opacity = 1 - .58 * turn; tools[(i + 1) % 6].style.opacity = .42 + .58 * turn;
+    el.arms.innerHTML = TOOLS[i].hands(v).map((h, k) => { const r = REST[k], to = h ? [h[0] * BIG, h[1] * BIG + FAR] : r; return arm(k ? 1 : -1, [mix(r[0], to[0], on), mix(r[1], to[1], on)]); }).join('');
+    el.lens.setAttribute('fill', vr > .5 ? HOT : PART);
+    const [x, y, w, h] = L.clip(vr); for (const [k, q] of [['x', x], ['y', y], ['width', w], ['height', h]]) el.clip.setAttribute(k, n(q)); el.edge.setAttribute('d', L.edge(vr)); el.edge.style.opacity = vr > .002 ? 1 : 0;
+    if (vr > .002) el.scene.innerHTML = GAMES[i].draw(g, v);
+    picks[i].style.setProperty('--p', hand ? 1 : clamp(t / END)); say(t >= SWITCH && t < PLAYED ? picks[i].dataset.does : el.does.dataset.look);
   };
   const step = at => {
-    raf = 0; if (!box.isConnected || !seen) return; const dt = Math.min(.05, (at - last) / 1000); last = at;
-    if (hand) { hand = Math.max(0, hand - dt); if (!hand && !held) t = PLAY; } else if (!held) { t += dt; if (t >= END) { t = 0; start((i + 1) % 6); } }
+    raf = 0; if (!root.isConnected || !seen) return; const dt = Math.min(.05, (at - last) / 1000); last = at;
+    if (hand) { if (!grip) hand = Math.max(0, hand - dt); if (!hand && !held) t = PLAY; } else if (!held) { t += dt; if (t >= END) { t = 0; start((i + 1) % 6); } }
     draw(dt); if (!held || hand) raf = requestAnimationFrame(step);
   };
-  const run = () => { box.classList.toggle('held', held); hold.setAttribute('aria-label', words[+held]); if (seen && (!held || hand) && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const run = () => { root.classList.toggle('held', held); hold.setAttribute('aria-label', words[+held]); if (seen && (!held || hand) && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const move = d => { if (t < PLAY || t >= PLAYED) t = PLAY; hand = 2.5; v = i === 1 ? v + d * .5 : clamp(v + d); run(); };
   hold.addEventListener('click', () => { held = !held; hand = 0; run(); });
-  range.addEventListener('input', () => { if (t < PLAY || t >= PLAYED) t = PLAY; hand = 3; v = +range.value; run(); });
   picks.forEach((b, k) => b.addEventListener('click', () => { hand = 0; start(k); t = PLAY - .01; playing = false; if (held) { t = PLAY; v = k === 1 ? 0 : .6; } draw(0); run(); }));
-  start(0); draw(0); run();
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .2 }).observe(box);
+  /* Drag anywhere in the picture: toward the person pulls, away from the person pushes; sideways turns */
+  svg.addEventListener('pointerdown', e => { if (e.button) return; grip = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', e => { if (!grip) return; const k = svg.clientWidth / (L === WIDE ? 900 : 450) * 150, dx = (e.clientX - grip[0]) / k, dy = (e.clientY - grip[1]) / k; grip = [e.clientX, e.clientY]; move(L === WIDE ? (i === 2 || i === 4 ? -dx - dy : -dx + dy * .3) : (i === 2 || i === 4 ? -dx : dy - dx)); });
+  for (const k of ['pointerup', 'pointercancel']) svg.addEventListener(k, () => { grip = null; });
+  svg.addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); move(d * .12); } });
+  narrow.addEventListener('change', lay); start(0); lay(); run();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .2 }).observe(root);
 };
