@@ -69,8 +69,103 @@ export const WORKS = {
       { h: 'First a real glass', layout: 'plan', p: ['The first idea was a round beaker with a cube of lights inside. A motion sensor would tell which way is down, and the lights would switch on and off like water.'], figs: [{ img: 'rain-sketch-1', at: 'l4 sq ink', cap: 'Lights fill up from the bottom.', alt: 'Sketch of a round beaker with notes on LEDs and a motion sensor' }, { img: 'rain-sketch-2', at: 'r4 sq ink', cap: 'Tilted, the water stays level.', alt: 'Sketch of a tilted beaker with blue water' }] },
       { h: 'An impossible mission', layout: 'plan', p: ['I soldered a cube of 64 lights from a kit. Then I tried to run it from an Arduino, and saw the problem. <strong>Every layer needs 8 pins, four layers need 32,</strong> more than the board has. Extra chips would solve that, but the wiring and the case would become very complicated.'], figs: [{ img: 'rain-cube', at: 'l4 sq', cap: 'The cube.', alt: 'A wire cube of small LEDs on a black board' }, { img: 'rain-cube-2', at: 'r4 sq', cap: 'Replacing its controller with an Arduino.', alt: 'The cube upside down next to an Arduino and pliers' }] },
       { h: 'A flat glass', layout: 'plan', p: ['<strong>So the glass became flat.</strong> One panel of 256 lights keeps the water and the tilting, and needs a single data wire. The case keeps the outline of a beaker, with the spout in the corner.'], figs: [{ img: 'rain-cad', at: 'l4 sq', cap: 'The case in CAD.', alt: 'CAD drawing of a flat beaker with a slot in the back' }, { img: 'rain-back', at: 'r4 sq', cap: 'The back, with the Arduino.', alt: 'Back of the white case with an Arduino and wires' }] },
-      { h: 'Sand or water', layout: 'plan', p: ['The lights follow a library by Adafruit that moves grains by gravity. They look a little more like sand than water. I also wrote a version that calculates the surface of the water and fills everything below it, but it still has a visible error, so the grains stayed.'] },
-      { h: 'From the sky to the glass', layout: 'plan', p: ['The weather service sends more data than the Arduino’s 32 KB of memory can hold. <strong>A small server in between reads it and passes on a single number.</strong> The scale ends at 50 mm. A battery was planned too, but it could not deliver enough current for the panel.'], figs: [{ at: 'm8', steps: [{ h: 'Forecast', t: 'weather.gov, for Manhattan.' }, { h: 'Server', t: 'Keeps only the rain, in millimetres.' }, { h: 'Arduino', t: 'Asks for the number every ten minutes.' }, { h: 'Lights', t: '32 to 120 of them, from no rain to 50 mm.' }], alt: 'From the forecast to the lights, in four steps' }] },
+      { h: 'Sand or water', layout: 'plan', p: ['The lights follow a library by Adafruit that moves grains by gravity. They look a little more like sand than water. I also wrote a version that calculates the surface of the water and fills everything below it, but it still has a visible error, so the grains stayed.'], figs: [{ at: 'm8', alt: 'Code of the lights', folds: [{ h: 'Tilt moves the grains', t: 'Arduino', code: `// 256 lights in one long line that runs in a zigzag
+int XY(int x, int y) {
+  if (y % 2 == 0) return y * MATRIX_W + x;
+  else return y * MATRIX_W + (MATRIX_W - 1 - x);
+}
+
+void loop() {
+  // …ask for new rain every ten minutes
+
+  float ax, ay;
+  if (IMU.accelerationAvailable()) {
+    float az;
+    IMU.readAcceleration(ax, ay, az);
+    int16_t pdX = (int16_t)(-ay * 8000);
+    int16_t pdY = (int16_t)(-ax * 8000);
+    dust->iterate(pdX, pdY, 0);   // every grain moves one step
+  }
+
+  FastLED.clear();
+  dimension_t x, y;
+  for (int i = 0; i < currentGrains; i++) {
+    dust->getPosition(i, &x, &y);
+    leds[XY(x, y)] = CRGB(255, 255, 255);
+  }
+  FastLED.show();
+}` }, { h: 'The other version: find the surface of the water', t: 'Arduino, not used', code: `// How many lights are below a sloping line?
+int countWaterCells(float s, float b) {
+  int count = 0;
+  for (int y = 0; y < MATRIX_H; y++)
+    for (int x = 0; x < MATRIX_W; x++)
+      if ((float)y > s * x + b) count++;
+  return count;
+}
+
+// Move the line until the amount of water is right again
+float findIntercept(float s) {
+  float lo = -MATRIX_H, hi = MATRIX_H * 2.0;
+  for (int i = 0; i < 20; i++) {
+    float mid = (lo + hi) * 0.5;
+    if (countWaterCells(s, mid) > WATER_COUNT) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) * 0.5;
+}
+
+void readIMU() {
+  float ax, ay, az;
+  if (!IMU.accelerationAvailable()) return;
+  IMU.readAcceleration(ax, ay, az);
+
+  float targetSlope = ay * 8.0;
+  slope += (targetSlope - slope) * 0.15;   // the water lags behind
+  intercept = findIntercept(slope);
+}` }] }] },
+      { h: 'From the sky to the glass', layout: 'plan', p: ['The weather service sends more data than the Arduino’s 32 KB of memory can hold. <strong>A small server in between reads it and passes on a single number.</strong> The scale ends at 50 mm. A battery was planned too, but it could not deliver enough current for the panel.'], figs: [{ at: 'm8', steps: [{ h: 'Forecast', t: 'weather.gov, for Manhattan.' }, { h: 'Server', t: 'Keeps only the rain, in millimetres.' }, { h: 'Arduino', t: 'Asks for the number every ten minutes.' }, { h: 'Lights', t: '32 to 120 of them, from no rain to 50 mm.' }], alt: 'From the forecast to the lights, in four steps' }, { at: 'm8', alt: 'Code from the forecast to the lights', folds: [{ h: 'Keep one number from the forecast', t: 'Server, JavaScript', code: `const NWS_URL = 'https://api.weather.gov/gridpoints/OKX/33,36';   // Manhattan
+
+async function fetchPrecipitation() {
+  // …answer from the cache if it is younger than 10 minutes
+
+  const json = await resp.json();
+  const precip = json.properties.quantitativePrecipitation;
+  // …no data means no rain
+
+  const values = precip.values.slice(0, 8);
+  const current = values[0].value !== null ? values[0].value : 0;
+  // …
+}
+
+// Just the number, the Arduino reads it with toFloat()
+app.get('/rain/text', async (req, res) => {
+  try {
+    const data = await fetchPrecipitation();
+    res.type('text/plain').send(String(data.mm));
+  } catch (err) {
+    res.status(500).type('text/plain').send('-1');
+  }
+});` }, { h: 'Turn millimetres into lights', t: 'Arduino', code: `#define MIN_GRAINS 32
+#define MAX_GRAINS 120
+
+void fetchRainfall() {
+  // …connect to the WiFi if needed
+  http.get("/rain/text");
+  int status = http.responseStatusCode();
+  if (status == 200) {
+    String body = http.responseBody();
+    body.trim();
+    rainfallMM = body.toFloat();
+
+    float ratio = rainfallMM / 50.0f;   // 50 mm fills the glass
+    if (ratio > 1.0f) ratio = 1.0f;
+    int newGrains = MIN_GRAINS + (int)(ratio * (float)(MAX_GRAINS - MIN_GRAINS));
+
+    if (newGrains != currentGrains) {
+      createDust(newGrains);
+    }
+  }
+}` }] }] },
     ],
   },
   mask: {
