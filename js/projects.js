@@ -277,7 +277,7 @@ void Update()
     cut: 'cover-vr-rehab', cover: { img: 'rehab-system', fit: true },
     alt: 'A person with a headset reaches for a round wooden table. Six white tools float above its six segments, in front of a game town',
     heroCap: 'The system: six tools on six segments. Turn the table to change the exercise.',
-    role: 'Research assistant: pin game in Unity, controller prototype, help with user tests and analysis', team: 'Mengjie Huang’s lab, Design School', context: 'Research project, XJTLU, June to August 2024', status: 'Tested in three studies; paper by the team at ICVR 2025',
+    role: 'Research assistant: pin game in Unity, controller prototype, help with user tests and analysis', team: 'Mengjie Huang’s lab, Design School; Kangqi Xu (Max), who built the forearm, turntable and pulley tools', context: 'Research project, XJTLU, June to August 2024', status: 'Tested in three studies; paper by the team at ICVR 2025',
     links: [['The team’s paper, ICVR 2025', 'https://doi.org/10.1109/ICVR66534.2025.11172402']],
     look: 'vfc wk', chapters: ['The question', 'Tools and games', 'The pin game', 'Three studies', 'Study 1: texture', 'Study 2: touch and view', 'Study 3: the clinic'],
     parts: [
