@@ -41,12 +41,24 @@ const grids = () => {
     ${cube(...B, '#4a4a4a', '#111', '#2b2b2b')}${cube(...A, '#f69a72', '#e05b32', '#b8431d')}<path d="M${px} ${py - 26}V16" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${px}" cy="11" r="6" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>`;
 };
 
+/* The Melting Vase Maker, after the drawing on Kevin's old page: grinders fixed, foam turning and rising */
+const vase = lang => {
+  const [grinder, table, foam, crank] = lang === 'zh' ? ['电动打磨机，固定不动', '电动转盘', '泡沫', '手摇柄'] : ['Electric grinders, fixed', 'Electric turntable', 'Foam', 'Crank'];
+  const tool = '<path d="M106 40h80l18 7v22l-18 7h-80a18 18 0 0 1 0-36zM186 40v36M204 55h10v6h-10M214 51h11v14h-11z"/>';
+  const head = (x, y, a) => `<path class="full" d="M0 0L-5 -11H5Z" transform="translate(${x} ${y}) rotate(${a})"/>`;
+  return `<svg class="vase-idea" viewBox="0 0 640 430" role="img" aria-hidden="true"><g>${tool}<g transform="matrix(-1 0 0 1 480 0)">${tool}</g>
+    <path d="M196 88h88v84h-88zM170 172h140v7H170zM200 179h80v16h-80zM156 195h168v24H156zM168 219v154M190 219v154M290 219v154M312 219v154M190 288h100v14H190zM156 373h168v22H156z"/><circle cx="306" cy="384" r="9"/><path d="M306 393v0M230 377h67v14h-67a7 7 0 0 1 0-14z"/></g>
+    <g class="go"><path d="M284 134c36 3 58 9 58 16 0 10-46 18-102 18s-102-8-102-18c0-7 22-13 58-16M356 330V206"/>${head(286, 134, 97)}${head(356, 196, 180)}</g>
+    <g class="rule"><path d="M394 58h30M324 207h100M284 112h140M315 384h109"/></g><g class="word"><text x="432" y="63">${grinder}</text><text x="432" y="117">${foam}</text><text x="432" y="212">${table}</text><text x="432" y="389">${crank}</text></g></svg>`;
+};
+
 /* A few values as they travel to the lights: 16 bits each, 5 for red, 6 for green, 5 for blue */
 const VALUES = [0, 0, 13973, 7602, 7602, 0, 0];
 const colour = v => `rgb(${(v >> 11) * 255 / 31 | 0},${(v >> 5 & 63) * 255 / 63 | 0},${(v & 31) * 255 / 31 | 0})`;
 
 export const diagram = (name, lang) => {
   if (name.startsWith('sling-')) return slingshot(name.slice(6), lang);
+  if (name === 'vase-idea') return vase(lang);
   if (name.startsWith('trap-')) return trap(name.slice(5), lang);
   const t = T[lang] || T.en;
   return {
