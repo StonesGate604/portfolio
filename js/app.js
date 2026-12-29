@@ -92,8 +92,8 @@ const projectView = (id, f) => {
   const rows = [p.year && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], p.context && [UI.context, p.context], [UI.status, p.status]].filter(Boolean);
   return [`${backLink()}
     <h1>${p.title}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
-    ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
-  `<article${p.look ? ` class="${p.look}"` : ''}><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+    ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(t => `<button type="button">${t}</button>`).join('')}</nav>` : ''}`,
+  `<article${p.look ? ` class="${p.look}"` : ''}><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     ${p.parts.map(s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
@@ -166,6 +166,11 @@ const wire = () => {
     d.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); sketch(d); });
   }
   wireCabinet();
+  wireModel();
+  wireChapters();
+  if ($('.sling .hold', view)) import('./firing.js').then(m => m.wireFiring(view));
+  if ($('[data-ages]', view)) import('./ages.js').then(m => m.wireAges($('[data-ages]', view)));
+  if ($('[data-survey]', view)) import('./survey.js').then(m => m.wireSurvey($('[data-survey]', view)));
   wireWindow($('[data-app]', view), UI.app, info.querySelectorAll('[data-run]'));
   wireRows();
   wireWall();
@@ -186,6 +191,29 @@ const wireCabinet = async () => {
   const put = await cabinet, slot = $('[data-cabinet]', view);
   put(slot, slot && UI.cabinet);
 };
+/* The Reverse Slingshot at the top of its page, the same way: see js/vfc.js */
+let model;
+const wireModel = async () => {
+  if (!model && !$('[data-model]', view)) return;
+  model ||= import('./vfc.js').then(m => m.put);
+  const put = await model, slot = $('[data-model]', view);
+  put(slot, slot && UI.vfc);
+};
+/* A long page: once its opening has scrolled away, the facts beside it give way to a list of its parts */
+let follow; const grown = new ResizeObserver(() => follow?.());
+const wireChapters = () => {
+  follow = null; grown.disconnect();
+  const keys = [...info.querySelectorAll('.chapters button')], parts = [...view.querySelectorAll('.part')], hero = $('.hero', view); info.classList.remove('reading');
+  if (!keys.length) return;
+  keys.forEach((b, i) => b.addEventListener('click', () => parts[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' })));
+  follow = () => {
+    info.classList.toggle('reading', hero.getBoundingClientRect().bottom < innerHeight * .3);
+    let at = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .45) at = i; });
+    keys.forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  };
+  follow(); grown.observe(hero);   // the model at the top arrives a moment later and pushes the parts down
+};
+addEventListener('scroll', () => follow?.(), { passive: true });
 /* Drawings that draw themselves. Putting the SVG in again starts it from the beginning. */
 let drawings;
 const loadDrawings = () => drawings ||= import('./costroke.js').then(m => m.default).catch(e => { console.warn('no drawing:', e); });
@@ -352,7 +380,7 @@ const route = async (first, again) => {
     if (again) return;
     delete root.dataset.paper;
     tabIcon();
-    cabinet?.then(put => put()); wireWindow();
+    cabinet?.then(put => put()); model?.then(put => put()); wireWindow();
     if (first || still.matches) { root.classList.remove('inside'); finish(); openCover(first === true); } else leave();
     return;
   }
