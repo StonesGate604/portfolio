@@ -23,7 +23,7 @@ export const TAGS = {
   installation: { name: 'Installation' },
 };
 /* The Projects page, in this order. A project that is not listed is only in the Archive. */
-export const SHOWN = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'dont-be-too-close', 'realinker', 'board-game-assistant', 'sustainable-memory', 'vr-rehab', 'candle-holder', 'reverse-slingshot', 'containight'];
+export const SHOWN = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'dont-be-too-close', 'realinker', 'board-game-assistant', 'sustainable-memory', 'candle-holder', 'reverse-slingshot', 'containight'];
 
 export const PROJECTS = {
   'tabletop-os': {
