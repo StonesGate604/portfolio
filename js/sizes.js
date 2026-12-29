@@ -1,6 +1,6 @@
 // Pixel size of every image, so the page can reserve its space before it loads.
 export default {
- "cover-vr-rehab": [1218, 1007],
+ "cover-vr-rehab": [1600, 1345],
  "rehab-system": [1082, 1172],
  "rehab-tool-1": [560, 705],
  "rehab-tool-2": [560, 705],
