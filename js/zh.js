@@ -9,7 +9,7 @@ export const UI = {
   filterGallery: '筛选画廊', openPicture: name => `打开大图：${name}`, close: '关闭', previous: '上一张', next: '下一张',
   allProjects: '全部项目', undated: '年份未标', replay: '重看开场', contact: '联系方式', seeWork: '按方向看作品',
   filterProjects: '按标签筛选项目', filterArchive: '筛选作品', main: '主导航', back: '回到盒子',
-  year: '年份', role: '我的工作', team: '合作者', tags: '标签', context: '背景', status: '进度', links: '链接',
+  year: '年份', role: '我的工作', team: '合作者', tags: '标签', context: '背景', status: '进度', ongoing: '进行中', links: '链接',
   nextProject: '下一个项目', nextWork: '下一件作品', tagged: name => `${name}${/[A-Z]$/.test(name) ? ' ' : ''}项目`,
   hello: '你好，我是王泽楷。', resume: '简历（PDF）', portrait: '王泽楷的照片，戴着黑色渔夫帽',
   hi: ' ! 我是王泽楷', hiLabel: 'Hi！我是王泽楷',
@@ -130,7 +130,6 @@ export const ABOUT = {
 
 export const PROJECTS = {
   'tabletop-os': {
-    year: '2026，进行中',
     line: '一张能看见棋子、用光指路，还会自己移动棋子的游戏桌。',
     alt: '半透明桌面上有蓝色和红色棋子、黄色宝箱和两面白墙，侧面露出线路',
     role: '独立完成：概念、交互、硬件、软件', context: '硕士毕业设计，纽约大学 ITP', status: '可运行的原型，进行中',

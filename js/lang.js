@@ -10,7 +10,7 @@ const EN = {
   filterGallery: 'Filter the gallery', openPicture: name => `Open ${name}`, close: 'Close', previous: 'Previous', next: 'Next',
   allProjects: 'All projects', undated: 'Undated', replay: 'Replay the intro', contact: 'Contact', seeWork: 'See my work in',
   filterProjects: 'Filter projects by tag', filterArchive: 'Filter the archive', main: 'Main', back: 'Back to the box',
-  year: 'Year', role: 'My role', team: 'With', tags: 'Tags', context: 'Context', status: 'Status', links: 'Links',
+  year: 'Year', role: 'My role', team: 'With', tags: 'Tags', context: 'Context', status: 'Status', ongoing: 'In progress', links: 'Links',
   nextProject: 'Next project', nextWork: 'Next in the archive', tagged: name => `${name} projects`,
   hello: 'Hello, I am Zekai Wang.', resume: 'Résumé (PDF)', portrait: 'Portrait of Zekai Wang in a black bucket hat',
   hi: ' ! I’m Zekai Wang', hiLabel: 'Hi! I’m Zekai Wang',

@@ -51,10 +51,12 @@ const tabIcon = (file = 'icon') => {
 const media = (cut, real, alt, name = '', live, bleed) =>
   `<div class="media cut${bleed ? ' bleed' : ''}"${live ? ` data-live="${live}"` : ''}${name ? ` style="view-transition-name:p-${name}"` : ''}>${pic({ img: cut }, alt)}${live ? '' : `<div class="second" aria-hidden="true">${show(real, '')}</div>`}</div>`;
 const projectMedia = id => { const p = PROJECTS[id]; return media(p.cut, p.second || p.cover, p.title, id, p.live, p.bleed); };
+/* Said beside the title of a project that is still being made (`ongoing`). It is not a tag: nothing filters by it. */
+const ongoing = p => p.ongoing ? ` <small class="ongoing">${UI.ongoing}</small>` : '';
 const card = (id, now) => {
   const p = PROJECTS[id];
   return `<a class="card" href="#${id}">${projectMedia(id)}
-    <div class="cap"><i class="slot"></i><h3>${p.title}</h3><p>${p.line}</p><div class="tags">${p.tags.map(t => `<span${t === now ? ' class="on"' : ''}>${TAGS[t].name}</span>`).join('')}</div></div></a>`;
+    <div class="cap"><i class="slot"></i><h3>${p.title}${ongoing(p)}</h3><p>${p.line}</p><div class="tags">${p.tags.map(t => `<span${t === now ? ' class="on"' : ''}>${TAGS[t].name}</span>`).join('')}</div></div></a>`;
 };
 const facts = (list, more = '') => `<dl class="facts">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}${more}</dl>`;
 const foot = () => `<footer class="foot"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${GITHUB}">GitHub</a><a href="#" data-cover>${UI.replay}</a></footer>`;
@@ -86,7 +88,7 @@ let kind = '';
 const listed = () => rows.filter(r => !kind || r.kinds.includes(kind));
 const rowsHTML = () => {
   const list = listed();
-  return list.map((r, i) => `<li><a class="row${i && r.y === list[i - 1].y ? '' : ' first'}" href="#${r.href}" data-id="${r.id}"><span class="year">${r.y || UI.undated}</span><span class="mini">${pic({ img: r.cut })}</span><strong><i class="slot"></i><span>${r.title}</span></strong><span class="type">${r.type}</span></a></li>`).join('');
+  return list.map((r, i) => `<li><a class="row${i && r.y === list[i - 1].y ? '' : ' first'}" href="#${r.href}" data-id="${r.id}"><span class="year">${r.y || UI.undated}</span><span class="mini">${pic({ img: r.cut })}</span><strong><i class="slot"></i><span>${r.title}${ongoing(r)}</span></strong><span class="type">${r.type}</span></a></li>`).join('');
 };
 const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTRO}</p>`,
   `<div class="filters" role="group" aria-label="${UI.filterArchive}">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${name}<small>${rows.filter(r => !k || r.kinds.includes(k)).length}</small></button>`).join('')}</div>
@@ -100,7 +102,7 @@ const projectView = (id, f) => {
   const next = list[(list.indexOf(id) + 1) % list.length];
   const rows = [p.year && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], p.context && [UI.context, p.context], [UI.status, p.status]].filter(Boolean);
   return [`${backLink()}
-    <h1>${p.title}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
+    <h1>${p.title}${ongoing(p)}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
     ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(t => `<button type="button">${t}</button>`).join('')}</nav>` : ''}`,
   `<article${p.look ? ` class="${p.look}"` : ''}><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     ${p.parts.map(section).join('')}

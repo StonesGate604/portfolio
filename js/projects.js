@@ -27,7 +27,7 @@ export const SHOWN = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fa
 
 export const PROJECTS = {
   'tabletop-os': {
-    title: 'Tabletop OS', year: '2026, ongoing', tags: ['uiux', 'industrial', 'electronics', 'games'],
+    title: 'Tabletop OS', year: '2026', ongoing: true, tags: ['uiux', 'industrial', 'electronics', 'games'],
     line: 'A board game table that sees the pieces, lights the way, and moves them itself.',
     cut: 'cover-tabletop-os', cover: { img: 'tabletop-g2' },
     alt: 'A translucent table with a blue and a red piece, a yellow chest and two white walls, wiring visible at the sides',
