@@ -53,7 +53,7 @@ export const UI = {
 
 export const WORDS = {
   // Tags and filters
-  'All': '全部', 'Industrial design': '工业设计', 'Electronics': '电子硬件', 'Games': '游戏', 'VR and MR': 'VR 与 MR', 'Installation': '装置',
+  'All': '全部', 'Industrial design': '工业设计', 'Creative technology': '创意技术', 'Electronics': '电子硬件', 'Games': '游戏', 'VR and MR': 'VR 与 MR', 'Installation': '装置',
   'Objects': '实物', 'Code and screen': '代码与屏幕', 'Installations': '装置', 'Posters': '海报', 'Sketches': '草图', 'Illustrations': '插画',
   // Kinds of work
   'Interactive game table': '交互式游戏桌', 'AI design workbench': 'AI 设计工作台', 'Robot webcam': '机器人摄像头', 'AI drawing tool': 'AI 绘画工具',
@@ -80,10 +80,11 @@ export const WORDS = {
 export const ARCHIVE_INTRO = '项目、课程作业和实验都在这一张列表里。海报和插画单独放在<a href="#gallery">画廊</a>。';
 
 export const HOME = {
-  who: '王泽楷，工业与交互设计师',
+  who: '王泽楷，工业与交互设计师，也做创意技术',
   statement: '我设计物件、界面，以及它们之间发生的事。',
+  hire: '2027 年 5 月毕业，正在纽约寻找实习和全职工作。',
   facts: [
-    ['现在', '纽约大学 ITP 硕士在读，预计 2027 年 5 月毕业'],
+    ['现在', '纽约大学 ITP 硕士在读'],
     ['之前', '西交利物浦大学工业设计本科，之后在上海的 BENWU STUDIO 和观点跃迁工作与实习'],
     ['展出', '2024 年米兰国际家具展卫星展，2026 年纽约 Wonderville'],
   ],
@@ -97,6 +98,7 @@ export const ABOUT = {
   resumes: [
     ['工业设计与智能硬件', 'assets/resume/zekai-wang-industrial-design-zh.pdf'],
     ['AI 产品、UI/UX 与交互设计', 'assets/resume/zekai-wang-ai-product-uiux-zh.pdf'],
+    ['创意技术（英文版）', 'assets/resume/zekai-wang-creative-technologist-en.pdf'],
   ],
   lists: [
     ['经历', [

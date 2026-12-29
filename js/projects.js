@@ -10,10 +10,12 @@
    A figure is { img | video, cap, alt, fit } ; img names are files in assets/img without .webp */
 
 /* Every project carries as many tags as fit it. A tag here is also a button on the Projects page, with its own address (#uiux).
-   lead = the project that comes first when that tag is chosen */
+   lead = the project that comes first when that tag is chosen
+   list = a direction, not a tag: only a button with these projects in this order, not shown on the cards */
 export const TAGS = {
   uiux: { name: 'UI/UX', lead: 'stack-anyway' },
   industrial: { name: 'Industrial design', lead: 'robocam' },
+  creative: { name: 'Creative technology', list: ['tabletop-os', 'co-stroke', 'robocam', 'fall', 'dont-be-too-close', 'sustainable-memory', 'board-game-assistant'] },
   electronics: { name: 'Electronics' },
   games: { name: 'Games' },
   ai: { name: 'AI' },

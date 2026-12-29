@@ -64,12 +64,12 @@ const backLink = () => `<a class="back" href="#${from}">← ${from === 'archive'
 /* Every view returns [left column, right column]. The left one stays in place while the right one scrolls. */
 const archived = Object.keys(PROJECTS).filter(id => !SHOWN.includes(id)), all = [...SHOWN, ...archived];
 /* The buttons on the Projects page: all, then one for each tag in use */
-const FILTERS = [{ id: 'projects', list: SHOWN }, ...Object.entries(TAGS).map(([id, { lead }]) =>
-  ({ id, tag: id, list: SHOWN.filter(p => PROJECTS[p].tags.includes(id)).sort((a, b) => (b === lead) - (a === lead)) })).filter(f => f.list.length)];
+const FILTERS = [{ id: 'projects', list: SHOWN }, ...Object.entries(TAGS).map(([id, { lead, list }]) =>
+  ({ id, tag: id, list: list || SHOWN.filter(p => PROJECTS[p].tags.includes(id)).sort((a, b) => (b === lead) - (a === lead)) })).filter(f => f.list.length)];
 const contact = () => `<div class="links"><dt>${UI.contact}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>`;
 const homeView = () => [`<p class="who">${HOME.who}</p>${facts([], contact())}`,
-  `<div class="hello">${sentence(lang)}<p class="sub">${HOME.statement}</p>
-  <dl class="facts row3">${HOME.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}<div class="links"><dt>${UI.seeWork}</dt>${['uiux', 'industrial'].map(t => `<dd><a href="#${t}">${TAGS[t].name}</a></dd>`).join('')}</div></dl></div>${foot().replace(/<a href="mailto.*?<\/a>/, '')}`];
+  `<div class="hello">${sentence(lang)}<p class="sub">${HOME.statement}<br>${HOME.hire}</p>
+  <dl class="facts row3">${HOME.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}<div class="links"><dt>${UI.seeWork}</dt>${['uiux', 'industrial', 'creative'].map(t => `<dd><a href="#${t}">${TAGS[t].name}</a></dd>`).join('')}</div></dl></div>${foot().replace(/<a href="mailto.*?<\/a>/, '')}`];
 
 const projectsView = f => [`<h1>${UI.projects}</h1><p class="lede">${HOME.who}</p>${facts([], contact())}`,
   `<nav class="filters" aria-label="${UI.filterProjects}">${FILTERS.map(g =>
@@ -128,7 +128,7 @@ const galleryView = () => [`<h1>${UI.gallery}</h1><p class="lede">${GALLERY_INTR
   <div class="wall">${wallHTML()}</div>${foot()}`];
 
 const entry = ([when, what, where, text]) => `<li><span>${when}</span><div><h3>${what}</h3>${where ? `<p>${where}</p>` : ''}${text ? `<p class="soft">${text}</p>` : ''}</div></li>`;
-const aboutView = () => [`<h1>${UI.hello}</h1>
+const aboutView = () => [`<h1>${UI.hello}</h1><p class="lede">${HOME.hire}</p>
   <p class="contact"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${GITHUB}">GitHub</a></p>
   <p class="contact">${UI.resume}<br>${ABOUT.resumes.map(([t, u]) => `<a href="${u}">${t}</a>`).join('<br>')}</p>`,
   `<section class="about">${pic({ img: 'about' }, UI.portrait)}<div class="words"><p>${ABOUT.intro.join('</p><p>')}</p></div></section>

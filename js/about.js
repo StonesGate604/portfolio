@@ -5,10 +5,12 @@ export const GITHUB = 'https://github.com/StonesGate604';
 
 /* Home page. The big sentence is in js/home.js. */
 export const HOME = {
-  who: 'Zekai Wang, industrial and interaction designer',
+  who: 'Zekai Wang, industrial and interaction designer, creative technologist',
   statement: 'I design objects, interfaces, and what happens between them.',
+  /* Job status, also on the About page. Change or empty it once a job is found. */
+  hire: 'I graduate in May 2027 and am looking for internships and full-time roles in New York.',
   facts: [
-    ['Now', 'Master’s student at NYU’s Interactive Telecommunications Program, until May 2027'],
+    ['Now', 'Master’s student at NYU’s Interactive Telecommunications Program'],
     ['Before', 'Industrial design at XJTLU, then BENWU STUDIO and Stack Anyway in Shanghai'],
     ['Shown at', 'SaloneSatellite in Milan, 2024, and Wonderville in New York, 2026'],
   ],
@@ -22,6 +24,7 @@ export const ABOUT = {
   resumes: [
     ['Industrial design and smart hardware', 'assets/resume/zekai-wang-industrial-design-en.pdf'],
     ['AI product, UI/UX and interaction design', 'assets/resume/zekai-wang-ai-product-uiux-en.pdf'],
+    ['Creative technology', 'assets/resume/zekai-wang-creative-technologist-en.pdf'],
   ],
   lists: [
     ['Experience', [
