@@ -35,7 +35,7 @@ const running = m => { const [w, h] = m.shape || SIZES[m.img]; return `<div clas
 /* A piece of the project's own code */
 const listing = m => `<pre tabindex="0" lang="en" aria-label="${m.alt}"><code>${m.code.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre>`;
 /* A few steps in a row, each with a title, a line of text and, if there is one, a drawing */
-const steps = m => `<ol class="steps${m.steps[0].img ? ' drawn' : ''} of-${m.steps.length % 4 ? 3 : 4}" aria-label="${m.alt}">${m.steps.map(s => `<li>${s.img ? pic({ img: s.img }, '') : ''}<b>${s.h}</b>${s.t ? `<span>${s.t}</span>` : ''}</li>`).join('')}</ol>`;
+const steps = m => `<ol class="steps${m.steps[0].img ? ' drawn' : ''} of-${m.steps.length === 5 ? 5 : m.steps.length % 4 ? 3 : 4}" aria-label="${m.alt}">${m.steps.map(s => `<li>${s.img ? pic({ img: s.img }, '') : ''}<b>${s.h}</b>${s.t ? `<span>${s.t}</span>` : ''}</li>`).join('')}</ol>`;
 /* Pieces of code, each behind its title */
 const folds = m => `<div class="folds" role="group" aria-label="${m.alt}">${m.folds.map(c => `<details><summary><b>${c.h}</b><span>${c.t}</span></summary>${listing({ code: c.code, alt: c.h })}</details>`).join('')}</div>`;
 const show = (m, alt, controls) => m.folds ? folds(m) : m.steps ? steps(m) : m.run && controls ? running(m) : m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
