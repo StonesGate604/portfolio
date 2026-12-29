@@ -144,8 +144,10 @@ const seen = new IntersectionObserver(list => {
 /* The one orange dot. It rests beside the current menu item and visits whatever is hovered. */
 const spot = $('#spot'), ball = spot.firstElementChild;
 let target, timer, talk;
+/* A menu word steps aside only for the dot itself, whatever brought it there */
+const menu = [...document.querySelectorAll('[data-nav]')], lead = slot => menu.forEach(a => a.classList.toggle('led', a.contains(slot)));
 const go = (slot, instant) => {
-  target = slot;
+  target = slot; lead(slot);
   const b = slot.getBoundingClientRect();
   spot.classList.toggle('now', !!instant);
   ball.style.setProperty('--d', slot.closest('.stop') ? `${slot.parentElement.offsetWidth}px` : '');
@@ -153,7 +155,7 @@ const go = (slot, instant) => {
 };
 const rest = () => $('.stop .slot', view) || $('[data-nav][aria-current] .slot');
 const place = () => target?.isConnected && !talk?.busy() && go(target, true);
-const moveDot = (x, y) => { spot.classList.add('now'); spot.style.transform = `translateX(${x}px)`; ball.style.transform = `translateY(${y}px)`; };
+const moveDot = (x, y) => { lead(null); spot.classList.add('now'); spot.style.transform = `translateX(${x}px)`; ball.style.transform = `translateY(${y}px)`; };
 /* On the home page the dot is the full stop of the sentence, and plays with its words */
 const greet = () => {
   talk?.end(); talk = null;
