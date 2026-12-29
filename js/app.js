@@ -102,7 +102,7 @@ const projectView = (id, f) => {
   return [`${backLink()}
     <h1>${p.title}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
     ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(t => `<button type="button">${t}</button>`).join('')}</nav>` : ''}`,
-  `<article${p.look ? ` class="${p.look}"` : ''}><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+  `<article${p.look ? ` class="${p.look}"` : ''}><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     ${p.parts.map(section).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
@@ -183,6 +183,7 @@ const wire = () => {
   wireChapters();
   if ($('[data-tap-board]', view)) import('./trap.js').then(m => m.wireTrap(view));
   wireBoard();
+  if ($('[data-falls]', view)) import('./waterfall3d.js').then(m => m.falls($('[data-falls]', view), lang));
   if ($('[data-move]', view)) import('./realinker-move.js').then(m => m.wireMoves(view));
   if ($('.sling .hold', view)) import('./firing.js').then(m => m.wireFiring(view));
   if ($('[data-ages]', view)) import('./ages.js').then(m => m.wireAges($('[data-ages]', view)));

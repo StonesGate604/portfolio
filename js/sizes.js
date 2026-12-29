@@ -1,5 +1,8 @@
 // Pixel size of every image, so the page can reserve its space before it loads.
 export default {
+ "waterfall-3d": [1600, 900],
+ "waterfall-built": [320, 568],
+ "waterfall-built-side": [320, 568],
  "realinker-room": [1250, 1328],
  "realinker-sun": [1250, 933],
  "realinker-flat": [1581, 883],
