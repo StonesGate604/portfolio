@@ -52,12 +52,25 @@ const vase = lang => {
     <g class="rule"><path d="M394 58h30M324 207h100M284 112h140M315 384h109"/></g><g class="word"><text x="432" y="63">${grinder}</text><text x="432" y="117">${foam}</text><text x="432" y="212">${table}</text><text x="432" y="389">${crank}</text></g></svg>`;
 };
 
+/* RoboCam's two boards, after the architecture page in the deck: data in black, power in orange */
+const boards = lang => {
+  const zh = lang === 'zh', box = (x, y, w, h, a, b) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/><text class="b" x="${x + 16}" y="${y + 29}">${a}</text><text x="${x + 16}" y="${y + 50}">${b}</text>`;
+  const tip = (x, y, c = 'd') => `<path class="tip-${c}" d="M${x} ${y}l-9 -4.5v9z"/>`;
+  return `<svg class="boards" viewBox="0 0 900 400" role="img" aria-hidden="true"><rect class="ring" x="286" y="20" width="298" height="360"/><text x="304" y="52">${zh ? '主控板' : 'Main control board'}</text>
+    ${box(1, 76, 178, 68, zh ? '电脑' : 'Computer', 'USB-C')}${box(1, 286, 178, 68, zh ? '5 V 电源' : '5 V power', zh ? '圆形电源接口' : 'DC jack')}
+    ${box(304, 76, 262, 68, zh ? 'USB 集线器' : 'USB hub', 'CH334R')}${box(304, 181, 262, 68, zh ? '控制器' : 'Controller', 'XIAO ESP32-S3')}${box(304, 286, 262, 68, zh ? '电源分路' : 'Power branches', zh ? '每一路都有保险丝' : 'Each with its own fuse')}
+    ${box(700, 76, 198, 68, zh ? '摄像头' : 'Camera', zh ? 'OV5693，500 万像素' : 'OV5693, 5 MP')}${box(700, 181, 198, 68, zh ? '舵机' : 'Servos', zh ? 'SC09，共用一条数据线' : 'SC09, one shared line')}${box(700, 286, 198, 68, zh ? '脸部灯板' : 'Face board', zh ? '72 颗 LED' : '72 LEDs')}
+    <path d="M179 110H295M566 110H691M435 144V172M566 205H691M618 205V310H691"/><path class="pow" d="M179 320H295M566 335H691M650 335V232H691"/>
+    ${tip(304, 110)}${tip(700, 110)}${tip(700, 205)}${tip(700, 310)}<path class="tip-d" d="M435 181l-4.5 -9h9z"/>${tip(304, 320, 'p')}${tip(700, 335, 'p')}${tip(700, 232, 'p')}</svg>`;
+};
+
 /* A few values as they travel to the lights: 16 bits each, 5 for red, 6 for green, 5 for blue */
 const VALUES = [0, 0, 13973, 7602, 7602, 0, 0];
 const colour = v => `rgb(${(v >> 11) * 255 / 31 | 0},${(v >> 5 & 63) * 255 / 63 | 0},${(v & 31) * 255 / 31 | 0})`;
 
 export const diagram = (name, lang) => {
   if (name.startsWith('sling-')) return slingshot(name.slice(6), lang);
+  if (name === 'robocam-boards') return boards(lang);
   if (name === 'vase-idea') return vase(lang);
   if (name.startsWith('trap-')) return trap(name.slice(5), lang);
   const t = T[lang] || T.en;
