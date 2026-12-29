@@ -13,8 +13,8 @@ const SAY = {
     order: 'Everyone rolls. The highest begins.', begins: n => `${n} begins.`, tie: 'A tie. They roll again.', duel: (a, x, b, y) => `${a} rolls ${x}, ${b} rolls ${y}.`,
     draws: (n, c) => `${n} draws ${c}.`, secret: n => `${n} draws a trap.`, sets: (n, l) => `${n} sets trap ${l}.`, springs: (n, c) => `${n} steps on a trap: ${c}.`, saved: (n, c) => `${c} protects ${n}.`, dead: n => `${n} dies and comes back.`, lava: n => `${n} stood in a river that turned to lava.`,
     home: n => `${n} will come back here after dying.`, roll: (n, d) => `${n} rolls ${d}: ${d > 3 ? 'nothing happens' : 'stuck'}.`, used: (n, c) => `${n} plays ${c}.`,
-    jump: 'Choose where to land.', trap1: 'Choose a space for the trap.', trap2: 'Choose the space next to it.', full: 'Five traps are on the board. That is the limit.', auto: 'Works by itself when you need it.',
-    hand: 'Cards', traps: 'Shared traps', rounds: n => `${n} ${n === 1 ? 'round' : 'rounds'}`, won: 'Your team wins', lost: 'The computer wins', wonBy: n => `${n} reached the opposite corner.`, board: 'The board. Arrow keys choose a space, Enter plays it.', at: (r, c, k) => `Row ${r}, column ${c}: ${k}`,
+    jump: 'Choose where to land.', trap1: (c, n) => `${c}: choose where to set it. It covers ${n === 1 ? 'one space' : 'two spaces'}. The computer sees the tile, not the effect.`, trap2: 'Now choose the space next to it.', got: (n, c) => `${n} draws ${c}. Choose it under “Your traps, to set” to set it on the board.`, laid: 'Traps on the board', unknown: 'Effect unknown', danger: l => `trap ${l}, effect unknown`, safe: 'your own trap, safe', full: 'Five traps are on the board. That is the limit.', auto: 'Works by itself when you need it.',
+    hand: 'Cards', traps: 'Your traps, to set', rounds: n => `${n} ${n === 1 ? 'round' : 'rounds'}`, won: 'Your team wins', lost: 'The computer wins', wonBy: n => `${n} reached the opposite corner.`, board: 'The board. Arrow keys choose a space, Enter plays it.', at: (r, c, k) => `Row ${r}, column ${c}: ${k}`,
   },
   zh: {
     names: { red: '红棋', black: '黑棋', green: '绿棋', blue: '蓝棋' }, start: '玩一局', again: '再玩一局', end: '结束回合', cancel: '取消', stop: '重新开始',
@@ -24,8 +24,8 @@ const SAY = {
     order: '每人掷一次骰子，最大的先走。', begins: n => `${n}先走。`, tie: '点数一样，再掷一次。', duel: (a, x, b, y) => `${a}掷出 ${x}，${b}掷出 ${y}。`,
     draws: (n, c) => `${n}抽到${c}。`, secret: n => `${n}抽了一张陷阱卡。`, sets: (n, l) => `${n}放下陷阱 ${l}。`, springs: (n, c) => `${n}踩到陷阱：${c}。`, saved: (n, c) => `${c}保护了${n}。`, dead: n => `${n}死亡，回到复活的地方。`, lava: n => `${n}所在的河流变成了岩浆。`,
     home: n => `${n}以后会在这里复活。`, roll: (n, d) => `${n}掷出 ${d}：${d > 3 ? '没事' : '被困住'}。`, used: (n, c) => `${n}使用${c}。`,
-    jump: '选择落在哪一格。', trap1: '选一格放陷阱。', trap2: '再选旁边的一格。', full: '场上已经有五个陷阱，不能再放了。', auto: '需要的时候会自动生效。',
-    hand: '手牌', traps: '全队共用的陷阱', rounds: n => `${n} 轮`, won: '你的队伍赢了', lost: '电脑赢了', wonBy: n => `${n}走到了对面的角。`, board: '棋盘。用方向键选格子，按回车确定。', at: (r, c, k) => `第 ${r} 行，第 ${c} 列：${k}`,
+    jump: '选择落在哪一格。', trap1: (c, n) => `${c}：选择放在哪一格，它占 ${n} 格。电脑看得见位置，看不见作用。`, trap2: '再选旁边的一格。', got: (n, c) => `${n}抽到${c}。在“你的陷阱，可以放下”里选它，就能放到棋盘上。`, laid: '棋盘上的陷阱', unknown: '作用未知', danger: l => `陷阱 ${l}，作用未知`, safe: '自己的陷阱，不会触发', full: '场上已经有五个陷阱，不能再放了。', auto: '需要的时候会自动生效。',
+    hand: '手牌', traps: '你的陷阱，可以放下', rounds: n => `${n} 轮`, won: '你的队伍赢了', lost: '电脑赢了', wonBy: n => `${n}走到了对面的角。`, board: '棋盘。用方向键选格子，按回车确定。', at: (r, c, k) => `第 ${r} 行，第 ${c} 列：${k}`,
   },
 };
 const PAWN = { red: '#cf2b31', black: '#2c2c2f', green: '#16884a', blue: '#2473cf' };
@@ -73,8 +73,8 @@ const build = async (lost) => {
 
   /* The page around it */
   const box = document.createElement('div'); box.className = 'tap-game on';
-  box.innerHTML = '<div class="tap-panel"><div class="who"><i></i><b></b><span></span></div><ol class="points" aria-hidden="true"></ol><div class="over" hidden><b></b><p></p></div><p class="tap-say" aria-live="polite"></p><ul class="active"></ul><div class="cards"></div><div class="do"><button type="button" class="go"></button><button type="button" class="no"></button></div></div><div class="tap-stage"><div class="tip" hidden></div><div class="shown" aria-hidden="true"></div></div>';
-  const $ = s => box.querySelector(s), stage = $('.tap-stage'), tip = $('.tip'), shown = $('.shown'), go = $('.go'), no = $('.no'); stage.prepend(canvas); canvas.tabIndex = 0;
+  box.innerHTML = '<div class="tap-panel"><div class="who"><i></i><b></b><span></span></div><ol class="points" aria-hidden="true"></ol><div class="over" hidden><b></b><p></p></div><p class="tap-say" aria-live="polite"></p><ul class="active"></ul><div class="cards"></div><div class="laid-list"></div><div class="do"><button type="button" class="go"></button><button type="button" class="no"></button></div></div><div class="tap-stage"><div class="tap-tip" hidden></div><div class="shown" aria-hidden="true"></div></div>';
+  const $ = s => box.querySelector(s), stage = $('.tap-stage'), tip = $('.tap-tip'), shown = $('.shown'), go = $('.go'), no = $('.no'); stage.prepend(canvas); canvas.tabIndex = 0;
 
   /* Drawing only when something changes */
   let dirty = true, frame = 0, seen = false, ended = false, running = new Set(); const wake = () => { dirty = true; if (!frame && seen && !ended) frame = requestAnimationFrame(tick); };
@@ -121,7 +121,7 @@ const build = async (lost) => {
   const foeRing = new T.RingGeometry(13.4, 16.4, 48), foeM = new T.MeshBasicMaterial({ color: '#e0201b', toneMapped: false, transparent: true, depthTest: false });
   const mark = (list, foes = []) => {
     for (const o of dots.values()) root.remove(o); dots.clear();
-    for (const i of list) { const g = new T.Group(), a = new T.Mesh(new T.CircleGeometry(6, 28), rimM), b = new T.Mesh(dotG, dotM), [x, y] = place(i); b.position.z = .15; g.add(a, b); g.position.set(x, y, floor(i) + 1.2 + (game.on(i) ? 50 : 0)); root.add(g); dots.set(i, g); g.dot = b; }
+    for (const i of list) { const g = new T.Group(), a = new T.Mesh(new T.CircleGeometry(6, 28), rimM), b = new T.Mesh(dotG, dotM), [x, y] = place(i); b.position.z = .15; g.add(a, b); if (lids.has(i)) { a.position.set(8.5, -8.5, 0); b.position.set(8.5, -8.5, .15); } g.position.set(x, y, floor(i) + 1.2 + (game.on(i) ? 50 : 0)); root.add(g); dots.set(i, g); g.dot = b; }
     for (const i of foes) { const g = new T.Mesh(foeRing, foeM), [x, y] = place(i); g.position.set(x, y, floor(i) + 5); g.renderOrder = 3; root.add(g); dots.set(i, g); }
     wake();
   };
@@ -135,7 +135,7 @@ const build = async (lost) => {
   const pin = () => { const [x, y] = place(tip.on), v = new T.Vector3(x, floor(tip.on) + 8, -y).project(cam), w = stage.clientWidth, h = stage.clientHeight; tip.style.transform = `translate(${Math.max(4, Math.min(w - tip.offsetWidth - 4, (v.x + 1) / 2 * w - tip.offsetWidth / 2))}px,${Math.max(4, (1 - v.y) / 2 * h - tip.offsetHeight - 16)}px)`; };
   const point = i => {
     for (const g of dots.values()) if (g.dot) { g.dot.material = dotM; g.dot.scale.setScalar(1); }
-    const text = i < 0 || !free ? '' : hint(i); tip.hidden = !text; tip.on = text ? i : undefined; canvas.classList.toggle('can', !!text);
+    const text = i < 0 || !free ? '' : hint(i); tip.hidden = !text; tip.on = text ? i : undefined; canvas.classList.toggle('can', !!text && dots.has(i));
     if (text) { tip.textContent = text; if (reach?.has(i)) for (const j of game.route(reach, i)) { const g = dots.get(j); if (g?.dot) { g.dot.material = wayM; g.dot.scale.setScalar(j === i ? 1.25 : 1); } } pin(); }
     wake();
   };
@@ -144,7 +144,7 @@ const build = async (lost) => {
   let free = false, reach = null, mode = null, over = null, aim = -1;   // free: a click counts; mode: a card waits for a space
   const hint = i => {
     if (mode) return mode.at.includes(i) ? mode.jump ? title('chance', mode.card) : `${title('trap', mode.card)}, ${game.letter(0)}` : '';
-    const p = game.pawn; if (reach.has(i)) return i === p.goal ? `${S().goal}, ${S().cost(reach.get(i).cost)}` : S().cost(reach.get(i).cost); if (p.ap && game.foes(p).some(q => q.at === i)) return S().fight; return '';
+    const p = game.pawn; const t = game.trapAt(i), about = t ? t.team ? S().danger(t.letter) : S().safe : i === p.goal ? S().goal : '', gap = lang === 'zh' ? '，' : ', '; if (reach.has(i)) return [S().cost(reach.get(i).cost), about].filter(Boolean).join(gap); if (t && !game.on(i)) return about[0].toUpperCase() + about.slice(1); if (p.ap && game.foes(p).some(q => q.at === i)) return S().fight; return '';
   };
   const say = t => { $('.tap-say').textContent = t; };
   const ready = () => {   // show what is possible now
@@ -167,7 +167,7 @@ const build = async (lost) => {
   };
   const hold = (deck, card) => {   // a card from the hand
     if (!free) return; const p = game.pawn;
-    if (deck === 'trap') { if (!game.letter(0)) return say(S().full); mode = { card, at: [...BOARD].map((_, i) => i).filter(i => game.mayTrap(i)) }; mark(mode.at); say(S().trap1); }
+    if (deck === 'trap') { if (!game.letter(0)) return say(S().full); mode = { card, at: [...BOARD].map((_, i) => i).filter(i => game.mayTrap(i)) }; mark(mode.at); say(S().trap1(title('trap', card), HOUSE.spaces(card))); }
     else if (card <= JUMP2) { const list = game.landing(p, card); mode = { card, jump: true, list, at: list.map(o => o.to) }; mark(mode.at); say(S().jump); }
     else return act(() => game.play(p, card));
     panel(); point(-1);
@@ -180,6 +180,7 @@ const build = async (lost) => {
     const who = p && (mine ? p : null), put = (deck, list, head) => list.length ? `<h4>${head}</h4><ul>${list.map(c => { const [n, , what] = words(lang)[deck][c], self = deck === 'chance' && (c === DEATH || c === SHIELD), ok = free && !self && (deck === 'trap' || game.can(p, c)); return `<li><button type="button" class="${deck}" data-deck="${deck}" data-card="${c}"${ok ? '' : ' disabled'}${mode?.card === c && !!mode.jump === (deck === 'chance') ? ' aria-pressed="true"' : ''}${self ? ` title="${s.auto}"` : ''}><img src="assets/img/trap-${deck}-${c + 1}.webp" width="348" height="316" alt=""><b>${n}</b><span>${what}</span></button></li>`; }).join('')}</ul>` : '';
     $('.cards').innerHTML = who ? put('chance', p.hand, s.hand) + put('trap', game.secret[0], s.traps) : '';
     const playing = game && game.winner === null; go.textContent = !game ? s.start : playing ? s.end : s.again; go.disabled = playing && !(mine && free); no.hidden = !game || !playing; no.textContent = mode ? s.cancel : s.stop;
+    const laid = game?.traps || []; $('.laid-list').innerHTML = laid.length ? `<h4>${s.laid}</h4><ul>${laid.map(t => `<li><i class="chip laid">${t.letter}</i><span>${t.team ? s.unknown : title('trap', t.card)}</span></li>`).join('')}</ul>` : '';
   };
   go.addEventListener('click', () => { if (!game || game.winner !== null) return begin(); if (free) { free = false; mode = null; mark([]); point(-1); panel(); asked?.(); } });
   no.addEventListener('click', () => { if (mode) { lastSaid = false; ready(); } else reset(); });
@@ -214,11 +215,11 @@ const build = async (lost) => {
     async turn(p) { const m = pawns[p.id]; ring.visible = true; ring.position.set(m.position.x, m.position.y, m.position.z + 4.6); lastSaid = false; if (p.stuck) tell(S().stuck(name(p))); panel(); await play(260, t => { m.position.z = floor(p.at) + 40 * t * (1 - t); }); if (p.team) await wait(250); },
     async move(p, from, to) { panel(); await hop(pawns[p.id], to, floor(to), 9, 230); },
     async jump(p, from, to, d) { const a = mesh(shape.jump, skins.jump), [x, y] = place(from), m = pawns[p.id]; a.position.set(x, y, lid(from)); a.rotation.z = -d * Math.PI / 2; root.add(a); tell(S().used(name(p), title('chance', 0))); const z = m.position.z; await play(260, t => { a.position.z = lid(from) + 30 * (1 - t); m.position.z = z + (lid(from) + 6 - z) * t; }); await wait(180); await hop(m, to, floor(to), 34, 460); root.remove(a); },
-    async card(deck, c, p) { const own = !p.team; if (deck === 'trap' && !own) { tell(S().secret(name(p))); await reveal(cardBack(lang, 'trap'), 700); } else { tell(S().draws(name(p), title(deck, c))); await reveal(cardFace(lang, deck, c), own ? 1700 : 1150); } panel(); },
+    async card(deck, c, p) { const own = !p.team; if (deck === 'trap' && !own) { tell(S().secret(name(p))); await reveal(cardBack(lang, 'trap'), 700); } else { tell((deck === 'trap' ? S().got : S().draws)(name(p), title(deck, c))); await reveal(cardFace(lang, deck, c), own ? 1700 : 1150); } panel(); },
     async terrain() { panel(); await swap(); },
     async home(p) { let o = homes.get(p.id); if (!o) { o = mesh(new T.TorusGeometry(10.6, 1.1, 10, 40), skins[p.name]); homes.set(p.id, o); root.add(o); } const [x, y] = place(p.home); o.position.set(x, y, 2.6); tell(S().home(name(p))); wake(); await wait(p.team ? 300 : 600); },
     async set(p, t) { tell(S().sets(name(p), t.letter)); const all = t.cells.map(i => { const o = mesh(shape[t.letter], skins.trap), [x, y] = place(i); o.position.set(x, y, 60); root.add(o); lids.set(i, o); return [o, lid(i)]; }); panel(); await play(420, k => { for (const [o, z] of all) o.position.z = z + 60 * (1 - k); }); if (p.team) await wait(300); },
-    async spring(p, t) { tell(S().springs(name(p), title('trap', t.card))); const up = t.cells.map(i => lids.get(i)); await Promise.all([reveal(cardFace(lang, 'trap', t.card), 1700), play(600, k => { for (const o of up) o.scale.setScalar(1 + .12 * Math.sin(k * Math.PI * 3) * (1 - k)); })]); takeLid(t); const m = pawns[p.id], z = m.position.z; await play(200, k => { m.position.z = z + (floor(p.at) - z) * k; }); },
+    async spring(p, t) { tell(S().springs(name(p), title('trap', t.card))); panel(); const up = t.cells.map(i => lids.get(i)); await Promise.all([reveal(cardFace(lang, 'trap', t.card), 1700), play(600, k => { for (const o of up) o.scale.setScalar(1 + .12 * Math.sin(k * Math.PI * 3) * (1 - k)); })]); takeLid(t); const m = pawns[p.id], z = m.position.z; await play(200, k => { m.position.z = z + (floor(p.at) - z) * k; }); },
     async state(p) { panel(); if (p.stuck) { const m = pawns[p.id], x = m.position.x; await play(420, k => { m.position.x = x + Math.sin(k * 25) * 2.4 * (1 - k); }); } },
     async saved(p, c) { tell(S().saved(name(p), title('chance', c))); panel(); await reveal(cardFace(lang, 'chance', c), 1200); },
     async roll(p, d) { tell(S().roll(name(p), d)); await toss([[p, d]], place(p.at)); },
@@ -253,7 +254,7 @@ const build = async (lost) => {
   const sized = new ResizeObserver(() => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; gl.setSize(w, h, false); look(); dirty = false; gl.render(scene, cam); wake(); }), watch = new IntersectionObserver(([e]) => { seen = e.isIntersecting; clock = 0; if (seen) wake(); });
   sized.observe(stage); watch.observe(stage); reset();
   return {
-    box, speak(l) { lang = l; canvas.setAttribute('aria-label', S().board); panel(); if (!game) say(S().intro.join(l === 'zh' ? '' : ' ')); else if (over) finish(); else if (free) { const m = mode; lastSaid = false; if (!m) ready(); else say(m.jump ? S().jump : m.one !== undefined ? S().trap2 : S().trap1); } },
+    box, speak(l) { lang = l; canvas.setAttribute('aria-label', S().board); panel(); if (!game) say(S().intro.join(l === 'zh' ? '' : ' ')); else if (over) finish(); else if (free) { const m = mode; lastSaid = false; if (!m) ready(); else say(m.jump ? S().jump : m.one !== undefined ? S().trap2 : S().trap1(title('trap', m.card), HOUSE.spaces(m.card))); } },
     leave() { reset(); idle = true; seen = false; },
     end() { ended = true; cancelAnimationFrame(frame); if (game) game.stopped = true; sized.disconnect(); watch.disconnect(); gl.dispose(); },
     peek: () => ({ game, reach, free, cam, stage, place, choose, hold, ready, mode }),
