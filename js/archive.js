@@ -4,7 +4,9 @@
    type   what it is, in a few words; kinds decide the filter: object | code | installation
           One entry is one work. A kind of work is a filter, never an entry.
    figs   the real photos, videos and screenshots, in order
-          { img } or { video, img }, with cap and alt ; small:true puts figures side by side
+          { img } or { video, img }, with cap and alt ;
+          { run, img } runs in the page: a name in play/, or the address of another page. ask: 'sound' | 'start' waits for a click;
+          shape: [w, h] when the picture has other proportions, least: the width the other page needs ; small:true puts figures side by side
    facts  extra lines for the left column; links [[label, url]]
    To remove a work, delete its entry here and its media in assets. */
 export const ARCHIVE_INTRO = 'Projects, course work and experiments in one list. Posters and illustrations have their own page, the <a href="#gallery">Gallery</a>.';
@@ -114,25 +116,25 @@ export const WORKS = {
     title: 'AI Drawing Studio', year: '2026', type: 'Drawing tool', kinds: ['code'], cut: 'cover-aidraw', course: 'Code Your Way, NYU ITP',
     text: 'A drawing page that records every stroke, plays the drawing back, and lets a small AI model continue it. The idea grew into <a href="#co-stroke">co-Stroke</a>.',
     facts: [['Made with', 'p5.js, SketchRNN, with help from AI']], links: [['Code on GitHub', 'https://github.com/StonesGate604/AIdrawing']],
-    figs: [{ video: 'arc-aidraw', img: 'arc-aidraw', cap: 'One recorded drawing, played back step by step.', alt: 'A line drawing of a flower appears stroke by stroke' }, { img: 'arc-aidraw-2', cap: 'The interface.', alt: 'Dark drawing software with an empty canvas, colours and a timeline' }],
+    figs: [{ video: 'arc-aidraw', img: 'arc-aidraw', cap: 'One recorded drawing, played back step by step.', alt: 'A line drawing of a flower appears stroke by stroke' }, { run: 'https://stonesgate604.github.io/AIdrawing/sketch_rnn_player.html', ask: 'start', least: 1000, img: 'arc-aidraw-2', cap: 'Try it: choose a subject and let the model draw, or draw a few lines first.', alt: 'Dark drawing software with an empty canvas, colours and a timeline' }],
   },
   spikes: {
     title: 'Spiky Ball', year: '2026', type: 'Shader', kinds: ['code'], cut: 'still-spikes', course: SHADER,
     text: 'A ball that grows long spikes when it is far from the ring, and turns smooth and white as it passes through. The vertex shader moves every point by its distance to the ring.',
     facts: [['Made with', 'three.js, GLSL'], ['Based on', `the course example ${template('2dqvd', 'blob portal')} from Elias Zananiri’s class. I replaced its soft, coloured blob with the spikes and the change from dark to white.`]], links: [box('xkt4s7')],
-    figs: [{ video: 'play-spikes', img: 'play-spikes', cap: 'Recorded from the code.', alt: 'A white ball leaves a ring, turns dark and grows long spikes, then comes back smooth' }],
+    figs: [{ run: 'spikes', img: 'play-spikes', cap: 'Running live. The ball moves through the ring by itself.', alt: 'A white ball leaves a ring, turns dark and grows long spikes, then comes back smooth' }],
   },
   ripple: {
     title: 'Pixel Ripple', year: '2026', type: 'Shader', kinds: ['code'], cut: 'still-ripple', course: SHADER,
     text: 'A blue surface that never lies quite still. Click it and a ripple spreads from that point. A second shader then turns the whole picture into large pixels.',
     facts: [['Made with', 'three.js, GLSL'], ['Based on', 'the course example “st-index-extent” from Elias Zananiri’s class. I added the ripple and the pixels.']], links: [box('3z2wfw')],
-    figs: [{ video: 'play-ripple', img: 'play-ripple', cap: 'Recorded from the code, with three clicks added for the video.', alt: 'Bright rings appear and fade on a blue pixelated square' }],
+    figs: [{ run: 'ripple', img: 'play-ripple', cap: 'Running live. Click the blue surface to send out a ripple.', alt: 'Bright rings appear and fade on a blue pixelated square' }],
   },
   galaxy: {
     title: 'Particle Galaxy', year: '2026', type: 'Shader', kinds: ['code'], cut: 'play-galaxy', course: SHADER,
     text: '16,384 particles circle one centre. Gravity pulls each of them at every step, all calculated on the graphics card, and a slider makes the pull stronger or weaker.',
     facts: [['Made with', 'three.js, GLSL'], ['Based on', `the course example ${template('87njd', 'particles instanced')} from Elias Zananiri’s class. I turned its box of coloured particles into a spinning disc with gravity.`]], links: [box('86hph6')],
-    figs: [{ video: 'play-galaxy', img: 'play-galaxy', cap: 'Recorded from the same formulas, seen from slightly above.', alt: 'A disc of small white particles spins around a bright centre and slowly spreads' }],
+    figs: [{ run: 'galaxy', img: 'play-galaxy', cap: 'Running live. Drag the slider to change the gravity.', alt: 'A disc of small white particles spins around a bright centre and slowly spreads' }],
   },
   planets: {
     title: 'Small Solar System', year: '2026', type: 'three.js scene', kinds: ['code'], cut: 'play-planets', course: SHADER,
@@ -143,56 +145,56 @@ export const WORKS = {
   grass: {
     title: 'Grass in the Wind', year: '2026', type: 'p5.js sketch', kinds: ['code'], cut: 'play-grass', course: SHADER,
     text: 'A field of 2,500 blades of grass. Noise moves them like wind, and the mouse pushes them aside and turns their tips purple.',
-    facts: [['Made with', 'p5.js; the noise part with help from Gemini']], links: [['Open the sketch', p5('AEqr1vY20')]],
-    figs: [{ video: 'play-grass', img: 'play-grass', cap: 'Recorded from the code, with a mouse path added for the video.', alt: 'Green grass sways while a purple dent moves through it' }],
+    facts: [['Made with', 'p5.js; the noise part with help from Gemini']],
+    figs: [{ run: 'grass', img: 'play-grass', cap: 'Running live. Move the mouse or a finger through the grass.', alt: 'Green grass sways while a purple dent moves through it' }],
   },
   starwave: {
     title: 'Star Waves', year: '2026', type: 'Shader', kinds: ['code'], cut: 'play-starwave', course: SHADER,
     text: 'Waves run outwards from the centre, but the angle bends them, so the circles become six-pointed stars. The whole picture is one fragment shader.',
-    facts: [['Made with', 'p5.js, GLSL']], links: [['Open the sketch', p5('KBWkvOibz')]],
-    figs: [{ video: 'play-starwave', img: 'play-starwave', cap: 'Recorded from the code.', alt: 'Orange and turquoise star-shaped stripes move outwards' }],
+    facts: [['Made with', 'p5.js, GLSL']],
+    figs: [{ run: 'starwave', img: 'play-starwave', cap: 'Running live.', alt: 'Orange and turquoise star-shaped stripes move outwards' }],
   },
   portrait: {
     title: 'Self-Portrait in Dots', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'play-portrait', course: ICM,
     text: 'The first assignment was a self-portrait. I wanted to look blurry and easy to miss, so the sketch reads colours from a photo and draws each one as a circle of random size.',
     facts: [['Made with', 'p5.js']], links: [ICM_BLOG, ['Open the sketch', p5('42iMRKLxW')]],
-    figs: [{ img: 'play-portrait', alt: 'A portrait made of overlapping coloured circles on black' }],
+    figs: [{ run: 'portrait', img: 'play-portrait', cap: 'Running live. The dots keep changing their size.', alt: 'A portrait made of overlapping coloured circles on black' }],
   },
   cone: {
     title: 'Follow the Mouse', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'cover-cone', course: ICM,
     text: 'A soft cone that always leans towards the mouse. It stretches when the mouse moves away, and its colour changes every time the sketch starts.',
     facts: [['Made with', 'p5.js'], ['Based on', '<a href="https://openprocessing.org/sketch/1214064">210608 by Sayama</a>, CC BY-NC-SA 4.0. I kept the function that draws one cone and changed how it moves.']], links: [ICM_BLOG, ['Open the sketch', p5('AfkEyryhQ')]],
-    figs: [{ video: 'play-cone', img: 'play-cone', cap: 'Recorded from the code, with a mouse path added for the video.', alt: 'A grey cone with an orange tip turns and stretches on white' }],
+    figs: [{ run: 'cone', img: 'play-cone', cap: 'Running live. The cone follows the mouse or a finger. A restart gives it another colour.', alt: 'A grey cone with an orange tip turns and stretches on white' }],
   },
   roads: {
     title: 'Two Roads', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'cover-roads', course: ICM,
     text: 'Two roads grow from the middle of the screen, a little different each time. Click the end of one to choose it. I made this opening scene and the roads.',
     facts: [['With', 'Jerome (the animations behind the roads)'], ['Made with', 'p5.js'], ['Reference', '<a href="https://openprocessing.org/sketch/2354159">A branching sketch on OpenProcessing</a>']], links: [ICM_BLOG, ['Open the sketch', 'https://editor.p5js.org/yh6371/sketches/f5O_5sXLP']],
-    figs: [{ img: 'play-roads', alt: 'A grey tiled road and a road of coloured dots grow in opposite directions' }],
+    figs: [{ run: 'roads', img: 'play-roads', cap: 'Running live. When both roads have grown, click the end of one.', alt: 'A grey tiled road and a road of coloured dots grow in opposite directions' }],
   },
   flow: {
     title: 'Flow Lines', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'play-flow', course: ICM,
     text: 'Hundreds of dots leave the left edge and follow the same invisible current. Each keeps its own colour, so together they draw the waves.',
     facts: [['Made with', 'p5.js, a vector field from sine waves and noise']], links: [ICM_BLOG, ['Open the sketch', p5('ECVE0Y5fQ')]],
-    figs: [{ img: 'play-flow', alt: 'Rainbow-coloured dots form waves on black' }],
+    figs: [{ run: 'flow', img: 'play-flow', cap: 'Running live. Click to draw a new current.', alt: 'Rainbow-coloured dots form waves on black' }],
   },
   garden: {
     title: 'Life Garden', year: '2025', type: 'p5.js sketch', kinds: ['code'], cut: 'cover-garden', course: `${ICM}, midterm`,
     text: 'Conway’s Game of Life, where cells that survive grow up and bloom into one of three flowers. A cell that dies leaves a small cross. Click to plant a ring and see what it does to its neighbours.',
     facts: [['Made with', 'p5.js. The basic game follows a video tutorial, written with help from AI.']], links: [ICM_BLOG, ['Open the sketch', p5('kgjoSqi_u')]],
-    figs: [{ video: 'play-garden', img: 'play-garden', cap: 'Recorded from the code. Two rings are planted along the way.', alt: 'Green cells spread over white and turn into small red, blue and orange flowers' }],
+    figs: [{ run: 'garden', img: 'play-garden', cap: 'Running live. Click anywhere to plant a ring of cells.', alt: 'Green cells spread over white and turn into small red, blue and orange flowers' }],
   },
   rhythm: {
     title: 'Four-Key Rhythm', year: '2025', type: 'Browser game', kinds: ['code'], cut: 'play-rhythm-2', course: ICM,
     text: 'A rhythm game for four keys. The second version listens to a song, finds its beats and turns them into falling notes, and a hit bursts into sparks.',
     facts: [['Made with', 'p5.js and p5.sound, first version with help from ChatGPT']], links: [ICM_BLOG, ['Play the second version', p5('jDtkEMNqM')], ['First version', p5('Z9gIyIwkA')]],
-    figs: [{ img: 'play-rhythm-2', cap: 'First version.', alt: 'Blue and green circles fall in four lanes towards a yellow line' }, { img: 'play-rhythm', cap: 'Second version, with sparks after a hit.', alt: 'Green circles fall in the second of four lanes above yellow sparks' }],
+    figs: [{ run: 'rhythm', ask: 'sound', img: 'play-rhythm-2', cap: 'First version, ready to play. Press D, F, J or K when a dot meets the yellow line, or tap its lane.', alt: 'Blue and green circles fall in four lanes towards a yellow line' }, { run: 'https://editor.p5js.org/StonesGate604/embed/jDtkEMNqM', ask: 'sound', least: 650, shape: [650, 870], img: 'play-rhythm', cap: 'Second version, with notes from a song and sparks after a hit. It loads from the p5.js editor; click the picture once to start the song.', alt: 'Green circles fall in the second of four lanes above yellow sparks' }],
   },
   life: {
     title: 'Game of Music Life', year: '2025', type: 'Music sketch', kinds: ['code'], cut: 'play-life', course: `${ICM}, final weeks`,
     text: 'Conway’s Game of Life turned into a score. The grid freezes block by block, each block becomes a note, and the finished pattern plays as a loop.',
     facts: [['Made with', 'p5.js, final version written with help from Gemini']], links: [ICM_BLOG, ['Play it with sound', p5('xYElfG36N')], ['First version', p5('z6kcivP7c')]],
-    figs: [{ video: 'play-life', img: 'play-life', cap: 'Final version. The video has no sound.', alt: 'Green cells move on a black grid and turn white, block by block, with note names' }, { img: 'play-life-1', cap: 'First version: a bar scans the grid, and the height of a cell decides melody, chord or bass.', alt: 'Blue and green cells on a black grid with a grey scanning bar' }],
+    figs: [{ run: 'life', ask: 'sound', img: 'play-life', cap: 'Final version. When all sixteen blocks are notes, they play as a loop. Click to begin again.', alt: 'Green cells move on a black grid and turn white, block by block, with note names' }, { run: 'life-1', ask: 'sound', img: 'play-life-1', shape: [1, 1], cap: 'First version, also running: a bar scans the grid, and the height of a cell decides melody, chord or bass.', alt: 'Blue and green cells on a black grid with a grey scanning bar' }],
   },
   vase: {
     title: 'Melting Vase Maker', year: '2023', type: 'Low-tech machine', kinds: ['object'], cut: 'cover-vase', course: 'Low Tech Factory, XJTLU',

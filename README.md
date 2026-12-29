@@ -18,6 +18,7 @@ python3 -m http.server 8000
 | Archive: smaller works, list labels, filters | `js/archive.js` |
 | Gallery: posters and illustrations, their order and captions | `js/gallery.js` |
 | Home introduction, About page, email, résumés | `js/about.js` |
+| A work in code that runs in the page | its files in `play/`, and `run` in `js/archive.js`; start, stop and restart are in `js/sketch.js` |
 | Footer | `foot` in `js/app.js` |
 | Colours, type, layout | `css/site.css` |
 | Cover animation (gravity, bounce, trail, timing) | constants at the top of `js/cover.js` |
@@ -42,4 +43,4 @@ When you add a picture to `assets/img`, also add its width and height to `js/siz
 
 ## Libraries
 
-[three.js](https://threejs.org) 0.170.0 and [cannon-es](https://github.com/pmndrs/cannon-es) 0.20.0, both MIT, in `vendor/`. Open Sans from Google Fonts.
+[three.js](https://threejs.org) 0.170.0 and [cannon-es](https://github.com/pmndrs/cannon-es) 0.20.0, both MIT, and [p5.js](https://p5js.org) 1.11.11 with p5.sound, LGPL 2.1, in `vendor/`. Open Sans from Google Fonts.

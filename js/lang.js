@@ -20,6 +20,7 @@ const EN = {
     start: 'Start the prototype', loading: 'Loading…', full: 'Full screen', exit: 'Leave full screen', close: 'Close the prototype', tab: 'Open in a new tab',
     title: 'Stack Anyway prototype', refused: 'The prototype did not load here. It opens in a new tab with the link above.',
   },
+  sketch: { start: 'Run it', sound: 'Start, with sound', camera: 'Start the camera', loading: 'Loading…', again: 'Restart', failed: 'It did not start here. The picture shows what it looks like.' },
   chapters: 'Parts of this page',
   vfc: {
     alt: 'Interactive 3D model of the Reverse Slingshot. Drag it or use the arrow keys to turn it, the dots and buttons change it.', group: 'Setups', loading: 'Loading the 3D model…',

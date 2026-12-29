@@ -1,0 +1,9 @@
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg,#fff);-webkit-tap-highlight-color:transparent}
+main{display:block}
+canvas{display:block;touch-action:pan-y}
+/* Sketches with a fixed canvas are shown as large as the frame allows; p5 converts the pointer by itself */
+.fit body{display:grid;place-items:center}
+.fit canvas{width:auto!important;height:auto!important;max-width:100vw;max-height:100vh;min-width:min(100vw,calc(100vh*var(--r)))}
+.gone{display:grid;place-items:center;height:100vh;padding:0 24px;box-sizing:border-box;text-align:center;font:16px/1.5 "Open Sans",sans-serif;color:#fff}
+label{position:fixed;left:16px;right:16px;bottom:14px;display:flex;gap:12px;align-items:center;font:14px/1 "Open Sans",sans-serif;color:#fff}
+label input{flex:1;max-width:220px;height:24px;accent-color:#f69922}

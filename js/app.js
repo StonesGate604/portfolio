@@ -4,6 +4,7 @@ import { TEXT, firstLang, keepLang } from './lang.js';
 import { diagram } from './diagrams.js';
 import { sentence, playSentence } from './home.js';
 import { wireWindow } from './window.js';
+import { wireSketches } from './sketch.js';
 import SIZES from './sizes.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -29,9 +30,11 @@ const drawn = (m, alt) => `<div class="draw${m.loop ? '' : ' again'}" data-draw=
 /* A web prototype that runs in the page, see js/window.js */
 const windowed = a => `<div class="app" data-app="${a.url}"><div class="screen">${pic({ img: a.img }, a.alt)}<button type="button" class="start">${UI.app.start}</button></div>
   <div class="bar"><span class="ctl" hidden><button type="button"></button><button type="button">${UI.app.close}</button></span><a href="${a.url}" target="_blank" rel="noopener">${UI.app.tab}</a></div><p class="note" role="status" hidden></p></div>`;
+/* A work in code that runs in the page, see js/sketch.js. Its picture holds the place until it runs, and stays if it cannot. */
+const running = m => { const [w, h] = m.shape || SIZES[m.img]; return `<div class="sketch" data-sketch="${m.run}"${m.ask ? ` data-ask="${m.ask}"` : ''}${m.least ? ` data-least="${m.least}"` : ''} data-title="${m.alt}" style="--r:${(w / h).toFixed(4)}"><div class="screen">${pic({ img: m.img }, m.alt)}<button type="button" class="start" hidden></button></div><p class="ctl"><button type="button" hidden>${UI.sketch.again}</button><span role="status"></span></p></div>`; };
 /* A piece of the project's own code */
 const listing = m => `<pre tabindex="0" lang="en" aria-label="${m.alt}"><code>${m.code.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre>`;
-const show = (m, alt, controls) => m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
+const show = (m, alt, controls) => m.run && controls ? running(m) : m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
 
 /* Browser tab icon: a project can bring its own, every other page uses the site's.
    The link is replaced, because some browsers ignore a changed href. */
@@ -178,6 +181,7 @@ const wire = () => {
   if ($('[data-ages]', view)) import('./ages.js').then(m => m.wireAges($('[data-ages]', view)));
   if ($('[data-survey]', view)) import('./survey.js').then(m => m.wireSurvey($('[data-survey]', view)));
   wireWindow($('[data-app]', view), UI.app, info.querySelectorAll('[data-run]'));
+  wireSketches(view, UI.sketch, lang);
   wireRows();
   wireWall();
   for (const c of view.querySelectorAll('.card')) {

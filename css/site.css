@@ -352,6 +352,20 @@ figure img,figure video{width:100%;height:auto;background:var(--panel)}
 .part.two figure img{aspect-ratio:4/3;object-fit:cover}.part.two .wide img{aspect-ratio:auto}
 .part.two figure img.fit{object-fit:contain;padding:5%}
 /* A prototype that runs in the page */
+.sketch{width:min(100%,calc(min(80vh,820px)*var(--r)))}
+.work figure:has(.sketch){width:100%}
+.sketch .screen{position:relative;overflow:hidden;aspect-ratio:var(--r);width:100%}
+.sketch .screen img{width:100%;height:100%;max-height:none;object-fit:cover}
+.sketch iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;pointer-events:none}
+.sketch.on iframe{opacity:1;pointer-events:auto}
+.sketch .start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 24px;border:0;background:#000;color:#fff;font:inherit;font-weight:600;white-space:nowrap;cursor:pointer}
+.sketch .start:hover{background:var(--orange-text)}
+.sketch .start:disabled{background:#000;cursor:default}
+.sketch .ctl{display:flex;gap:16px;margin:0;font-size:15px;color:var(--soft)}
+.sketch .ctl button{margin-top:10px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sketch .ctl button:hover{color:var(--orange-text)}
+.sketch [hidden]{display:none}
+.sketch .ctl span:not(:empty){margin-top:10px}
 .app{grid-column:1/-1;display:flex;flex-direction:column}
 .app .screen{position:relative;overflow:hidden;aspect-ratio:16/10;max-height:86vh;width:100%;background:#fff}
 .app img{width:100%;height:100%;object-fit:cover;object-position:top}
