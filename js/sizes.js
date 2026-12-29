@@ -23,7 +23,7 @@ export default {
  "realinker-draw-joints": [1600, 486],
  "realinker-draw-swords": [1280, 758],
  "realinker-draw-guns": [1567, 880],
- "realinker-dial": [1583, 604],
+ "realinker-headset": [500, 300],
  "realinker-set": [1167, 1000],
  "waterfall-turn": [850, 638],
  "waterfall-final": [950, 790],

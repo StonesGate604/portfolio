@@ -183,6 +183,7 @@ const wire = () => {
   wireChapters();
   if ($('[data-tap-board]', view)) import('./trap.js').then(m => m.wireTrap(view));
   wireBoard();
+  if ($('[data-move]', view)) import('./realinker-move.js').then(m => m.wireMoves(view));
   if ($('.sling .hold', view)) import('./firing.js').then(m => m.wireFiring(view));
   if ($('[data-ages]', view)) import('./ages.js').then(m => m.wireAges($('[data-ages]', view)));
   if ($('[data-survey]', view)) import('./survey.js').then(m => m.wireSurvey($('[data-survey]', view)));
