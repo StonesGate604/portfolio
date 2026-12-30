@@ -44,4 +44,17 @@ const flow = lang => {
     ${text(830, 50, t.drop[0], 'b')}${text(830, 71, t.drop[1])}${box(640, Y(3), 168, ...t.save)}${box(830, Y(3), 168, ...t.out)}`);
 };
 
-export const stack = (name, lang) => ({ map, flow })[name](lang);
+/* Why the product exists: the order in which RoboCam was built, and what had to be done again */
+const WHY = {
+  en: [['Idea', 'A sketch'], ['First prototype', 'On an Arduino'], ['Shell and structure', 'Designed next'], ['Circuit board', 'Came last'], 'Do it again, around the new board'],
+  zh: [['想法', '画草图'], ['第一个原型', '用 Arduino 跑通'], ['外壳和结构', '接着设计'], ['电路板', '最后才做'], '围着新的板子重做一遍'],
+};
+const why = lang => {
+  const t = WHY[lang] || WHY.en, X = i => 1 + i * 266;
+  return frame(140, `${[0, 1, 2, 3].map(i => box(X(i), 1, 200, ...t[i]) + (i < 3 ? `<path d="M${X(i) + 200} 34H${X(i) + 257}"/>${tip(X(i) + 266, 34)}` : '')).join('')}
+    <path class="pow" d="M899 67V104H633V76"/>${tip(633, 67, 'up', 'tip-p')}<text class="hot" x="766" y="128" text-anchor="middle">${t[4]}</text>`).replace('boards stack', 'boards stack across') +
+    `<svg class="boards stack down" viewBox="0 0 340 424" aria-hidden="true">${[0, 1, 2, 3].map(i => box(1, 1 + i * 110, 200, ...t[i]) + (i < 3 ? `<path d="M101 ${67 + i * 110}V${102 + i * 110}"/>${tip(101, 111 + i * 110, 'down')}` : '')).join('')}
+    <path class="pow" d="M201 364H240V254H210"/>${tip(201, 254, 'left', 'tip-p')}<foreignObject x="250" y="262" width="90" height="100"><p>${t[4]}</p></foreignObject></svg>`;   // on a phone, from top to bottom
+};
+
+export const stack = (name, lang) => ({ map, flow, why })[name](lang);
