@@ -2,6 +2,7 @@
    Each list entry is [when, title, place, description]. */
 export const EMAIL = 'zw4921@nyu.edu';
 export const GITHUB = 'https://github.com/StonesGate604';
+export const LINKEDIN = 'https://www.linkedin.com/in/zekai-wang-a73a97293/';
 
 /* Home page. The big sentence is in js/home.js. */
 export const HOME = {

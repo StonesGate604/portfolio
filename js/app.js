@@ -1,5 +1,5 @@
 import { SHOWN } from './projects.js';
-import { EMAIL, GITHUB } from './about.js';
+import { EMAIL, GITHUB, LINKEDIN } from './about.js';
 import { TEXT, firstLang, keepLang } from './lang.js';
 import { diagram } from './diagrams.js';
 import { sentence, playSentence } from './home.js';
@@ -63,7 +63,7 @@ const card = (id, now) => {
     <div class="cap"><i class="slot"></i><h3>${p.title}${ongoing(p)}</h3><p>${p.line}</p><div class="tags">${p.tags.map(t => `<span${t === now ? ' class="on"' : ''}>${TAGS[t].name}</span>`).join('')}</div></div></a>`;
 };
 const facts = (list, more = '') => `<dl class="facts">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}${more}</dl>`;
-const foot = () => `<footer class="foot"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${GITHUB}">GitHub</a><a href="#" data-cover>${UI.replay}</a></footer>`;
+const foot = () => `<footer class="foot"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${LINKEDIN}">LinkedIn</a><a href="${GITHUB}">GitHub</a><a href="#" data-cover>${UI.replay}</a></footer>`;
 
 /* The list the visitor came from, for the link at the top of a project or work */
 let from;
@@ -74,7 +74,7 @@ const archived = Object.keys(PROJECTS).filter(id => !SHOWN.includes(id)), all = 
 /* The buttons on the Projects page: all, then one for each tag in use */
 const FILTERS = [{ id: 'projects', list: SHOWN }, ...Object.entries(TAGS).map(([id, { lead, list }]) =>
   ({ id, tag: id, list: list || SHOWN.filter(p => PROJECTS[p].tags.includes(id)).sort((a, b) => (b === lead) - (a === lead)) })).filter(f => f.list.length)];
-const contact = () => `<div class="links"><dt>${UI.contact}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>`;
+const contact = () => `<div class="links"><dt>${UI.contact}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${LINKEDIN}">LinkedIn</a></dd></div>`;
 const homeView = () => [`<p class="who">${HOME.who}</p>${facts([], contact())}`,
   `<div class="hello">${sentence(lang)}<p class="sub">${HOME.statement}<br>${HOME.hire}</p>
   <dl class="facts row3">${HOME.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}<div class="links"><dt>${UI.seeWork}</dt>${['uiux', 'industrial', 'creative'].map(t => `<dd><a href="#${t}">${TAGS[t].name}</a></dd>`).join('')}</div></dl></div>${foot().replace(/<a href="mailto.*?<\/a>/, '')}`];
@@ -141,7 +141,7 @@ const galleryView = () => [`<h1>${UI.gallery}</h1><p class="lede">${GALLERY_INTR
 
 const entry = ([when, what, where, text]) => `<li><span>${when}</span><div><h3>${what}</h3>${where ? `<p>${where}</p>` : ''}${text ? `<p class="soft">${text}</p>` : ''}</div></li>`;
 const aboutView = () => [`<h1>${UI.hello}</h1><p class="lede">${HOME.hire}</p>
-  <p class="contact"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${GITHUB}">GitHub</a></p>
+  <p class="contact"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${LINKEDIN}">LinkedIn</a><br><a href="${GITHUB}">GitHub</a></p>
   <p class="contact">${UI.resume}<br>${ABOUT.resumes.map(([t, u]) => `<a href="${u}">${t}</a>`).join('<br>')}</p>`,
   `<section class="about">${pic({ img: 'about' }, UI.portrait)}<div class="words"><p>${ABOUT.intro.join('</p><p>')}</p></div></section>
   <div class="cv">${ABOUT.lists.map(([h, items]) => `<section><h2>${h}</h2><ul>${items.map(entry).join('')}</ul></section>`).join('')}</div>${foot()}`];
