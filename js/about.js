@@ -1,6 +1,6 @@
 /* Everything on the About page, and the contact details used across the site, and the introduction on the home page.
    Each list entry is [when, title, place, description]. */
-export const EMAIL = 'wzk2471790555@outlook.com';
+export const EMAIL = 'zw4921@nyu.edu';
 export const GITHUB = 'https://github.com/StonesGate604';
 
 /* Home page. The big sentence is in js/home.js. */
