@@ -5,13 +5,14 @@ const still=e=>{console.warn('still version:',e);$('page').classList.remove('wai
 
 /* Loads the 3D libraries and returns { play, rest, stop, relabel }. Without WebGL it shows the still drawing. */
 const idle={play(){},rest(){},stop(){},relabel(){}};
-export async function createCover(){
+/* `rested(played)` is called when the picture has come to rest, `moving()` when it starts */
+export async function createCover({rested=()=>{},moving=()=>{}}={}){
 let THREE,CANNON;
 try{[THREE,CANNON]=await Promise.all([
   import('../vendor/three.module.min.js'),
   import('../vendor/cannon-es.js'),
   Promise.race([Promise.all([document.fonts.load('600 20px "Open Sans"'),document.documentElement.lang.startsWith('zh')&&document.fonts.load('600 20px "Noto Sans SC Site"',$('h1').textContent)]).then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,1500))])])}
-catch(e){still(e);return idle}
+catch(e){still(e);rested();return idle}
 
 /* ───────── What to tune ───────── */
 const G=45;                 // gravity, in box widths per second²; the box, the dot and the sparks all use it
@@ -237,19 +238,19 @@ const render=t=>{
 let t=0,last=0,raf=0,rate=1,hold=0,turn=0;
 const tick=now=>{let d=min(.05,(now-last)/1000)*rate;last=now;const w=min(hold,d);hold-=w;d-=w;
   for(const [at,len] of [[take.first.t+.02,.045],[take.HIT+.015,.035]])if(t<at&&t+d>=at){d=at-t;hold=len} // a blink of stillness on the hits
-  t+=d;render(t);raf=t<LEN?requestAnimationFrame(tick):0};
-const play=()=>{cancelAnimationFrame(raf);measure();record(m.falls[turn++%m.falls.length]);t=hold=0;render(0);last=performance.now();raf=requestAnimationFrame(tick)};
+  t+=d;render(t);raf=t<LEN?requestAnimationFrame(tick):0;if(!raf)rested(true)};
+const play=()=>{moving();cancelAnimationFrame(raf);measure();record(m.falls[turn++%m.falls.length]);t=hold=0;render(0);last=performance.now();raf=requestAnimationFrame(tick)};
 let wide=0,active=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const settle=()=>{cancelAnimationFrame(raf);raf=0;measure();if(!take)record(m.falls[0]);t=LEN;render(t)};
+const settle=()=>{cancelAnimationFrame(raf);raf=0;measure();if(!take)record(m.falls[0]);t=LEN;render(t);rested()};
 addEventListener('resize',()=>{if(!active)return;measure();if(innerWidth!==wide){wide=innerWidth;record(m.falls[max(0,turn-1)%m.falls.length])}render(t)});
 const begin=()=>{wide=innerWidth;active=true;$('page').classList.remove('wait');reduced.matches?settle():play()};
 $('box').onclick=begin;
 return{
   play:begin,
   rest(){if(!take)return begin();active=true;settle()},      // last frame, no replay
-  stop(){active=false;cancelAnimationFrame(raf);raf=0},
-  relabel(){letters.length=0;if(active&&take){measure();render(t)}}, // the words changed language
+  stop(){moving();active=false;cancelAnimationFrame(raf);raf=0},
+  relabel(){letters.length=0;if(active&&take){measure();render(t);if(t>=LEN)rested()}}, // the words changed language
 };
-}catch(e){still(e);return idle}
+}catch(e){still(e);rested();return idle}
 }

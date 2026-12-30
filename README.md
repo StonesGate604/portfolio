@@ -38,7 +38,7 @@ When you add a picture to `assets/img`, also add its width and height to `js/siz
 
 ## Links
 
-- `/` cover, then the site
+- `/` cover, then the site. The words of its sentence move, glow and respond (`js/words.js`)
 - Two languages: the button top right switches between English (the default) and Chinese (`js/lang.js`). English text is in `js/projects.js`, `js/archive.js`, `js/gallery.js` and `js/about.js`, the Chinese text for it in `js/zh.js`; a text missing there shows in English. `?lang=zh` or `?lang=en` opens the site in that language.
 - `/#projects` all projects
 - `/#uiux`, `/#industrial`, `/#games`, ... projects with one tag, skipping the cover (`/uiux/`, `/industrial/` and `/creative/` also work)

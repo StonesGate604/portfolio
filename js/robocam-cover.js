@@ -1,14 +1,9 @@
 /* RoboCam's cover, alive: it blinks and glances, and while the card is hovered its eyes follow the pointer.
-   The eyes are drawn over assets/img/robocam-blank.webp, the same drawing without them. In the wide place of the
-   Projects page the monitor runs on to both edges. */
+   The eyes are drawn over assets/img/robocam-blank.webp, the same drawing without them. */
 const TILT = .348;                      // everything on the front runs down to the right at this slope
 const EYES = [[593, 426.5], [826.5, 507.5]], W = 26, H = 61.5;
-const ink = 'stroke="#1c1c1c" stroke-width="2"';
-/* The monitor beyond the drawing, x from a to b */
-const edge = (a, b) => { const y = (x, y0) => y0 + x * TILT, band = (p, q, fill) => `<path fill="${fill}" d="M${a} ${y(a, p)}L${b} ${y(b, p)}V${q ? y(b, q) : 2400}H${b}L${a} ${q ? y(a, q) : 2400}Z"/>`;
-  return band(445.5, 518, '#3e3e3e') + band(518, 547.5, '#363636') + band(547.5, 0, '#242424') + [445.5, 518, 547.5].map(p => `<path ${ink} d="M${a} ${y(a, p)}L${b} ${y(b, p)}"/>`).join(''); };
-const SVG = `<svg viewBox="0 0 1600 1200" style="overflow:visible"><defs><filter id="rc-g" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="13"/></filter></defs>
-${edge(-2400, 3)}${edge(1597, 4000)}<path fill="#242424" d="M0 1150H1600V2400H0Z"/><image href="assets/img/robocam-blank.webp" width="1600" height="1200"/>
+const SVG = `<svg viewBox="0 0 1600 1200"><defs><filter id="rc-g" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<image href="assets/img/robocam-blank.webp" width="1600" height="1200"/>
 <g class="look">${EYES.map(([x, y]) => { const d = `M${-W} ${-H - W * TILT}L${W} ${-H + W * TILT}V${H + W * TILT}L${-W} ${H - W * TILT}Z`; return `<g transform="translate(${x} ${y})"><g class="lid"><path d="${d}" fill="#c9d6ff" opacity=".75" filter="url(#rc-g)"/><path d="${d}" fill="#fff"/></g></g>`; }).join('')}</g></svg>`;
 
 const penOf = box => box.querySelector('.live');

@@ -2,7 +2,7 @@ import { SHOWN } from './projects.js';
 import { EMAIL, GITHUB, LINKEDIN } from './about.js';
 import { TEXT, firstLang, keepLang } from './lang.js';
 import { diagram } from './diagrams.js';
-import { sentence, playSentence } from './home.js';
+import { sentence, playSentence } from './words.js';
 import { wireWindow } from './window.js';
 import { wireSketches } from './sketch.js';
 import SIZES from './sizes.js';
@@ -57,9 +57,9 @@ const media = (cut, real, alt, name = '', live, bleed) =>
 const projectMedia = id => { const p = PROJECTS[id]; return media(p.cut, p.second || p.cover, p.title, id, p.live, p.bleed); };
 /* Said beside the title of a project that is still being made (`ongoing`). It is not a tag: nothing filters by it. */
 const ongoing = p => p.ongoing ? ` <small class="ongoing">${UI.ongoing}</small>` : '';
-const card = (id, now, size = '') => {
+const card = (id, now) => {
   const p = PROJECTS[id];
-  return `<a class="card ${size}" href="#${id}">${projectMedia(id)}
+  return `<a class="card" href="#${id}">${projectMedia(id)}
     <div class="cap"><i class="slot"></i><h3>${p.title}${ongoing(p)}</h3><p>${p.line}</p><div class="tags">${p.tags.map(t => `<span${t === now ? ' class="on"' : ''}>${TAGS[t].name}</span>`).join('')}</div></div></a>`;
 };
 const facts = (list, more = '') => `<dl class="facts">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}${more}</dl>`;
@@ -75,15 +75,11 @@ const archived = Object.keys(PROJECTS).filter(id => !SHOWN.includes(id)), all = 
 const FILTERS = [{ id: 'projects', list: SHOWN }, ...Object.entries(TAGS).map(([id, { lead, list }]) =>
   ({ id, tag: id, list: list || SHOWN.filter(p => PROJECTS[p].tags.includes(id)).sort((a, b) => (b === lead) - (a === lead)) })).filter(f => f.list.length)];
 const contact = resume => `<div class="links"><dt>${UI.contact}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${LINKEDIN}">LinkedIn</a>${resume ? `<br><a href="#about">${UI.resume}</a>` : ''}</dd></div>`;
-/* How large each work stands: the first over the whole width, the next two half of it, the rest three in a row.
-   The number of large ones is chosen so that the last row is always full. */
-const sizes = n => n % 3 === 1 ? ['wide'] : n % 3 === 2 ? ['half', 'half'] : ['wide', 'half', 'half'];
 /* The buttons: the main ones, and the tag a link led to when it is not one of them */
-const projectsView = f => [`<p class="who">${HOME.who}</p><p class="lede">${HOME.statement}</p><p class="making">${UI.ongoingNote}</p>${facts([], contact(true))}`,
-  `<header class="hello">${sentence(lang)}<p class="sub">${HOME.hire}</p></header>
-  <nav class="filters bar" aria-label="${UI.filterProjects}">${FILTERS.filter(g => !g.tag || TAGS[g.tag].main || g === f).map(g =>
+const projectsView = f => [`<p class="who">${HOME.who}</p><p class="lede">${HOME.statement}</p><p class="lede hire">${HOME.hire}</p><p class="making">${UI.ongoingNote}</p>${facts([], contact(true))}`,
+  `<nav class="filters bar" aria-label="${UI.filterProjects}">${FILTERS.filter(g => !g.tag || TAGS[g.tag].main || g === f).map(g =>
     `<a href="#${g.id}"${g === f ? ' aria-current="true"' : ''}>${g.tag ? TAGS[g.tag].name : KINDS[0][1]}<small>${g.list.length}</small></a>`).join('')}</nav>
-  <div class="grid works">${f.list.map((id, i) => card(id, f.tag, sizes(f.list.length)[i])).join('')}</div>${foot()}`];
+  <div class="grid two works">${f.list.map(id => card(id, f.tag)).join('')}</div>${foot()}`];
 
 /* Archive: projects and smaller works in one list, by year. Works without a certain year come last. */
 const listAll = () => [...all.map(id => ({ id, href: id, ...PROJECTS[id], ...PROJECT_ROWS[id] })), ...Object.entries(WORKS).map(([id, w]) => ({ id, href: `archive/${id}`, ...w }))]
@@ -155,31 +151,17 @@ const seen = new IntersectionObserver(list => {
 
 /* The one orange dot. It rests beside the current menu item and visits whatever is hovered. */
 const spot = $('#spot'), ball = spot.firstElementChild;
-let target, timer, talk;
+let target, timer;
 /* A menu word steps aside only for the dot itself, whatever brought it there */
 const menu = [...document.querySelectorAll('[data-nav]')], lead = slot => menu.forEach(a => a.classList.toggle('led', a.contains(slot)));
 const go = (slot, instant) => {
   target = slot; lead(slot);
   const b = slot.getBoundingClientRect();
   spot.classList.toggle('now', !!instant);
-  ball.style.setProperty('--d', slot.closest('.stop') ? `${slot.parentElement.offsetWidth}px` : '');
   spot.style.transform = `translateX(${b.left}px)`; ball.style.transform = `translateY(${b.top}px)`;
 };
-/* On the Projects page it is the full stop of the sentence, and goes to the menu when the sentence has scrolled away */
-const rest = () => { const s = $('.stop .slot', view), top = innerWidth < 768 ? 70 : 10, up = s && s.getBoundingClientRect().top > top; root.classList.toggle('home', !!up); return up ? s : $('[data-nav][aria-current] .slot'); };
-const place = () => {
-  if (!target?.isConnected || talk?.busy()) return;
-  if (target.closest('.stop,[data-nav]') && !target.closest('[data-nav]:hover') && $('.stop', view)) { const r = rest(); if (r !== target) return go(r); }
-  go(target, true);
-};
-const moveDot = (x, y) => { lead(null); spot.classList.add('now'); spot.style.transform = `translateX(${x}px)`; ball.style.transform = `translateY(${y}px)`; };
-/* The dot plays with the words of the sentence: by itself once a visit, then on hover or tap */
-let greeted;
-const greet = () => {
-  talk?.end(); talk = null;
-  const line = $('.line', view); if (!line || still.matches) return;
-  talk = playSentence(line, { moveDot, home: () => go(rest()) }); if (!greeted) { greeted = true; talk.intro(); }
-};
+const rest = () => $('[data-nav][aria-current] .slot');
+const place = () => target?.isConnected && go(target, true);
 const visit = el => {
   if (!matchMedia('(hover: hover)').matches) return;
   const slot = $('.slot', el);
@@ -188,7 +170,7 @@ const visit = el => {
 };
 document.querySelectorAll('[data-nav]').forEach(visit);
 const wire = () => {
-  seen.disconnect(); near.disconnect(); cue.disconnect(); line = []; begin.disconnect(); clearTimeout(timer); greet();
+  seen.disconnect(); near.disconnect(); cue.disconnect(); line = []; begin.disconnect(); clearTimeout(timer);
   view.querySelectorAll('figure video').forEach(v => seen.observe(v));
   for (const d of view.querySelectorAll('[data-draw]')) {
     begin.observe(d);
@@ -291,8 +273,8 @@ const loadTable = () => boardCode ||= import('./tabletop.js').catch(e => { conso
 const board = { load: loadTable, fire: async box => (await loadTable())?.fire(box), release: box => boardCode?.then(t => t?.release(box)) };
 const own = (file, wait) => { let m; const get = () => m ||= import(file).catch(e => { console.warn('still cover:', e); }); return { load: get, mount: async box => (await get())?.mount?.(box), fire: async (box, hover) => (await get())?.fire(box, hover), release: box => m?.then(x => x?.release(box)) }; };
 const MOVERS = { redraw, recoil: gun, table: board, stack: own('./stack-mark.js'), robocam: own('./robocam-cover.js') };
-/* The large covers move by themselves once, when they come into view, one after the other and never while the sentence plays */
-const LASTS = { table: 6400, stack: 1600, robocam: 3600, redraw: 3000, recoil: 1500 }, shown = new Set();
+/* These covers move by themselves once, when they come into view, one after the other */
+const LASTS = { table: 6400, stack: 1600, robocam: 3600 }, shown = new Set();
 let line = [], turnTimer;
 const cue = new IntersectionObserver(list => {
   for (const { target: c, isIntersecting: on } of list) { line = line.filter(x => x !== c); if (on) line.push(c); }
@@ -301,7 +283,7 @@ const cue = new IntersectionObserver(list => {
 const nextCue = () => {
   clearTimeout(turnTimer); turnTimer = 0;
   line = line.filter(c => c.isConnected && !shown.has(c.hash)); if (!line.length) return;
-  if (talk?.pending() || document.hidden) { turnTimer = setTimeout(nextCue, 300); return; }
+  if (document.hidden) { turnTimer = setTimeout(nextCue, 300); return; }
   const c = line.shift(), box = $('[data-live]', c), m = mover(c);
   shown.add(c.hash);
   if (!c.matches(':hover')) m.load().then(() => { if (!c.matches(':hover')) m.fire(box); });
@@ -316,7 +298,7 @@ const wireLive = c => {
   c.addEventListener('focus', () => { if (c.matches(':focus-visible')) on(); }); c.addEventListener('blur', off);
   near.observe(c);
   m.mount?.(box);
-  if (!still.matches && c.matches('.wide,.half')) cue.observe(c);
+  if (!still.matches && box.dataset.live in LASTS) cue.observe(c);
 };
 /* Archive list: the picture beside it follows the row under the pointer or in focus */
 const wireRows = () => {
@@ -383,8 +365,25 @@ document.fonts?.ready.then(() => place());
 
 /* ───────── Cover ───────── */
 let cover;
+/* The dot of the i leaves its place, plays with a word of the sentence, and flies back */
+let talk;
+const iDot = $('#i'), hop = $('#hop');
+const iPoint = () => { const b = $('#idot').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
+const hush = () => { talk?.end(); talk = null; hop.getAnimations().forEach(a => a.cancel()); iDot.classList.remove('away'); hop.style.display = ''; };
+const speak = first => {
+  hush();
+  const line = $('.line', page); if (!line || still.matches || route.at !== '') return;
+  let at = [0, 0];
+  const put = ([x, y]) => `translate(${x}px,${y}px)`;
+  talk = playSentence(line, {
+    spot: iPoint,
+    moveDot: (x, y) => { at = [x, y]; hop.getAnimations().forEach(a => a.cancel()); hop.style.setProperty('--d', `${$('#idot').offsetWidth}px`); hop.style.display = 'block'; hop.style.transform = put(at); iDot.classList.add('away'); },
+    home: () => { const back = hop.animate({ transform: [put(at), put(iPoint())] }, { duration: 340, easing: 'cubic-bezier(.35,.1,.25,1)', fill: 'forwards' }); back.onfinish = () => { back.cancel(); iDot.classList.remove('away'); hop.style.display = ''; }; },
+  });
+  if (first) talk.intro();
+};
 const openCover = async replay => {
-  cover ||= import('./cover.js').then(m => m.createCover());
+  cover ||= import('./cover.js').then(m => m.createCover({ rested: speak, moving: hush }));
   const c = await cover;
   if (route.at === '') replay ? c.play() : c.rest();
 };
@@ -512,7 +511,7 @@ const label = () => {
   $('#box').setAttribute('aria-label', UI.replay);
   $('#h1').setAttribute('aria-label', UI.hiLabel);
   const words = $('#h1 > span'), i = $('#i'); words.replaceChildren('H', i, UI.hi); i.removeAttribute('style');
-  $('#p').innerHTML = UI.cover; $('#go span').textContent = UI.go; $('#go').setAttribute('aria-label', UI.goLabel);
+  hush(); $('#p').innerHTML = `${sentence(lang)}<span class="belief">${UI.cover}</span>`; $('#go span').textContent = UI.go; $('#go').setAttribute('aria-label', UI.goLabel);
   for (const s of langButton.children) s.classList.toggle('on', s.lang.startsWith(lang));
   langButton.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
   langButton.lang = lang === 'zh' ? 'en' : 'zh-CN';
