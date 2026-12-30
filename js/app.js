@@ -36,9 +36,11 @@ const running = m => { const [w, h] = m.shape || SIZES[m.img]; return `<div clas
 const listing = m => `<pre tabindex="0" lang="en" aria-label="${m.alt}"><code>${m.code.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre>`;
 /* A few steps in a row, each with a title, a line of text and, if there is one, a drawing */
 const steps = m => `<ol class="steps${m.steps[0].img || m.steps[0].diagram ? ' drawn' : ''} of-${m.steps.length === 5 ? 5 : m.steps.length % 4 ? 3 : 4}" aria-label="${m.alt}">${m.steps.map(s => `<li>${s.img ? pic({ img: s.img }, '') : s.diagram ? diagram(s.diagram, lang) : ''}<b>${s.h}</b>${s.t ? `<span>${s.t}</span>` : ''}</li>`).join('')}</ol>`;
+/* Room kept for work that is still to come. Each place says what belongs there and that it is not done yet. */
+const slots = m => `<ul class="slots" aria-label="${m.alt}">${m.slots.map(s => `<li><small>${UI.slot[s.s]}</small><b>${s.h}</b><span>${s.t}</span></li>`).join('')}</ul>`;
 /* Pieces of code, each behind its title */
 const folds = m => `<div class="folds" role="group" aria-label="${m.alt}">${m.folds.map(c => `<details><summary><b>${c.h}</b><span>${c.t}</span></summary>${listing({ code: c.code, alt: c.h })}</details>`).join('')}</div>`;
-const show = (m, alt, controls) => m.folds ? folds(m) : m.steps ? steps(m) : m.run && controls ? running(m) : m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
+const show = (m, alt, controls) => m.folds ? folds(m) : m.slots ? slots(m) : m.steps ? steps(m) : m.run && controls ? running(m) : m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
 
 /* Browser tab icon: a project can bring its own, every other page uses the site's.
    The link is replaced, because some browsers ignore a changed href. */
