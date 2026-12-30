@@ -1,4 +1,4 @@
-/* The sentence on the home page. Its three words do what they say, and the orange dot, which is also the full stop, does it with them.
+/* The sentence at the top of the Projects page. Its three words do what they say, and the orange dot, which is also the full stop, does it with them.
      move     the dot hops from letter to letter, and each letter gives way under it
      glow     the dot is a lamp: letters near it light up and cool down slowly
      respond  the letters rise and lean towards the dot
@@ -23,7 +23,7 @@ export const sentence = lang => {
 export const playSentence = (el, { moveDot, home }) => {
   const words = [...el.querySelectorAll('.act')].map(w => ({ el: w, act: w.dataset.act, letters: [...w.querySelectorAll('b')].map(b => ({ el: b, y: 0, vy: 0, r: 0, vr: 0, s: 0, vs: 0, heat: 0 })) }));
   const dot = { x: 0, y: 0 };
-  let word = null, t = 0, auto = true, mouse = null, queue = [], raf = 0, last = 0, size = 0;
+  let opening = false, word = null, t = 0, auto = true, mouse = null, queue = [], raf = 0, last = 0, size = 0;
 
   /* Letter positions without their own movement */
   const measure = () => {
@@ -88,14 +88,15 @@ export const playSentence = (el, { moveDot, home }) => {
   };
 
   for (const w of words) {
-    w.el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(wait); queue = []; mouse = { x: e.clientX, y: e.clientY }; start(w, false); });
+    w.el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(wait); queue = []; opening = false; mouse = { x: e.clientX, y: e.clientY }; start(w, false); });
     w.el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY }; });
     w.el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && word === w) stop(); });
-    w.el.addEventListener('click', e => { if (e.pointerType === 'mouse') return; clearTimeout(wait); queue = []; start(w, true); });
+    w.el.addEventListener('click', e => { if (e.pointerType === 'mouse') return; clearTimeout(wait); queue = []; opening = false; start(w, true); });
   }
   return {
-    intro: () => { queue = words.slice(1); wait = setTimeout(() => { if (el.isConnected && !word) start(words[0], true); }, 700); },
+    intro: () => { queue = words.slice(1); opening = true; wait = setTimeout(() => { opening = false; if (el.isConnected && !word) start(words[0], true); }, 700); },
     busy: () => !!word,
+    pending: () => !!word || queue.length > 0 || opening,
     end: () => { clearTimeout(wait); cancelAnimationFrame(raf); raf = 0; word = null; queue = []; },
   };
 };
