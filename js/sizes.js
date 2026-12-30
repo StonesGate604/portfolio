@@ -179,7 +179,7 @@ export default {
  "shy-look-poster": [720, 720],
  "shy-hide-poster": [720, 720],
  "cover-stack": [1116, 1116],
- "cover-tabletop-os": [1166, 637],
+ "cover-tabletop-os": [1116, 1116],
  "cover-tabletop": [885, 576],
  "cover-trap": [907, 939],
  "cover-vase": [763, 1100],
