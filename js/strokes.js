@@ -51,7 +51,8 @@ const TABLE = {
 const compare = zh => { const [head, ...rows] = TABLE[zh ? 'zh' : 'en']; return `<table class="versus"><thead><tr>${head.map(h => h ? `<th scope="col">${h}</th>` : '<td></td>').join('')}</tr></thead><tbody>${rows.map(([h, ...c]) => `<tr><th scope="row">${h}</th>${c.map((t, i) => `<td data-of="${head[i + 1]}">${t}</td>`).join('')}</tr>`).join('')}</tbody></table>`; };
 
 const RINGS = [[44, 'Undo, and it comes back', 'How often undoing an AI stroke and asking again brought nearly the same stroke.', '撤销之后，它又回来了', '撤销 AI 的一笔再让它画，有多少次画出几乎一样的一笔。'], [13, 'One stroke moves it a little', 'How far changing the last stroke moved the prediction, if a completely different drawing is 100%.', '一笔只能带动一点点', '换掉最后一笔，预测会变多少。换成一幅完全不同的画算 100%。']];
-const rings = zh => `<div class="rings">${RINGS.map(([n, a, b, c, d]) => `<div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/><circle class="part-of" cx="50" cy="50" r="41" pathLength="100" stroke-dasharray="${n} ${100 - n}" transform="rotate(-90 50 50)"/><text x="50" y="51">${n}%</text></svg><div><h3>${zh ? c : a}</h3><p>${zh ? d : b}</p></div></div>`).join('')}</div>`;
+const arc = n => { const t = n * Math.PI / 50; return `M50 9A41 41 0 ${n > 50 ? 1 : 0} 1 ${(50 + 41 * Math.sin(t)).toFixed(2)} ${(50 - 41 * Math.cos(t)).toFixed(2)}`; };   // drawn, because a dash leaves a nick at the start
+const rings = zh => `<div class="rings">${RINGS.map(([n, a, b, c, d]) => `<div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/><path class="part-of" d="${arc(n)}"/><text x="50" y="51">${n}%</text></svg><div><h3>${zh ? c : a}</h3><p>${zh ? d : b}</p></div></div>`).join('')}</div>`;
 
 /* The proposal: shared history in the middle, everything else can be replaced */
 const PLAN = {
