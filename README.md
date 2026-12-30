@@ -26,6 +26,7 @@ python3 -m http.server 8000
 | F’all’s playable cabinet: buttons, loading, when it stops | `js/fall.js`; the 3D cabinet and the Unity game are in `assets/fall/` |
 | A “try it” button on a project page | `demo` in `js/projects.js`, with its own address and words in `js/zh.js` |
 | Stack Anyway’s two diagrams | `js/stack.js` |
+| co-Stroke: the drawing at the top, papers, tables and diagram | `js/strokes.js`; the recorded strokes are in `js/strokes-data.js`. The prototype that runs in the page is `assets/costroke/index.html`, a copy of `ui-prototype/index.html` in the co-Stroke repository |
 | A quote above the first clip | `opening` in `js/projects.js` |
 | Stages of the process in the list beside a page | `chapters`, as lists: the stage, then its parts |
 | A clear link to a longer story | `more` in `js/projects.js` |

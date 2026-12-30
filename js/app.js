@@ -28,7 +28,7 @@ const clip = (m, alt, controls) => {
 const drawn = (m, alt) => `<div class="draw${m.loop ? '' : ' again'}" data-draw="${m.draw}" ${m.loop ? 'role="img"' : 'role="button" tabindex="0"'} aria-label="${alt}"></div>`;
 /* The playable F'all cabinet, filled in by js/fall.js */
 /* A web prototype that runs in the page, see js/window.js */
-const windowed = a => `<div class="app" data-app="${a.url}"><div class="screen">${pic({ img: a.img }, a.alt)}<button type="button" class="start">${UI.app.start}</button></div>
+const windowed = a => `<div class="app" data-app="${a.url}"${a.title ? ` data-title="${a.title}"` : ''}><div class="screen">${pic({ img: a.img }, a.alt)}<button type="button" class="start">${UI.app.start}</button></div>
   <div class="bar"><span class="ctl" hidden><button type="button"></button><button type="button">${UI.app.close}</button></span><a href="${a.url}" target="_blank" rel="noopener">${UI.app.tab}</a></div><p class="note" role="status" hidden></p></div>`;
 /* A work in code that runs in the page, see js/sketch.js. Its picture holds the place until it runs, and stays if it cannot. */
 const running = m => { const [w, h] = m.shape || SIZES[m.img]; return `<div class="sketch" data-sketch="${m.run}"${m.ask ? ` data-ask="${m.ask}"` : ''}${m.least ? ` data-least="${m.least}"` : ''} data-title="${m.alt}" style="--r:${(w / h).toFixed(4)}"><div class="screen">${pic({ img: m.img }, m.alt)}<button type="button" class="start" hidden></button></div><p class="ctl"><button type="button" hidden>${UI.sketch.again}</button><span role="status"></span></p></div>`; };
@@ -112,7 +112,7 @@ const projectView = (id, f) => {
   return [`${backLink()}
     <h1>${p.title}${ongoing(p)}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
     ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(chapter).join('')}</nav>` : ''}`,
-  `<article${p.look ? ` class="${p.look}"` : ''}>${p.opening ? `<blockquote class="opening"><p>${p.opening.quote}</p><footer>${p.opening.by}</footer></blockquote>` : ''}<figure class="hero"><div class="media${p.opening ? '' : p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model ? '<div data-model></div>' : show(p.opening || { ...p.cover, fit: p.cover.fit || p.heroFit }, p.opening?.alt || p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+  `<article${p.look ? ` class="${p.look}"` : ''}>${p.opening ? `<blockquote class="opening"><p>${p.opening.quote}</p><footer>${p.opening.by}</footer></blockquote>` : ''}<figure class="hero"><div class="media${p.opening ? '' : p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model === 'strokes' ? '<div data-strokes></div>' : p.model ? '<div data-model></div>' : show(p.opening || { ...p.cover, fit: p.cover.fit || p.heroFit }, p.opening?.alt || p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     ${p.parts.map((s, i) => section(s, stages(p)[i])).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
@@ -194,6 +194,8 @@ const wire = () => {
   if ($('[data-tap-board]', view)) import('./trap.js').then(m => m.wireTrap(view));
   wireBoard();
   if ($('[data-falls]', view)) import('./waterfall3d.js').then(m => m.falls($('[data-falls]', view), lang));
+  if ($('[data-strokes]', view)) import('./strokes.js').then(m => m.wireStrokes($('[data-strokes]', view), lang));
+  view.querySelectorAll('.paper').forEach(visit);
   if ($('[data-move]', view)) import('./realinker-move.js').then(m => m.wireMoves(view));
   if ($('[data-table]', view)) import('./rehab-table.js').then(m => m.wireTable($('[data-table]', view)));
   if ($('[data-pins]', view)) import('./pins.js').then(m => m.wirePins($('[data-pins]', view)));
