@@ -5,7 +5,7 @@
             { img } or { video, img } ; fit:true shows a cut-out whole on grey ; pos sets the crop
    second   use this picture on hover instead of the cover
    look     the page has a layout of its own in css/site.css: 'vfc' = Reverse Slingshot, 'cs' = co-Stroke
-   live     on hover the cut-out itself moves, no picture: 'recoil' = js/recoil.js, 'redraw' = js/costroke.js
+   live     on hover the cut-out itself moves, no picture: 'recoil' = js/recoil.js, 'redraw' = js/costroke.js, 'table' = js/tabletop.js
    parts    { h, p:[...], figs:[...], layout:'side'|'two' }
    A figure is { img | video, cap, alt, fit } ; img names are files in assets/img without .webp */
 
@@ -29,7 +29,7 @@ export const PROJECTS = {
   'tabletop-os': {
     title: 'Tabletop OS', year: '2026', ongoing: true, tags: ['uiux', 'industrial', 'electronics', 'games'], icon: 'icon-tabletop',
     line: 'A board game table that sees the pieces, lights the way, and moves them itself.',
-    cut: 'cover-tabletop-os', cover: { img: 'tabletop-g2' },
+    cut: 'cover-tabletop-os', live: 'table', cover: { img: 'tabletop-g2' },
     alt: 'A translucent table with a blue and a red piece, a yellow chest and two white walls, wiring visible at the sides',
     role: 'Solo: concept, interaction, hardware, software', context: 'Master’s thesis, NYU ITP', status: 'Working prototype, in progress',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/Tabletop-OS']],

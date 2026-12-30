@@ -277,11 +277,16 @@ const near = new IntersectionObserver(list => {
 }, { rootMargin: '400px' });
 const loadRecoil = () => recoil ||= import('./recoil.js').then(m => m.createRecoil()).catch(e => { console.warn('still cover:', e); });
 const gun = { load: loadRecoil, fire: async box => (await loadRecoil())?.fire(box), release: () => recoil?.then(r => r?.release()) };
-const mover = c => $('[data-live]', c).dataset.live === 'redraw' ? redraw : gun;
+/* The piece on Tabletop OS's cover moves by itself */
+let boardCode;
+const loadTable = () => boardCode ||= import('./tabletop.js').catch(e => { console.warn('still cover:', e); });
+const board = { load: loadTable, fire: async box => (await loadTable())?.fire(box), release: box => boardCode?.then(t => t?.release(box)) };
+const MOVERS = { redraw, recoil: gun, table: board };
+const mover = c => MOVERS[$('[data-live]', c).dataset.live];
 const wireLive = c => {
   const box = $('[data-live]', c), m = mover(c); let over = false;
   const on = async () => { over = true; if (still.matches) return; await m.load(); if (over && box.isConnected) m.fire(box); };
-  const off = () => { over = false; m.release(); };
+  const off = () => { over = false; m.release(box); };
   c.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') on(); }); c.addEventListener('pointerleave', off);
   c.addEventListener('focus', () => { if (c.matches(':focus-visible')) on(); }); c.addEventListener('blur', off);
   near.observe(c);

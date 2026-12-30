@@ -31,6 +31,7 @@ python3 -m http.server 8000
 | A clear link to a longer story | `more` in `js/projects.js` |
 | A place kept for work still to come (dashed box) | `slots` in `js/projects.js`; replace it with a picture or `steps` when the work is done |
 | The VR Rehab Table’s small pin game and its charts | `js/pins.js`, `js/rehab.js` |
+| Tabletop OS’s cover on hover (speed, pauses, size of the piece, colours) | constants at the top of `js/tabletop.js` |
 | Recoil of Reverse Slingshot’s cover on hover (rate of fire, push, muzzle climb) | `EVERY`, `push` and `climb` in `js/recoil.js` |
 
 When you add a picture to `assets/img`, also add its width and height to `js/sizes.js`.
