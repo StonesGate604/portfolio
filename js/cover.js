@@ -112,13 +112,13 @@ const inside=new THREE.Group();boxG.add(inside);
 [[63.65,'#d0633e'],[56.28,'#d97941'],[40.16,'#e99d41'],[25.27,'#f3b15c']].forEach(([d,c],i)=>{const e=a-.2-i*.15,z=h-d*PX,m=paint(c);
   inside.add(quad([[-e,-a,z],[-e,a,z],[-e,a,h],[-e,-a,h]],m),quad([[a,e,z],[a,e,h],[-a,e,h],[-a,e,z]],m))});
 inside.add(quad([[-a,-a,-h+.3],[a,-a,-h+.3],[a,a,-h+.3],[-a,a,-h+.3]],paint('#d0633e')));
-/* logo, straight from the Figma paths, on the right face */
+/* logo on the right face: the Figma mark, its strokes 27% thinner (Kevin, 2026-12-30) */
 const logo=new THREE.Group();boxG.add(logo);
 logo.matrixAutoUpdate=false;logo.matrix.makeBasis(new THREE.Vector3(0,PX,0),new THREE.Vector3(0,0,-PX),new THREE.Vector3(1,0,0)).setPosition(a+.3,-a+6.88*PX,h-4.45*PX);
-const k=new THREE.Shape([[0,55.54],[0,0],[18.4,0],[18.4,27.02],[41.07,0],[55.12,11.79],[18.4,55.54]].map(p=>new THREE.Vector2(...p)));
+const k=new THREE.Shape([[0,55.54],[0,0],[13.4,0],[13.4,34.69],[42.5,0],[52.77,8.62],[13.4,55.54]].map(p=>new THREE.Vector2(...p)));
 logo.add(new THREE.Mesh(new THREE.ShapeGeometry(k),paint('#fff',THREE.DoubleSide)));
 const rings=(list,mat=0)=>{const g=new THREE.Group();list.forEach(([r,c],i)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,40),paint(c,THREE.DoubleSide));m.position.z=i*.25;g.add(m)});return g};
-const eye=rings([[9.45,'#e05b32'],[7.67,'#e87330'],[5.61,'#f69922'],[3.74,'#ffad49']]);eye.position.set(45.66,46.01,.2);logo.add(eye);
+const eye=rings([[9.45,'#e05b32'],[7.67,'#e87330'],[5.61,'#f69922'],[3.74,'#ffad49']]);eye.position.set(43.32,46.01,.2);logo.add(eye);
 /* lid: hinged on the back-left edge, plus its front lip */
 const hinge=new THREE.Group();hinge.position.set(-a,0,h);boxG.add(hinge);
 const lidTop=quad([[0,-a,0],[S,-a,0],[S,a,0],[0,a,0]],paint('#151515')),lidUnder=quad([[0,a,-.1],[S,a,-.1],[S,-a,-.1],[0,-a,-.1]],paint('#2b170f'));
