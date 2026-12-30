@@ -79,7 +79,7 @@ const homeView = () => [`<p class="who">${HOME.who}</p>${facts([], contact())}`,
   `<div class="hello">${sentence(lang)}<p class="sub">${HOME.statement}<br>${HOME.hire}</p>
   <dl class="facts row3">${HOME.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}<div class="links"><dt>${UI.seeWork}</dt>${['uiux', 'industrial', 'creative'].map(t => `<dd><a href="#${t}">${TAGS[t].name}</a></dd>`).join('')}</div></dl></div>${foot().replace(/<a href="mailto.*?<\/a>/, '')}`];
 
-const projectsView = f => [`<h1>${UI.projects}</h1><p class="lede">${HOME.who}</p>${facts([], contact())}`,
+const projectsView = f => [`<h1>${UI.projects}</h1><p class="lede">${HOME.who}</p><p class="making">${UI.ongoingNote}</p>${facts([], contact())}`,
   `<nav class="filters" aria-label="${UI.filterProjects}">${FILTERS.map(g =>
     `<a href="#${g.id}"${g === f ? ' aria-current="true"' : ''}>${g.tag ? TAGS[g.tag].name : KINDS[0][1]}<small>${g.list.length}</small></a>`).join('')}</nav>
   <div class="grid two">${f.list.map(id => card(id, f.tag)).join('')}</div>${foot()}`];

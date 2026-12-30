@@ -10,7 +10,7 @@ export const UI = {
   filterGallery: '筛选画廊', openPicture: name => `打开大图：${name}`, close: '关闭', previous: '上一张', next: '下一张',
   allProjects: '全部项目', undated: '年份未标', replay: '重看开场', contact: '联系方式', seeWork: '按方向看作品',
   filterProjects: '按标签筛选项目', filterArchive: '筛选作品', main: '主导航', back: '回到盒子',
-  year: '年份', role: '我的工作', team: '合作者', tags: '标签', context: '背景', status: '进度', ongoing: '进行中', links: '链接',
+  year: '年份', role: '我的工作', team: '合作者', tags: '标签', context: '背景', status: '进度', ongoing: '进行中', ongoingNote: '标着“进行中”的项目还在做，页面会继续更新。', links: '链接',
   nextProject: '下一个项目', nextWork: '下一件作品', tagged: name => `${name}${/[A-Z]$/.test(name) ? ' ' : ''}项目`,
   hello: '你好，我是王泽楷。', resume: '简历（PDF）', portrait: '王泽楷的照片，戴着黑色渔夫帽',
   hi: ' ! 我是王泽楷', hiLabel: 'Hi！我是王泽楷',
