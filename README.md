@@ -20,7 +20,7 @@ python3 -m http.server 8000
 | Home introduction, About page, email, résumés | `js/about.js` |
 | A work in code that runs in the page | its files in `play/`, and `run` in `js/archive.js`; start, stop and restart are in `js/sketch.js` |
 | Footer | `foot` in `js/app.js` |
-| Colours, type, layout | `css/site.css` |
+| Colours, type, layout | `css/site.css`; the Chinese type rules are the last block |
 | Cover animation (gravity, bounce, trail, timing) | constants at the top of `js/cover.js` |
 | Dot-to-page transition | `enter` and `leave` in `js/app.js` |
 | F’all’s playable cabinet: buttons, loading, when it stops | `js/fall.js`; the 3D cabinet and the Unity game are in `assets/fall/` |
@@ -44,4 +44,4 @@ When you add a picture to `assets/img`, also add its width and height to `js/siz
 
 ## Libraries
 
-[three.js](https://threejs.org) 0.170.0 and [cannon-es](https://github.com/pmndrs/cannon-es) 0.20.0, both MIT, and [p5.js](https://p5js.org) 1.11.11 with p5.sound, LGPL 2.1, in `vendor/`. Open Sans from Google Fonts.
+[three.js](https://threejs.org) 0.170.0 and [cannon-es](https://github.com/pmndrs/cannon-es) 0.20.0, both MIT, and [p5.js](https://p5js.org) 1.11.11 with p5.sound, LGPL 2.1, in `vendor/`. Open Sans from Google Fonts. Chinese text is set in Noto Sans SC (OFL, `assets/fonts/`), cut down to the characters the site uses by `tools/zh-font.py`; run it again after adding a lot of Chinese text.

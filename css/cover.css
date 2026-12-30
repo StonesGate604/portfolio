@@ -40,4 +40,4 @@
 .flood i{position:absolute;inset:0;clip-path:circle(0 at 50% 90%)}
 .flood i:nth-child(1){background:#e05b32}.flood i:nth-child(2){background:#e87330}
 .flood i:nth-child(3){background:#f69922}.flood i:nth-child(4){background:#ffad49}
-html:lang(zh) .page{letter-spacing:0;line-height:1.6}html:lang(zh) .txt h1{letter-spacing:0}
+html:lang(zh) .page{letter-spacing:0;line-height:1.75}html:lang(zh) .txt h1{letter-spacing:0}html:lang(zh) .txt p{margin-top:calc(8*var(--u))}

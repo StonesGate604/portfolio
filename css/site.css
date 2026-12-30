@@ -43,7 +43,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .hello{display:flex;flex-direction:column;min-height:calc(100vh - 46px - 98px)}
 .line{margin:auto 0 0;max-width:7.9em;font-size:clamp(56px,min(8.6vw,16vh),176px);line-height:1.08;letter-spacing:-.045em;text-wrap:wrap}
 .keep{white-space:nowrap}
-:lang(zh) .line{max-width:7.5em;font-size:clamp(56px,min(8.4vw,15vh),168px);line-height:1.22;letter-spacing:0}
+:lang(zh) .line{max-width:7.3em;font-size:clamp(56px,min(8.4vw,15vh),168px);line-height:1.22;letter-spacing:0}
 :lang(zh) .line b{letter-spacing:0}
 :lang(zh) .stop{margin-left:.12em}
 .act{position:relative;display:inline-block;white-space:nowrap;cursor:default;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -558,20 +558,59 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
 @media(max-width:767px){.scales{grid-template-columns:minmax(0,1fr)}.pins li{width:44px;height:44px}.pins button{padding-inline:12px}}
 @media(max-width:1100px){.scales{grid-template-columns:minmax(0,1fr)}.pins{grid-template-columns:minmax(0,1fr) auto;gap:24px 20px;padding:20px}.pins .range{grid-column:1/-1}}
 .hero img[src*="rehab-system"]{mix-blend-mode:multiply;background:none;padding:clamp(12px,1.6vw,28px)}
-/* Chinese: characters fill their whole square, so they need more room between lines than Latin letters and no tightening between characters.
-   Quotes, dashes and dots come from the Chinese font; in Open Sans they are too narrow beside Chinese characters. */
-@font-face{font-family:"Zh marks";src:local("PingFangSC-Regular"),local("PingFang SC"),local("Microsoft YaHei"),local("MicrosoftYaHei"),local("Noto Sans SC"),local("Noto Sans CJK SC");unicode-range:U+B7,U+2014,U+2018-201D,U+2026}
-@font-face{font-family:"Zh marks";font-weight:600 700;src:local("PingFangSC-Semibold"),local("Microsoft YaHei Bold"),local("MicrosoftYaHei-Bold"),local("Noto Sans SC Bold"),local("Noto Sans CJK SC Bold");unicode-range:U+B7,U+2014,U+2018-201D,U+2026}
-html:lang(zh) body{font-family:"Zh marks","Open Sans","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.8;line-break:strict}
-html:lang(zh) :is(h1,h2,h3,.filters,.next strong,.row strong,.cv h3){letter-spacing:0}
-html:lang(zh) :is(.info h1,.next strong){line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
-html:lang(zh) .cv h3{line-height:1.6}
+/* Chinese. Characters fill their whole square, so they need larger sizes, more room between lines and no tightening between characters.
+   The font is Noto Sans SC, brought along by the site (css/zh-font.css), so every computer shows the same; Latin letters and numbers stay in Open Sans.
+   Line heights: title 1.4, text 1.8, small print 1.65. Sizes: text 17, lead 18-20, side column 16, small print 15, labels 14.5 */
+html:lang(zh){--t-text:17px;--t-lead:clamp(18px,1.25vw,20px);--t-side:16px;--t-small:15px;--t-label:14.5px}
+html:lang(zh) :is(body,.lang){font-family:"Noto Sans SC Site","Open Sans","PingFang SC","Microsoft YaHei",sans-serif}
+html:lang(zh) body{font-size:var(--t-text);line-height:1.8;line-break:strict;text-spacing-trim:trim-start}
+html:lang(zh) :is(h1,h2,h3,.filters,.next strong,.row strong){letter-spacing:0}
+html:lang(zh) :is(p,figcaption,dd){text-wrap:pretty}
+/* Left column */
+@media(min-width:768px){
+  html:lang(zh) .top nav{font-size:19px;line-height:1.4}html:lang(zh) .top nav a{padding:3px 0}html:lang(zh) .top nav .slot{top:calc(3px + .7em)}
+  html:lang(zh) .info h1{font-size:clamp(26px,1.9vw,34px)}
+}
+html:lang(zh) :is(.info h1,.next strong){line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
+html:lang(zh) :is(.lede,.who){font-size:var(--t-side);line-height:1.75}html:lang(zh) .lede{margin-top:14px}
+html:lang(zh) .facts{gap:12px;margin-top:22px;font-size:15.5px;line-height:1.55}
+html:lang(zh) .facts dt{margin-bottom:1px;font-size:var(--t-label);line-height:1.5}
+/* The labels are two to four characters. Where the column is wide enough they stand beside their text */
+@media(max-width:767px),(min-width:1800px){
+  html:lang(zh) .info .facts>div:not(:has([href^=mailto])){display:grid;grid-template-columns:4.3em minmax(0,1fr);gap:0 10px;align-items:baseline}
+  html:lang(zh) .info .facts>div:not(:has([href^=mailto]))>dd{grid-column:2}html:lang(zh) .info .facts .tags{margin-top:0;gap:5px}
+}
+@media(min-width:768px) and (max-height:850px){html:lang(zh) .info .facts{gap:8px;margin-top:16px}html:lang(zh) .info .facts dt{margin:0}}
+html:lang(zh) .contact{font-size:15.5px}html:lang(zh) .info [href^=mailto]{font-size:min(15.5px,1.12vw + .4px)}@media(max-width:767px){html:lang(zh) .info [href^=mailto]{font-size:inherit}}
+html:lang(zh) .tags{font-size:14px;line-height:1.45}
+html:lang(zh) .chapters button{font-size:var(--t-side);line-height:1.5}
+/* Home. In a sentence this large a comma takes half a square, a whole one leaves a hole */
+html:lang(zh) .line{font-feature-settings:"halt"}html:lang(zh) .line .keep{margin-right:.14em}
+html:lang(zh) .sub{text-wrap:balance;font-size:clamp(19px,1.5vw,25px);line-height:1.75}
+html:lang(zh) .row3{font-size:var(--t-side);line-height:1.65}
 @media(min-width:768px){html:lang(zh) .hello{min-height:calc(100vh - 46px - 102px)}}
-html:lang(zh) :is(.part h2,.viewer h2,.cap h3,.cv h2){line-height:1.4}
-html:lang(zh) :is(.lede,.who,.sub,.viewer figcaption){line-height:1.75}
-html:lang(zh) .facts{line-height:1.5;gap:9px;margin-top:18px}
-html:lang(zh) :is(figcaption,.demo small,.diagram,.loop p,.time>span,.row,.cap){line-height:1.6}
-html:lang(zh) :is(.part p,.lede,.viewer figcaption p){text-wrap:pretty}
-html:lang(zh) .vfc .say h2{word-break:keep-all;overflow-wrap:break-word;line-height:1.3;font-size:clamp(24px,2.1vw,36px)}
-html:lang(zh) .say p+p{margin-top:1em}@media(min-width:768px){html:lang(zh) .vfc .say p+p{margin-top:0}}
-html:lang(zh) .vfc .say p{line-height:1.8}html:lang(zh) .vfc .say p:first-of-type{line-height:1.65;letter-spacing:0;font-size:clamp(16.5px,1.15vw,19px)}
+/* Lists of works */
+html:lang(zh) .cap{padding-top:14px;line-height:1.65}
+html:lang(zh) .cap h3{line-height:1.45}html:lang(zh) .cap .slot{top:28px}
+html:lang(zh) .cap p{margin-top:4px;font-size:var(--t-side)}
+html:lang(zh) .row{line-height:1.6}
+/* Text on a page: a title stands clear of its text, and closer to it than to the picture above */
+html:lang(zh) .part h2{margin-bottom:.65em;font-size:clamp(23px,1.85vw,30px);line-height:1.4}
+html:lang(zh) .part p{max-width:38em}html:lang(zh) .part p+p{margin-top:1em}
+html:lang(zh) .part:not(.vfc *){row-gap:28px}
+html:lang(zh) :is(figcaption,.demo small,.time>span){font-size:var(--t-small);line-height:1.65}
+html:lang(zh) :is(.diagram,.loop p){line-height:1.65}
+html:lang(zh) .viewer h2,html:lang(zh) .cv h2{line-height:1.4}
+html:lang(zh) .viewer figcaption{font-size:var(--t-side);line-height:1.75}
+html:lang(zh) .cv h3{line-height:1.6}
+html:lang(zh) .vfc .say h2{margin:0;font-size:clamp(24px,2.1vw,36px);line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
+html:lang(zh) .vfc .say p{max-width:none;margin:0;font-size:16.5px;line-height:1.8}
+html:lang(zh) .vfc .say p:first-of-type{font-size:var(--t-lead);line-height:1.75}
+html:lang(zh) .vfc figcaption{font-size:var(--t-small)}
+html:lang(zh) .vfc .sling{font-size:15px;line-height:1.65}
+@media(max-width:767px){
+  html:lang(zh) .facts,html:lang(zh) .contact{font-size:16px}
+  html:lang(zh) .vfc .say h2{margin-bottom:var(--s1)}html:lang(zh) .vfc .say p+p{margin-top:1em}
+}
+/* In a narrow window beside the menu the title column is too thin for whole phrases */
+@media(min-width:768px) and (max-width:1199px){html:lang(zh) .vfc .say h2{word-break:normal}}

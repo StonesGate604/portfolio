@@ -10,7 +10,7 @@ let THREE,CANNON;
 try{[THREE,CANNON]=await Promise.all([
   import('../vendor/three.module.min.js'),
   import('../vendor/cannon-es.js'),
-  Promise.race([document.fonts.load('600 20px "Open Sans"').then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,1500))])])}
+  Promise.race([Promise.all([document.fonts.load('600 20px "Open Sans"'),document.documentElement.lang.startsWith('zh')&&document.fonts.load('600 20px "Noto Sans SC Site"',$('h1').textContent)]).then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,1500))])])}
 catch(e){still(e);return idle}
 
 /* ───────── What to tune ───────── */
