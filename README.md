@@ -28,6 +28,7 @@ python3 -m http.server 8000
 | Stack Anyway’s two diagrams | `js/stack.js` |
 | co-Stroke: the drawing at the top, papers, tables and diagram | `js/strokes.js`; the recorded strokes are in `js/strokes-data.js`. The prototype that runs in the page is `assets/costroke/index.html`, a copy of `ui-prototype/index.html` in the co-Stroke repository |
 | Stages of the process in the list beside a page | `chapters`, as lists: the stage, then its parts |
+| A case study page (Stack Anyway): title and facts on top, list of parts always beside it | `look: 'vfc wk case'`; `chapters` names the parts, `sub: true` makes a part belong to the one before it, `label`, `quote`, `decide` and `notes` are figures |
 | A clear link to a longer story | `more` in `js/projects.js` |
 | A place kept for work still to come (dashed box) | `slots` in `js/projects.js`; replace it with a picture or `steps` when the work is done |
 | The VR Rehab Table’s small pin game and its charts | `js/pins.js`, `js/rehab.js` |

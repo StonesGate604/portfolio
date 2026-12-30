@@ -10,7 +10,7 @@ const EN = {
   filterGallery: 'Filter the gallery', openPicture: name => `Open ${name}`, close: 'Close', previous: 'Previous', next: 'Next',
   allProjects: 'All projects', undated: 'Undated', replay: 'Replay the intro', contact: 'Contact', seeWork: 'See my work in',
   filterProjects: 'Filter projects by tag', filterArchive: 'Filter the archive', main: 'Main', back: 'Back to the box',
-  year: 'Year', role: 'My role', team: 'With', tags: 'Tags', context: 'Context', status: 'Status', ongoing: 'In progress', ongoingNote: 'Projects marked “In progress” are still being made. I keep updating their pages.', links: 'Links',
+  year: 'Year', role: 'My role', team: 'With', tags: 'Tags', context: 'Context', status: 'Status', when: 'Timeline', tools: 'Tools', ongoing: 'In progress', ongoingNote: 'Projects marked “In progress” are still being made. I keep updating their pages.', links: 'Links',
   nextProject: 'Next project', nextWork: 'Next in the archive', tagged: name => `${name} projects`,
   hello: 'Hello, I am Zekai Wang.', resume: 'Résumé (PDF)', portrait: 'Portrait of Zekai Wang in a black bucket hat',
   hi: ' ! I’m Zekai Wang', hiLabel: 'Hi! I’m Zekai Wang',
@@ -58,7 +58,7 @@ const over = (en, zh) => {
   if (typeof en === 'string') return zh ?? word(en);
   if (Array.isArray(en)) return en.map((e, i) => over(e, zh?.[i]));
   if (en && typeof en === 'object') return Object.fromEntries(Object.entries(en).map(([k, v]) =>
-    [k, k === 'figs' ? v.map((f, i) => ({ ...f, cap: zh?.figs?.[i]?.[0] ?? f.cap, alt: zh?.figs?.[i]?.[1] ?? f.alt, ...(zh?.figs?.[i]?.[2] && { img: zh.figs[i][2] }), ...(zh?.figs?.[i]?.[4] && { video: zh.figs[i][4] }), ...(f.more && zh?.more && { more: { ...f.more, h: zh.more[0], t: zh.more[1] } }), ...Object.fromEntries(['steps', 'folds', 'slots'].filter(k => f[k]).map(k => [k, f[k].map((s, j) => ({ ...s, h: zh?.figs?.[i]?.[3]?.[j]?.[0] ?? s.h, t: zh?.figs?.[i]?.[3]?.[j]?.[1] ?? s.t }))])) })) : over(v, zh?.[k])]));
+    [k, k === 'figs' ? v.map((f, i) => ({ ...f, ...(f.label && { label: word(f.label) }), cap: zh?.figs?.[i]?.[0] ?? f.cap, alt: zh?.figs?.[i]?.[1] ?? f.alt, ...(zh?.figs?.[i]?.[2] && { img: zh.figs[i][2] }), ...(zh?.figs?.[i]?.[4] && { video: zh.figs[i][4] }), ...(f.more && zh?.more && { more: { ...f.more, h: zh.more[0], t: zh.more[1] } }), ...Object.fromEntries(['steps', 'folds', 'slots', 'quote', 'decide', 'notes'].filter(k => f[k]).map(k => [k, f[k].map((s, j) => ({ ...s, h: zh?.figs?.[i]?.[3]?.[j]?.[0] ?? s.h, t: zh?.figs?.[i]?.[3]?.[j]?.[1] ?? s.t }))])) })) : over(v, zh?.[k])]));
   return en;
 };
 const works = Object.fromEntries(Object.entries(ZH.WORKS).map(([id, w]) => [id, { ...w, facts: w.facts?.map(text => [undefined, text]) }]));

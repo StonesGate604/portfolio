@@ -42,7 +42,10 @@ const slots = m => `<ul class="slots" aria-label="${m.alt}">${m.slots.map(s => `
 const more = m => `<a class="more" href="${m.more.url}"><b>${m.more.h}</b><span>${m.more.t}</span></a>`;
 /* Pieces of code, each behind its title */
 const folds = m => `<div class="folds" role="group" aria-label="${m.alt}">${m.folds.map(c => `<details><summary><b>${c.h}</b><span>${c.t}</span></summary>${listing({ code: c.code, alt: c.h })}</details>`).join('')}</div>`;
-const show = (m, alt, controls) => m.folds ? folds(m) : m.slots ? slots(m) : m.more ? more(m) : m.steps ? steps(m) : m.run && controls ? running(m) : m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
+/* Words that take the place of a picture: something a person said, a decision beside its cost, a few notes */
+const said = m => `<blockquote><p>${m.quote[0].h}</p><footer>${m.quote[0].t}</footer></blockquote>`;
+const pairs = (list, name, alt) => `<dl class="${name}" aria-label="${alt}">${list.map(s => `<div><dt>${s.h}</dt><dd>${s.t}</dd></div>`).join('')}</dl>`;
+const show = (m, alt, controls) => m.quote ? said(m) : m.decide ? pairs(m.decide, 'decide', alt) : m.notes ? pairs(m.notes, 'notes-row', alt) : m.folds ? folds(m) : m.slots ? slots(m) : m.more ? more(m) : m.steps ? steps(m) : m.run && controls ? running(m) : m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
 
 /* Browser tab icon: a project can bring its own, every other page uses the site's.
    The link is replaced, because some browsers ignore a changed href. */
@@ -98,22 +101,25 @@ const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTR
   `<div class="filters" role="group" aria-label="${UI.filterArchive}">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${name}<small>${rows.filter(r => !k || r.kinds.includes(k)).length}</small></button>`).join('')}</div>
   <div class="archive"><ol class="rows">${rowsHTML()}</ol><div class="peek" aria-hidden="true"><img alt=""></div></div>${foot()}`];
 
-const figure = f => `<figure${f.wide || f.at ? ` class="${f.at || 'wide'}"` : ''}>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
+const figure = f => `<figure${f.wide || f.at ? ` class="${f.at || 'wide'}"` : ''}>${f.label ? `<p class="label">${f.label}</p>` : ''}${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
 /* One part of a long page: its title and words, then its pictures */
-const section = (s, stage) => `<section class="part ${s.layout || ''}"${stage ? ` data-stage="${stage}"` : ''}>${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`;
+const section = (s, stage, tag) => `<section class="part ${s.layout || ''}${s.sub ? ' sub' : ''}"${stage ? ` data-stage="${stage}"` : ''}>${tag ? `<p class="tag">${tag}</p>` : ''}${s.h ? `<div class="say"><h${s.sub ? 3 : 2}>${s.h}</h${s.sub ? 3 : 2}>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`;
 /* A name in the list beside a long page. A list of names is a stage of the process, then the parts in it; they show while that stage is being read. */
 const chapter = c => Array.isArray(c) ? `<div class="phase"><button type="button" class="phase-name">${c[0]}</button>${c.length > 1 ? `<div>${c.slice(1).map(t => `<button type="button" data-part>${t}</button>`).join('')}</div>` : ''}</div>` : `<button type="button" data-part>${c}</button>`;
 /* The stage each part opens, if it opens one */
 const stages = p => (p.chapters || []).flatMap(c => Array.isArray(c) ? [c[0], ...c.slice(2).map(() => '')] : ['']);
+const tryIt = p => p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : '';
 const projectView = (id, f) => {
-  const p = PROJECTS[id], list = f.list.includes(id) ? f.list : SHOWN.includes(id) ? SHOWN : archived;
+  const p = PROJECTS[id], made = p.look?.split(' ').includes('case'), list = f.list.includes(id) ? f.list : SHOWN.includes(id) ? SHOWN : archived;
   const next = list[(list.indexOf(id) + 1) % list.length];
-  const rows = [p.year && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], p.context && [UI.context, p.context], [UI.status, p.status]].filter(Boolean);
+  const rows = [p.year && !p.when && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], p.context && [UI.context, p.context], p.when && [UI.when, p.when], p.tools && [UI.tools, p.tools], [UI.status, p.status]].filter(Boolean);
+  const sheet = facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '');
+  let main = 0; const names = p.parts.map(s => made && !s.sub ? p.chapters[main++] : '');
   return [`${backLink()}
-    <h1>${p.title}${ongoing(p)}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
-    ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(chapter).join('')}</nav>` : ''}`,
-  `<article${p.look ? ` class="${p.look}"` : ''}><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model === 'strokes' ? '<div data-strokes></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
-    ${p.parts.map((s, i) => section(s, stages(p)[i])).join('')}
+    ${made ? `<p class="name">${p.title}</p>` : `<h1>${p.title}${ongoing(p)}</h1><p class="lede">${p.line}</p>${tryIt(p)}
+    ${sheet}`}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(chapter).join('')}</nav>` : ''}`,
+  `<article${p.look ? ` class="${p.look}"` : ''}>${made ? `<header class="open"><h1>${p.title}${ongoing(p)}</h1><div><p class="lede">${p.line}</p>${tryIt(p)}</div></header>` : ''}<figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model === 'strokes' ? '<div data-strokes></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+    ${made ? sheet : ''}${p.parts.map((s, i) => section(s, made ? '' : stages(p)[i], names[i])).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
 
@@ -202,7 +208,7 @@ const wire = () => {
   if ($('.sling .hold', view)) import('./firing.js').then(m => m.wireFiring(view));
   if ($('[data-ages]', view)) import('./ages.js').then(m => m.wireAges($('[data-ages]', view)));
   if ($('[data-survey]', view)) import('./survey.js').then(m => m.wireSurvey($('[data-survey]', view)));
-  wireWindow($('[data-app]', view), UI.app, info.querySelectorAll('[data-run]'));
+  wireWindow($('[data-app]', view), UI.app, document.querySelectorAll('#site [data-run]'));
   wireSketches(view, UI.sketch, lang);
   wireRows();
   wireWall();
@@ -239,7 +245,7 @@ let follow; const grown = new ResizeObserver(() => follow?.());
 const wireChapters = () => {
   follow = null; grown.disconnect();
   const list = $('.chapters', info), keys = list ? [...list.querySelectorAll('[data-part], .phase-name:only-child')] : [], leads = list ? [...list.querySelectorAll('.phase-name')] : [];
-  const parts = [...view.querySelectorAll('.part')], hero = $('.hero', view); info.classList.remove('reading');
+  const parts = [...view.querySelectorAll('.part:not(.sub)')], hero = $('.hero', view); info.classList.remove('reading');
   if (!keys.length) return;
   const show = i => parts[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
   keys.forEach((b, i) => b.addEventListener('click', () => show(i)));
