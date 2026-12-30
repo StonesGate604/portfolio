@@ -55,7 +55,7 @@ export const PROJECTS = {
     heroCap: 'Intro animation. The logo and the characters come from the product.',
     role: 'Concept, UX, UI, front-end with AI assistance', context: 'Internship at Stack Anyway, Shanghai', status: 'Interactive concept prototype, in progress',
     demo: { url: 'https://stonesgate604.github.io/StackAnyway/en/', label: 'Try the prototype', note: 'New tab, best on a computer.', here: 'Runs on this page.' },
-    links: [['Code on GitHub', 'https://github.com/StonesGate604/StackAnyway']],
+    links: [['Process blog', 'https://quilted-value-83d.notion.site/Stack-Anyway-behind-the-screens-4460213a130b8159a0d9cd33d3f55b7b'], ['Code on GitHub', 'https://github.com/StonesGate604/StackAnyway']],
     look: 'vfc wk', chapters: ['In short', 'Four checks', 'Research', 'First version', 'Structure', 'System flow', 'Catching it', 'Correcting it', 'Keeping the reason', 'The workbench', 'The first screen', 'What is real', 'Testing', 'Next changes'],
     parts: [
       { h: 'In short', layout: 'plan', p: ['Stack Anyway is an AI workbench for making hardware. You ask for one change, and an AI team updates the structure, circuit, firmware and cost together. <strong>I designed how one person can see what changed, catch what the team missed, and correct it once.</strong>', 'This is the prototype itself. Type “Add a battery so it works without the computer”, and look for the problem before you read on.'], app: { url: 'https://stonesgate604.github.io/StackAnyway/en/#project/robocam-v2', img: 'stack-1-en', alt: 'Software workbench with an orange robot camera model and an AI chat panel' } },
