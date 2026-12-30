@@ -250,6 +250,8 @@ li:has(+li .first) .row{padding-bottom:22px}
 .chapters{display:none}
 @media(min-width:768px){.info.reading .facts{display:none}.info.reading .chapters{display:grid;margin-top:26px;border-left:1px solid rgb(0 0 0/.22);animation:vfc-in .35s}.chapters button{position:relative;padding:6px 0 6px 16px;border:0;background:none;color:var(--soft);font:inherit;font-size:15.5px;line-height:1.4;text-align:left;cursor:pointer}.chapters button:hover{color:#000}.chapters [aria-current]{color:#000;font-weight:600}.chapters [aria-current]::before{content:"";position:absolute;left:-2px;top:4px;bottom:4px;width:3px;background:var(--orange)}}
 @media(min-width:768px) and (max-height:800px){.info.reading .lede{display:none}.info.reading .chapters{margin-top:14px}.chapters button{padding-block:4px;font-size:15px}}
+/* A page with a “try it” button has less room for the list */
+@media(min-width:768px) and (max-height:980px){.info.reading:has(.demo) :is(.lede,.demo small){display:none}}@media(min-width:768px) and (max-height:780px){.info.reading .demo{display:none}}
 @keyframes vfc-in{from{opacity:0}}
 /* Tap & Trap (js/trap.js), on the same grid. The colours are the game's own. */
 .tap .part:first-child{padding-top:0;border:0}.tap .part:last-child{margin-bottom:0}.tap .field img{display:block;width:100%;height:auto;mix-blend-mode:multiply;background:none}.tap img[src*="trap-cad"]{mix-blend-mode:multiply;background:none;aspect-ratio:auto!important}
