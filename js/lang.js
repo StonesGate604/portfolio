@@ -52,13 +52,13 @@ const EN = {
   },
 };
 
-/* Lays the Chinese text over the English data. Order, addresses and pictures come from the English files, unless zh.js names its own (a picture is the third item of a caption, the words of `steps`, `folds` and `slots` are the fourth). */
+/* Lays the Chinese text over the English data. Order, addresses and pictures come from the English files, unless zh.js names its own (a picture is the third item of a caption, the words of `steps`, `folds` and `slots` are the fourth, a clip is the fifth; the words of `more` stand beside `figs`). */
 const word = s => typeof s === 'string' ? ZH.WORDS[s] ?? s : s;
 const over = (en, zh) => {
   if (typeof en === 'string') return zh ?? word(en);
   if (Array.isArray(en)) return en.map((e, i) => over(e, zh?.[i]));
   if (en && typeof en === 'object') return Object.fromEntries(Object.entries(en).map(([k, v]) =>
-    [k, k === 'figs' ? v.map((f, i) => ({ ...f, cap: zh?.figs?.[i]?.[0] ?? f.cap, alt: zh?.figs?.[i]?.[1] ?? f.alt, ...(zh?.figs?.[i]?.[2] && { img: zh.figs[i][2] }), ...Object.fromEntries(['steps', 'folds', 'slots'].filter(k => f[k]).map(k => [k, f[k].map((s, j) => ({ ...s, h: zh?.figs?.[i]?.[3]?.[j]?.[0] ?? s.h, t: zh?.figs?.[i]?.[3]?.[j]?.[1] ?? s.t }))])) })) : over(v, zh?.[k])]));
+    [k, k === 'figs' ? v.map((f, i) => ({ ...f, cap: zh?.figs?.[i]?.[0] ?? f.cap, alt: zh?.figs?.[i]?.[1] ?? f.alt, ...(zh?.figs?.[i]?.[2] && { img: zh.figs[i][2] }), ...(zh?.figs?.[i]?.[4] && { video: zh.figs[i][4] }), ...(f.more && zh?.more && { more: { ...f.more, h: zh.more[0], t: zh.more[1] } }), ...Object.fromEntries(['steps', 'folds', 'slots'].filter(k => f[k]).map(k => [k, f[k].map((s, j) => ({ ...s, h: zh?.figs?.[i]?.[3]?.[j]?.[0] ?? s.h, t: zh?.figs?.[i]?.[3]?.[j]?.[1] ?? s.t, ...(zh?.figs?.[i]?.[3]?.[j]?.[2] && { img: zh.figs[i][3][j][2] }) }))])) })) : over(v, zh?.[k])]));
   return en;
 };
 const works = Object.fromEntries(Object.entries(ZH.WORKS).map(([id, w]) => [id, { ...w, facts: w.facts?.map(text => [undefined, text]) }]));
