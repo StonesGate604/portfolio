@@ -38,9 +38,11 @@ const listing = m => `<pre tabindex="0" lang="en" aria-label="${m.alt}"><code>${
 const steps = m => `<ol class="steps${m.steps[0].img || m.steps[0].diagram ? ' drawn' : ''} of-${m.steps.length === 5 ? 5 : m.steps.length % 4 ? 3 : 4}" aria-label="${m.alt}">${m.steps.map(s => `<li>${s.img ? pic({ img: s.img }, '') : s.diagram ? diagram(s.diagram, lang) : ''}<b>${s.h}</b>${s.t ? `<span>${s.t}</span>` : ''}</li>`).join('')}</ol>`;
 /* Room kept for work that is still to come. Each place says what belongs there and that it is not done yet. */
 const slots = m => `<ul class="slots" aria-label="${m.alt}">${m.slots.map(s => `<li><small>${UI.slot[s.s]}</small><b>${s.h}</b><span>${s.t}</span></li>`).join('')}</ul>`;
+/* A clear way out to a longer story elsewhere */
+const more = m => `<a class="more" href="${m.more.url}"><b>${m.more.h}</b><span>${m.more.t}</span></a>`;
 /* Pieces of code, each behind its title */
 const folds = m => `<div class="folds" role="group" aria-label="${m.alt}">${m.folds.map(c => `<details><summary><b>${c.h}</b><span>${c.t}</span></summary>${listing({ code: c.code, alt: c.h })}</details>`).join('')}</div>`;
-const show = (m, alt, controls) => m.folds ? folds(m) : m.slots ? slots(m) : m.steps ? steps(m) : m.run && controls ? running(m) : m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
+const show = (m, alt, controls) => m.folds ? folds(m) : m.slots ? slots(m) : m.more ? more(m) : m.steps ? steps(m) : m.run && controls ? running(m) : m.diagram ? `<div class="diagram" role="group" aria-label="${alt}">${diagram(m.diagram, lang)}</div>` : m.code ? listing(m) : m.cabinet ? '<div data-cabinet></div>' : m.draw && controls ? drawn(m, alt) : m.video ? clip(m, alt, controls) : pic(m, alt);
 
 /* Browser tab icon: a project can bring its own, every other page uses the site's.
    The link is replaced, because some browsers ignore a changed href. */
@@ -98,16 +100,20 @@ const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTR
 
 const figure = f => `<figure${f.wide || f.at ? ` class="${f.at || 'wide'}"` : ''}>${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
 /* One part of a long page: its title and words, then its pictures */
-const section = s => `<section class="part ${s.layout || ''}">${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`;
+const section = (s, stage) => `<section class="part ${s.layout || ''}"${stage ? ` data-stage="${stage}"` : ''}>${s.h ? `<div class="say"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`;
+/* A name in the list beside a long page. A list of names is a stage of the process, then the parts in it; they show while that stage is being read. */
+const chapter = c => Array.isArray(c) ? `<div class="phase"><button type="button" class="phase-name">${c[0]}</button>${c.length > 1 ? `<div>${c.slice(1).map(t => `<button type="button" data-part>${t}</button>`).join('')}</div>` : ''}</div>` : `<button type="button" data-part>${c}</button>`;
+/* The stage each part opens, if it opens one */
+const stages = p => (p.chapters || []).flatMap(c => Array.isArray(c) ? [c[0], ...c.slice(2).map(() => '')] : ['']);
 const projectView = (id, f) => {
   const p = PROJECTS[id], list = f.list.includes(id) ? f.list : SHOWN.includes(id) ? SHOWN : archived;
   const next = list[(list.indexOf(id) + 1) % list.length];
   const rows = [p.year && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], p.context && [UI.context, p.context], [UI.status, p.status]].filter(Boolean);
   return [`${backLink()}
     <h1>${p.title}${ongoing(p)}</h1><p class="lede">${p.line}</p>${p.demo ? `<p class="demo"><a href="${p.demo.url}" target="_blank" rel="noopener" data-run>${p.demo.label}</a><small class="away">${p.demo.note}</small><small class="here">${p.demo.here}</small></p>` : ''}
-    ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(t => `<button type="button">${t}</button>`).join('')}</nav>` : ''}`,
-  `<article${p.look ? ` class="${p.look}"` : ''}><figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
-    ${p.parts.map(section).join('')}
+    ${facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(chapter).join('')}</nav>` : ''}`,
+  `<article${p.look ? ` class="${p.look}"` : ''}>${p.opening ? `<blockquote class="opening"><p>${p.opening.quote}</p><footer>${p.opening.by}</footer></blockquote>` : ''}<figure class="hero"><div class="media${p.opening ? '' : p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model ? '<div data-model></div>' : show(p.opening || { ...p.cover, fit: p.cover.fit || p.heroFit }, p.opening?.alt || p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+    ${p.parts.map((s, i) => section(s, stages(p)[i])).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
 
@@ -116,7 +122,7 @@ const workView = id => {
   const lines = [[UI.year, p.year || p.when], ...p.facts, p.course && [UI.context, p.course]].filter(Boolean);
   return [`${backLink()}<h1>${p.title}</h1><p class="lede">${p.text}</p>
     ${facts(lines, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '')}`,
-  p.parts ? `<article class="${p.look}">${p.parts.map(section).join('').replace('<figure', `<figure style="view-transition-name:p-${id}"`)}</article>
+  p.parts ? `<article class="${p.look}">${p.parts.map(s => section(s)).join('').replace('<figure', `<figure style="view-transition-name:p-${id}"`)}</article>
     <a class="next" href="#archive/${next}"><span>${UI.nextWork}</span><strong>${WORKS[next].title}</strong></a>${foot()}`
   : `<article class="${p.plan ? 'plan' : p.small ? 'work small' : 'work'}">${p.figs.map((f, i) => i ? figure(f) : figure(f).replace('<figure', `<figure style="view-transition-name:p-${id}"`)).join('')}</article>
     <a class="next" href="#archive/${next}"><span>${UI.nextWork}</span><strong>${WORKS[next].title}</strong></a>${foot()}`];
@@ -230,13 +236,17 @@ const wireModel = async () => {
 let follow; const grown = new ResizeObserver(() => follow?.());
 const wireChapters = () => {
   follow = null; grown.disconnect();
-  const keys = [...info.querySelectorAll('.chapters button')], parts = [...view.querySelectorAll('.part')], hero = $('.hero', view); info.classList.remove('reading');
+  const list = $('.chapters', info), keys = list ? [...list.querySelectorAll('[data-part], .phase-name:only-child')] : [], leads = list ? [...list.querySelectorAll('.phase-name')] : [];
+  const parts = [...view.querySelectorAll('.part')], hero = $('.hero', view); info.classList.remove('reading');
   if (!keys.length) return;
-  keys.forEach((b, i) => b.addEventListener('click', () => parts[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' })));
+  const show = i => parts[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+  keys.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  leads.filter(b => !keys.includes(b)).forEach(b => b.addEventListener('click', () => show(keys.indexOf($('[data-part]', b.parentElement)))));
   follow = () => {
     info.classList.toggle('reading', hero.getBoundingClientRect().bottom < innerHeight * .3);
     let at = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .45) at = i; });
     keys.forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    leads.forEach(b => b.parentElement.classList.toggle('on', b.parentElement.contains(keys[at])));
   };
   follow(); grown.observe(hero);   // the model at the top arrives a moment later and pushes the parts down
 };

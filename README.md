@@ -26,6 +26,9 @@ python3 -m http.server 8000
 | F’all’s playable cabinet: buttons, loading, when it stops | `js/fall.js`; the 3D cabinet and the Unity game are in `assets/fall/` |
 | A “try it” button on a project page | `demo` in `js/projects.js`, with its own address and words in `js/zh.js` |
 | Stack Anyway’s two diagrams | `js/stack.js` |
+| A quote above the first clip | `opening` in `js/projects.js` |
+| Stages of the process in the list beside a page | `chapters`, as lists: the stage, then its parts |
+| A clear link to a longer story | `more` in `js/projects.js` |
 | A place kept for work still to come (dashed box) | `slots` in `js/projects.js`; replace it with a picture or `steps` when the work is done |
 | The VR Rehab Table’s small pin game and its charts | `js/pins.js`, `js/rehab.js` |
 | Recoil of Reverse Slingshot’s cover on hover (rate of fire, push, muzzle climb) | `EVERY`, `push` and `climb` in `js/recoil.js` |

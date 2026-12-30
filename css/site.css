@@ -254,7 +254,13 @@ li:has(+li .first) .row{padding-bottom:22px}
 .boards.stack{max-width:none}.boards .dash{stroke:var(--orange);stroke-dasharray:5 4}.boards.stack .hot{fill:var(--orange-text);font-weight:600}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin:0;padding:0;list-style:none}.slots li{display:flex;flex-direction:column;padding:12px 16px 14px;border:1px dashed rgb(0 0 0/.45)}.slots small{margin-bottom:4px;color:var(--orange-text);font-size:14px;font-weight:600;line-height:1.4}.slots b{font-size:15.5px;font-weight:600;line-height:1.4}.slots span{margin-top:2px;font-size:14.5px;line-height:1.55;color:#4a4a4a}
 @media(max-width:767px){.slots{grid-template-columns:1fr;gap:12px}}
-@media(min-width:768px) and (max-height:980px){.chapters:has(button:nth-child(13)) button{padding-block:3px;font-size:15px;line-height:1.4!important}}@media(min-width:768px) and (max-height:780px){.chapters:has(button:nth-child(11)) button{padding-block:1px;line-height:1.4!important}}
+@media(min-width:768px) and (max-height:980px){.chapters:has(button:nth-child(13)) button{padding-block:3px;font-size:15px;line-height:1.4!important}}@media(min-width:768px) and (max-height:780px){.chapters:has(.phase) button{padding-block:1px;line-height:1.4!important}}
+/* Opening line above the first clip, stages in the list of parts, and the way out to a longer story */
+.opening{margin:0 0 clamp(24px,2.6vw,44px)}.opening p{margin:0;max-width:21em;font-size:clamp(28px,3.5vw,58px);font-weight:600;line-height:1.14;letter-spacing:-.025em;text-wrap:balance}.opening footer{margin-top:14px;font-size:14.5px;color:#4a4a4a}html:lang(zh) .opening p{line-height:1.3;letter-spacing:0}
+.chapters .phase{display:grid}.chapters .phase>div{display:none}.chapters .phase.on>div{display:grid;padding-bottom:4px}.chapters .phase.on>.phase-name{color:#000;font-weight:600}.chapters .phase>div button{padding-left:30px;font-size:14.5px}
+.steps img[src*="case-step"]{mix-blend-mode:normal!important}
+.more{display:block;padding:16px 56px 18px 20px;position:relative;border:1px solid #000;color:#000;text-decoration:none;transition:background .2s}.more b{display:block;font-size:17px;font-weight:600;line-height:1.4}.more span{display:block;margin-top:2px;font-size:14.5px;line-height:1.55;color:#4a4a4a}.more::after{content:"→";position:absolute;right:20px;top:50%;font-size:22px;line-height:1;transform:translateY(-50%);transition:translate .2s}.more:hover{background:#fff}.more:hover::after{translate:4px 0}
+@media(max-width:767px){.opening{margin:8px 0 24px}.part[data-stage]::before{content:attr(data-stage);margin-bottom:-26px;color:var(--orange-text);font-size:14px;font-weight:600}}
 /* A page with a “try it” button has less room for the list */
 @media(min-width:768px) and (max-height:980px){.info.reading:has(.demo) :is(.lede,.demo small){display:none}}@media(min-width:768px) and (max-height:780px){.info.reading .demo{display:none}}
 @keyframes vfc-in{from{opacity:0}}
