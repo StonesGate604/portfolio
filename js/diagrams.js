@@ -2,6 +2,7 @@
 import { trap } from './trap.js';
 import { realinker } from './realinker.js';
 import { stack } from './stack.js';
+import { strokes } from './strokes.js';
 import SIZES from './sizes.js';
 import { system } from './system.js';
 import { flow } from './flow.js';
@@ -78,6 +79,7 @@ export const diagram = (name, lang) => {
   if (name.startsWith('stack-')) return stack(name.slice(6), lang);
   if (name === 'robocam-boards') return boards(lang);
   if (name === 'vase-idea') return vase(lang);
+  if (name.startsWith('strokes-')) return strokes(name.slice(8), lang);
   if (name.startsWith('trap-')) return trap(name.slice(5), lang);
   const t = T[lang] || T.en;
   return {

@@ -25,7 +25,7 @@ const build = (box, words) => {
     if (frame) return frame.focus({ preventScroll: true });
     say(''); start.disabled = true; start.textContent = words.loading;
     frame = document.createElement('iframe');
-    frame.title = words.title; frame.allow = 'fullscreen';
+    frame.title = box.dataset.title || words.title; frame.allow = 'fullscreen';
     frame.addEventListener('load', () => {
       if (!frame) return;
       clearTimeout(late); box.classList.add('on'); start.hidden = true; keys.hidden = false; frame.focus({ preventScroll: true });
