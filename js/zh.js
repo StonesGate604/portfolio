@@ -109,7 +109,7 @@ export const ABOUT = {
       ['2024.03', '展览设计助理', '西交利物浦大学，广州', '参与学校在中国（广州）国际家具博览会展台的策划、设计和搭建。'],
     ]],
     ['教育', [
-      ['2025 至 2027（预计）', 'Interactive Telecommunications Program（ITP）硕士', '纽约大学'],
+      ['2025 至 2027（预计）', 'Interactive Telecommunications Program（ITP）硕士', '纽约大学', '学位为 Master of Professional Studies（MPS）。'],
       ['2020 至 2024', '工业设计工学学士', '西交利物浦大学', '利物浦大学二等一荣誉学位。'],
     ]],
     ['展览与奖项', [

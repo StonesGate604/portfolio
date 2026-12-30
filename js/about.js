@@ -34,7 +34,7 @@ export const ABOUT = {
       ['Mar 2024', 'Exhibition design assistant', 'Xi’an Jiaotong-Liverpool University, Guangzhou', 'Helped plan, design and set up the university’s stand at the China International Furniture Fair.'],
     ]],
     ['Education', [
-      ['2025 to 2027 (expected)', 'Master’s, Interactive Telecommunications Program (ITP)', 'New York University'],
+      ['2025 to 2027 (expected)', 'MPS, Interactive Telecommunications Program (ITP)', 'New York University', 'Master of Professional Studies.'],
       ['2020 to 2024', 'BEng Industrial Design', 'Xi’an Jiaotong-Liverpool University', 'University of Liverpool degree, upper second-class honours.'],
     ]],
     ['Exhibitions and awards', [
