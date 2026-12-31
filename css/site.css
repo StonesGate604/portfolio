@@ -436,8 +436,10 @@ figure img,figure video{width:100%;height:auto;background:var(--panel)}
 .app:fullscreen{background:var(--paper)}
 .app:fullscreen .screen{flex:1;aspect-ratio:auto;max-height:none}
 .app:fullscreen .bar{padding:10px 20px}
-@media(hover:none),(max-width:900px){.app:not(.on) .start,.demo .here{display:none}}
-@media(hover:hover) and (min-width:901px){.demo .away{display:none}}
+/* Where the prototype cannot be used, its recording covers the still picture */
+.app video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+@media(hover:none),(max-width:900px){.app:not(.on) .start,:is(.demo,.part) .here{display:none}.app:not(.on) video{display:block}}
+@media(hover:hover) and (min-width:901px){:is(.demo,.part) .away{display:none}}
 
 /* The playable cabinet */
 [data-cabinet]{min-height:200px}

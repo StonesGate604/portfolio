@@ -19,8 +19,8 @@ const clip = (m, alt, controls) => {
 };
 /* A drawing that draws itself when it comes into view; a click draws it again */
 const drawn = (m, alt) => `<div class="draw${m.loop ? '' : ' again'}" data-draw="${m.draw}" ${m.loop ? 'role="img"' : 'role="button" tabindex="0"'} aria-label="${alt}"></div>`;
-/* A web prototype that runs in the page, see js/window.js */
-const windowed = a => `<div class="app" data-app="${a.url}"${a.title ? ` data-title="${a.title}"` : ''}><div class="screen">${pic({ img: a.img }, a.alt)}<button type="button" class="start">${UI.app.start}</button></div>
+/* A web prototype that runs in the page, see js/window.js. Where it cannot run (phones), its recording plays instead, if it has one. */
+const windowed = a => `<div class="app" data-app="${a.url}"${a.title ? ` data-title="${a.title}"` : ''}><div class="screen">${pic({ img: a.img }, a.alt)}${a.video ? clip({ video: a.video, img: a.video, bare: true }, a.alt, true).replace('preload="metadata"', 'preload="none"') : ''}<button type="button" class="start">${UI.app.start}</button></div>
   <div class="bar"><span class="ctl" hidden><button type="button"></button><button type="button">${UI.app.close}</button></span><a href="${a.url}" target="_blank" rel="noopener">${UI.app.tab}</a></div><p class="note" role="status" hidden></p></div>`;
 /* A work in code that runs in the page, see js/sketch.js. Its picture holds the place until it runs, and stays if it cannot. */
 const running = m => { const [w, h] = m.shape || SIZES[m.img]; return `<div class="sketch" data-sketch="${m.run}"${m.ask ? ` data-ask="${m.ask}"` : ''}${m.least ? ` data-least="${m.least}"` : ''} data-title="${m.alt}" style="--r:${(w / h).toFixed(4)}"><div class="screen">${pic({ img: m.img }, m.alt)}<button type="button" class="start" hidden></button></div><p class="ctl"><button type="button" hidden>${UI.sketch.again}</button><span role="status"></span></p></div>`; };

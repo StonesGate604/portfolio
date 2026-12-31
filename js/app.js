@@ -11,8 +11,14 @@ import { wireWindow } from './window.js';
 import { wireSketches } from './sketch.js';
 
 /* ───────── What a page does ───────── */
+/* A video that may not start by itself (reduced motion, or a phone saving power) gets the browser's own play button */
+const byHand = v => { v.controls = true; v.removeAttribute('role'); };
 const seen = new IntersectionObserver(list => {
-  for (const { target: v, isIntersecting: on } of list) on && !still.matches ? v.play().catch(() => {}) : v.pause();
+  for (const { target: v, isIntersecting: on } of list) {
+    if (!on) v.pause();
+    else if (still.matches) { v.pause(); byHand(v); }
+    else v.play().catch(e => { if (e.name === 'NotAllowedError') byHand(v); });
+  }
 }, { threshold: .35 });
 /* Parts whose code is fetched only on the page that has them: what to look for, and what to do with it */
 const PARTS = [
@@ -101,7 +107,7 @@ const wireCards = () => {
 };
 const wire = () => {
   seen.disconnect(); stopMotion();
-  view.querySelectorAll('figure video').forEach(v => seen.observe(v));
+  view.querySelectorAll('figure video, .app video').forEach(v => seen.observe(v));
   wireDrawings();
   cabinet.wire(); slingshot.wire(); tapGame.wire();
   wireChapters();
