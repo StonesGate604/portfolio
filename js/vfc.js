@@ -154,7 +154,7 @@ const gunModel = async (el, lost) => {
   add('body', bent(39.75, 55, 64, -44, -35.5, [1440, 140, 150, 100])); add('body', bent(39.75, 37, 46, -44, -34.5, [1610, 140, 170, 100]));
   add('front', bent(39.75, 71, 79, -81, -75.5, [1440, 270, 120, 120])); add('front', bent(39.75, 71, 79, -112, -106.5, [1580, 270, 120, 120]));
   const up1 = V(0, -.75, .66), up2 = V(0, -.62, .79);
-  for (const [c, n, to, x, y, z, u] of [['A', 1300, 'fore', -9.5, -134.8, 27, up1], ['B', 1430, 'fore', -9.5, -126.2, 19.45, up1], ['X', 1560, 'main', 11.1, 261.5, 28.1, up2], ['Y', 1690, 'main', 11.1, 270.1, 17.1, up2]])
+  for (const [, n, to, x, y, z, u] of [['A', 1300, 'fore', -9.5, -134.8, 27, up1], ['B', 1430, 'fore', -9.5, -126.2, 19.45, up1], ['X', 1560, 'main', 11.1, 261.5, 28.1, up2], ['Y', 1690, 'main', 11.1, 270.1, 17.1, up2]])
     add(to, flat(V(x, y, z).addScaledVector(back.clone().cross(u), 2), back, u, 8, 8, [n, 0, 120, 120]));
   add('fore', flat(V(0, -111.8, 7.2).addScaledVector(back.clone().cross(up1), 1.15), back, up1, 7, 7, [1300, 140, 120, 120]));
 

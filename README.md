@@ -17,12 +17,18 @@ python3 -m http.server 8000
 | Project text, pictures, tags, order | `js/projects.js` |
 | Archive: smaller works, list labels, filters | `js/archive.js` |
 | Gallery: posters and illustrations, their order and captions | `js/gallery.js` |
-| Home introduction, About page, email, résumés | `js/about.js` |
+| Introduction beside the projects, About page, email, résumés | `js/about.js` |
 | A work in code that runs in the page | its files in `play/`, and `run` in `js/archive.js`; start, stop and restart are in `js/sketch.js` |
-| Footer | `foot` in `js/app.js` |
+| Footer | `foot` in `js/views.js` |
 | Colours, type, layout | `css/site.css`; the Chinese type rules are the last block |
 | Cover animation (gravity, bounce, trail, timing) | constants at the top of `js/cover.js` |
-| Dot-to-page transition | `enter` and `leave` in `js/app.js` |
+| Dot-to-page transition | `enter` and `leave` in `js/entrance.js` |
+| Markup of a page or of a kind of figure | `js/views.js` |
+| The orange dot in the menu and lists | `js/dot.js` |
+| Which covers move, and how long each one takes | `js/card-motion.js` |
+| The large picture over the Gallery | `js/viewer.js` |
+| A new kind of page, or an old address that should lead somewhere else | `PAGES` and `locate` in `js/app.js` |
+| A drawing or game with code of its own, fetched on one page only | `PARTS` in `js/app.js` |
 | F’all’s playable cabinet: buttons, loading, when it stops | `js/fall.js`; the 3D cabinet and the Unity game are in `assets/fall/` |
 | A “try it” button on a project page | `demo` in `js/projects.js`, with its own address and words in `js/zh.js` |
 | Stack Anyway’s two diagrams | `js/stack.js` |

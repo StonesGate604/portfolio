@@ -63,11 +63,22 @@ const over = (en, zh) => {
 };
 const works = Object.fromEntries(Object.entries(ZH.WORKS).map(([id, w]) => [id, { ...w, facts: w.facts?.map(text => [undefined, text]) }]));
 
-export const TEXT = {
+const TEXT = {
   en: { UI: EN, TAGS: P.TAGS, PROJECTS: P.PROJECTS, WORKS: A.WORKS, KINDS: A.KINDS, PROJECT_ROWS: A.PROJECT_ROWS, ARCHIVE_INTRO: A.ARCHIVE_INTRO, GALLERY: G.GALLERY, SHELVES: G.SHELVES, GALLERY_INTRO: G.GALLERY_INTRO, HOME: B.HOME, ABOUT: B.ABOUT },
   zh: { UI: ZH.UI, TAGS: over(P.TAGS), PROJECTS: over(P.PROJECTS, ZH.PROJECTS), WORKS: over(A.WORKS, works), KINDS: over(A.KINDS), PROJECT_ROWS: over(A.PROJECT_ROWS), ARCHIVE_INTRO: ZH.ARCHIVE_INTRO, GALLERY: over(G.GALLERY, ZH.GALLERY), SHELVES: over(G.SHELVES), GALLERY_INTRO: ZH.GALLERY_INTRO, HOME: over(B.HOME, ZH.HOME), ABOUT: over(B.ABOUT, ZH.ABOUT) },
 };
 
 const kept = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
-export const firstLang = () => [new URLSearchParams(location.search).get('lang'), kept(), 'en'].find(l => TEXT[l]);
-export const keepLang = lang => { try { localStorage.setItem('lang', lang); } catch {} };
+const firstLang = () => [new URLSearchParams(location.search).get('lang'), kept(), 'en'].find(l => TEXT[l]);
+
+/* The language now and its texts. Whoever imports these sees the new ones after useLang. */
+export let lang, UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIVE_INTRO, GALLERY, SHELVES, GALLERY_INTRO, HOME, ABOUT;
+const useLang = to => {
+  lang = to;
+  ({ UI, TAGS, PROJECTS, WORKS, KINDS, PROJECT_ROWS, ARCHIVE_INTRO, GALLERY, SHELVES, GALLERY_INTRO, HOME, ABOUT } = TEXT[lang]);
+};
+useLang(firstLang());
+export const switchLang = () => {
+  useLang(lang === 'zh' ? 'en' : 'zh');
+  try { localStorage.setItem('lang', lang); } catch {}
+};

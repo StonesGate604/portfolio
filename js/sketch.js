@@ -1,5 +1,5 @@
 /* Works in code that run in the page: p5.js sketches and shaders. Each is a small page of its own in play/, shown in a frame,
-   so leaving the page ends it completely, sound and camera included. Markup: `running` in app.js, `run` in archive.js.
+   so leaving the page ends it completely, sound and camera included. Markup: `running` in views.js, `run` in archive.js.
    A quiet one starts when it comes into view and is taken out again far outside it. One with sound or the camera waits for a click. */
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let now = [], loud;   // loud: ends the sketch that makes sound now, so two never play at once

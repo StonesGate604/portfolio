@@ -1,5 +1,5 @@
 /* A web prototype on its project page: a screenshot first, the running prototype after a click, full screen on request.
-   Markup in app.js, `app` in projects.js. The prototype lives in an iframe and ends when it is closed or the page changes. */
+   Markup in views.js, `app` in projects.js. The prototype lives in an iframe and ends when it is closed or the page changes. */
 const LEAST = 1000;   // the prototype gets at least this width; in a narrower column it is shown smaller
 let now;
 
