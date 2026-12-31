@@ -14,7 +14,7 @@ const EN = {
   nextProject: 'Next project', nextWork: 'Next in the archive', tagged: name => `${name} projects`,
   hello: 'Hello, I am Zekai Wang.', resume: 'Résumé (PDF)', portrait: 'Portrait of Zekai Wang in a black bucket hat',
   hi: ' ! I’m Zekai Wang', hiLabel: 'Hi! I’m Zekai Wang',
-  cover: 'I like to make things that move, glow, or respond.<br>I believe interaction is a kind of dialogue — between humans, materials, and machines.',
+  cover: 'I believe interaction is a kind of dialogue — between humans, materials, and machines.',
   go: 'check it out !', goLabel: 'Check it out: enter the site',
   app: {
     start: 'Start the prototype', loading: 'Loading…', full: 'Full screen', exit: 'Leave full screen', close: 'Close the prototype', tab: 'Open in a new tab',

@@ -14,7 +14,7 @@ export const UI = {
   nextProject: '下一个项目', nextWork: '下一件作品', tagged: name => `${name}${/[A-Z]$/.test(name) ? ' ' : ''}项目`,
   hello: '你好，我是王泽楷。', resume: '简历（PDF）', portrait: '王泽楷的照片，戴着黑色渔夫帽',
   hi: ' ! 我是王泽楷', hiLabel: 'Hi！我是王泽楷',
-  cover: '我喜欢做会动、会发光、会回应的东西。<br>我相信交互是一种对话，发生在人、材料和机器之间。',
+  cover: '我相信交互是一种对话，发生在人、材料和机器之间。',
   go: '进来看看 !', goLabel: '进来看看：进入网站',
   app: {
     start: '开始试玩', loading: '加载中…', full: '全屏', exit: '退出全屏', close: '关闭原型', tab: '在新标签页打开',

@@ -5,23 +5,24 @@
             { img } or { video, img } ; fit:true shows a cut-out whole on grey ; pos sets the crop
    second   use this picture on hover instead of the cover
    look     the page has a layout of its own in css/site.css: 'vfc' = Reverse Slingshot, 'cs' = co-Stroke
-   live     on hover the cut-out itself moves, no picture: 'recoil' = js/recoil.js, 'redraw' = js/costroke.js, 'table' = js/tabletop.js
+   live     on hover the cut-out itself moves, no picture: 'recoil' = js/recoil.js, 'redraw' = js/costroke.js, 'table' = js/tabletop.js, 'stack' = js/stack-mark.js, 'robocam' = js/robocam-cover.js
    A page with look 'case' has its title, facts and links above the text, and its list of parts always beside it: `chapters` names the parts in order, a part with sub:true belongs to the one before it, `when` and `tools` are facts.
    parts    { h, p:[...], figs:[...], layout:'side'|'two' }
    A figure is { img | video, cap, alt, fit, label }, or words: steps, quote, decide (a decision and its cost), notes, each a list of { h, t } ; img names are files in assets/img without .webp */
 
 /* Every project carries as many tags as fit it. A tag here is also a button on the Projects page, with its own address (#uiux).
+   main = always in the row of buttons; the others appear there only when a link leads to them
    lead = the project that comes first when that tag is chosen
    list = a direction, not a tag: only a button with these projects in this order, not shown on the cards */
 export const TAGS = {
-  uiux: { name: 'UI/UX', lead: 'stack-anyway' },
-  industrial: { name: 'Industrial design', lead: 'robocam' },
-  creative: { name: 'Creative technology', list: ['tabletop-os', 'co-stroke', 'robocam', 'fall', 'dont-be-too-close', 'sustainable-memory', 'board-game-assistant'] },
+  uiux: { name: 'UI/UX', main: true, lead: 'stack-anyway' },
+  industrial: { name: 'Industrial design', main: true, lead: 'robocam' },
+  creative: { name: 'Creative technology', main: true, list: ['tabletop-os', 'co-stroke', 'robocam', 'fall', 'dont-be-too-close', 'sustainable-memory', 'board-game-assistant'] },
   electronics: { name: 'Electronics' },
   games: { name: 'Games' },
   ai: { name: 'AI' },
   xr: { name: 'VR and MR' },
-  installation: { name: 'Installation' },
+  installation: { name: 'Installation', main: true },
 };
 /* The Projects page, in this order. A project that is not listed is only in the Archive. */
 export const SHOWN = ['tabletop-os', 'stack-anyway', 'robocam', 'co-stroke', 'fall', 'dont-be-too-close', 'realinker', 'board-game-assistant', 'sustainable-memory', 'candle-holder', 'reverse-slingshot', 'containight'];
@@ -51,7 +52,7 @@ export const PROJECTS = {
   'stack-anyway': {
     title: 'Stack Anyway', year: '2026', ongoing: true, tags: ['uiux', 'ai'], icon: 'icon-stack', paper: 'sand',
     line: 'An AI workbench where one person and a team of AI specialists build a hardware product together.',
-    cut: 'cover-stack', cover: { video: 'stack-en', img: 'stack-team-en', ground: '#e4e3db', bare: true },
+    cut: 'cover-stack', live: 'stack', cover: { video: 'stack-en', img: 'stack-team-en', ground: '#e4e3db', bare: true },
     alt: 'Animation: nine block-shaped characters, the AI team, drop in and stack up beside the title “One idea, full team.”',
     heroCap: 'Intro animation. The logo and the characters come from the product.',
     role: 'Concept, UX, UI, front-end with AI assistance', context: 'Started in my internship at Stack Anyway, Shanghai, then continued on my own', status: 'Interactive concept prototype, in progress',
@@ -80,7 +81,7 @@ export const PROJECTS = {
   robocam: {
     title: 'RoboCam', year: '2026', ongoing: true, tags: ['industrial', 'electronics', 'ai'],
     line: 'A webcam with a face, so an AI agent can look at you, nod, and ask.',
-    cut: 'cover-robocam', bleed: true, cover: { video: 'robocam', img: 'robocam-poster' },
+    cut: 'cover-robocam', bleed: true, live: 'robocam', cover: { video: 'robocam', img: 'robocam-poster' },
     alt: 'A yellow robot camera with glowing eyes blinks',
     role: 'Industrial design, hardware prototyping, PCB', team: 'Xiangpeng Yu (software), Kangqi Xu (hardware prototyping)', context: 'Prototyping Electronic Devices, NYU ITP', status: 'Working prototype, in progress; final enclosure in CAD',
     heroCap: 'Working prototype. The face is an LED matrix.',

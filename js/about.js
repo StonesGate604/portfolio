@@ -1,10 +1,10 @@
-/* Everything on the About page, and the contact details used across the site, and the introduction on the home page.
+/* Everything on the About page, and the contact details used across the site, and the introduction on the Projects page.
    Each list entry is [when, title, place, description]. */
 export const EMAIL = 'zw4921@nyu.edu';
 export const GITHUB = 'https://github.com/StonesGate604';
 export const LINKEDIN = 'https://www.linkedin.com/in/zekai-wang-a73a97293/';
 
-/* Home page. The big sentence is in js/home.js. */
+/* The introduction on the Projects page and, `facts`, on About. The sentence on the cover is in js/words.js. */
 export const HOME = {
   who: 'Zekai Wang, industrial and interaction designer, creative technologist',
   statement: 'I design objects, interfaces, and what happens between them.',

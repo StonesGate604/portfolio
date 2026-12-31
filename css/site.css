@@ -39,21 +39,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .spot b{position:absolute;--d:16px;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:radial-gradient(circle,#ffe7cb 0 30%,#f69922 32% 52%,#e87330 54% 78%,#e05b32 80%);transition:transform .4s cubic-bezier(.35,.1,.25,1),width .4s,height .4s,margin .4s}
 .spot.now,.spot.now b{transition:none}
 
-/* Home: one sentence, no pictures */
-.hello{display:flex;flex-direction:column;min-height:calc(100vh - 46px - 98px)}
-.line{margin:auto 0 0;max-width:7.9em;font-size:clamp(56px,min(8.6vw,16vh),176px);line-height:1.08;letter-spacing:-.045em;text-wrap:wrap}
-.keep{white-space:nowrap}
-:lang(zh) .line{max-width:7.3em;font-size:clamp(56px,min(8.4vw,15vh),168px);line-height:1.22;letter-spacing:0}
-:lang(zh) .line b{letter-spacing:0}
-:lang(zh) .stop{margin-left:.12em}
-.act{position:relative;display:inline-block;white-space:nowrap;cursor:default;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.act b{display:inline-block;font-weight:inherit;transform-origin:50% 82%}
-.stop{position:relative;display:inline-block;width:.19em;height:.19em;margin-left:.05em}
-.stop .slot{left:50%;top:50%}
-.sub{margin:clamp(18px,3vh,34px) 0 clamp(36px,8vh,90px);font-size:clamp(19px,1.6vw,26px);line-height:1.4}
-.row3{grid-template-columns:repeat(4,1fr);gap:20px var(--gap);margin:auto 0 0;font-size:16px}
-.hello+.foot{margin-top:28px;padding-block:14px 20px}
-.home .top nav [aria-current] span{color:var(--orange-text)}.home .top nav [aria-current]:not(.led) span{transform:none}
+.row3{grid-template-columns:repeat(3,1fr);gap:20px var(--gap);margin:0 0 clamp(48px,6vw,96px);font-size:16px}.about:has(+.row3){padding-bottom:clamp(36px,4vw,56px)}
 
 .info{margin-top:clamp(20px,4vh,48px)}
 .info h1{font-size:clamp(25px,1.9vw,34px);line-height:1.16;overflow-wrap:break-word}
@@ -80,7 +66,10 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .filters small{margin-left:.35em;font-size:13px;font-weight:400;letter-spacing:0;vertical-align:.4em}
 .grid{display:grid;gap:clamp(30px,3vw,48px) var(--gap)}
 .two{grid-template-columns:1fr 1fr}
-/* Projects: three in a row, the picture a little narrower than its text column (Kevin's choice, 3 and 85%) */
+/* Projects. The buttons stay at the top while the works scroll under them */
+.bar{position:sticky;top:0;z-index:4;flex-wrap:nowrap;gap:clamp(18px,2vw,30px);margin-bottom:clamp(20px,3vh,34px);padding:10px 0 0;border-bottom:1px solid #cfcfcf;background:var(--paper);font-size:17px;white-space:nowrap}
+.bar a{flex:none;margin-bottom:-1px;padding:4px 0 9px}
+/* Three in a row, the picture a little narrower than its text column (Kevin's choice, 3 and 85%) */
 @media(min-width:768px){.grid.two .media{width:85%}}
 @media(min-width:1100px){.grid.two{grid-template-columns:repeat(3,1fr)}}
 .card{display:block;text-decoration:none}
@@ -98,7 +87,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .card:hover .second,.card:focus-visible .second{opacity:1;background:var(--panel);transition:opacity .3s .16s}
 /* A cover that moves is drawn exactly over its still picture, so the two swap without a fade. */
 .card .cut[data-live]>img{opacity:1;transition:none}
-.live{visibility:hidden}
+.live{visibility:hidden}.bleed>div.live{padding:0}
 div.live{padding:5% 6%}.live svg,.draw svg{display:block;width:100%;height:100%}
 .card .firing>.live{visibility:visible}
 .card .firing[data-live]>img{opacity:0}
@@ -109,6 +98,9 @@ div.live{padding:5% 6%}.live svg,.draw svg{display:block;width:100%;height:100%}
 .tags>*{padding:3px 8px;background:var(--panel);color:#4a4a4a;text-decoration:none}
 .tags .on{background:#000;color:#fff}
 .facts .tags{margin-top:4px}.facts .tags a:hover{background:#000;color:#fff}
+/* On the Projects page the tags are quiet words, the pictures speak first */
+.works .tags{gap:0;font-size:15px}.works .tags>*{padding:0;background:none;color:#6a6a6a}.works .tags>:not(:last-child)::after{content:",";margin-right:.35em}.works .tags .on{color:#000;font-weight:600}
+:lang(zh) .works .tags>:not(:last-child)::after{content:"、";margin:0}
 /* Still being made: a word beside the title, not a tag */
 .ongoing{margin-left:.35em;color:var(--orange-text);font-size:14px;font-weight:600;letter-spacing:0;line-height:1;white-space:nowrap}
 .info .making{margin-top:12px;color:var(--soft);font-size:14px;line-height:1.5}
@@ -497,7 +489,6 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
 @media(max-height:800px) and (min-width:768px){
   .rail{padding-block:20px}
   #view{padding-top:42px}
-  .hello{min-height:calc(100vh - 42px - 98px)}
   .top nav{margin-top:12px}
   .info{margin-top:16px}
   .who,.lede{font-size:15px;line-height:1.4}
@@ -532,10 +523,6 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   .spot b{--d:10px}
   .info{margin-top:22px}
   .who,.lede,.facts,.contact{font-size:16px}
-  .hello{min-height:0}
-  .line{margin:0;font-size:clamp(46px,14.6vw,96px)}
-  :lang(zh) .line{font-size:clamp(34px,12vw,88px)}
-  .row3{grid-template-columns:1fr 1fr;margin-top:0}
   /* In the bar there is room for one word: the language to change to */
   .inside .lang{position:fixed;top:12px;right:calc(var(--pad) - 8px)}
   .inside .lang .on{display:none}
@@ -543,6 +530,11 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   .info h1{font-size:34px}
   #view{padding-top:36px}
   .filters{gap:4px 18px;font-size:18px;margin-bottom:24px}
+  /* The works come first: only who and the job line stand above them */
+  .index .info>:not(.who,.hire){display:none}.index .hire{margin-top:4px;color:var(--soft)}
+  .index #view{padding-top:20px}
+  .filters.bar{top:61px;margin:0 calc(-1*var(--pad)) 22px;padding:6px var(--pad) 0;gap:20px;font-size:16px;overflow-x:auto;scrollbar-width:none}
+  .row3{grid-template-columns:1fr}
   .wall{--h:54vw}.wall a{max-width:min(100%,calc(var(--r)*var(--h)*1.7))}
   .viewer figure{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:68px var(--pad) 72px}
   .viewer figcaption{padding:0}
@@ -627,13 +619,9 @@ html:lang(zh) .facts dt{margin-bottom:1px;font-size:var(--t-label);line-height:1
 }
 @media(min-width:768px) and (max-height:850px){html:lang(zh) .info .facts{gap:8px;margin-top:16px}html:lang(zh) .info .facts dt{margin:0}}
 html:lang(zh) .contact{font-size:15.5px}html:lang(zh) .info [href^=mailto]{font-size:min(15.5px,1.12vw + .4px)}@media(max-width:767px){html:lang(zh) .info [href^=mailto]{font-size:inherit}}
-html:lang(zh) .tags{font-size:14px;line-height:1.45}
+html:lang(zh) .works .tags{font-size:15px}html:lang(zh) .tags{font-size:14px;line-height:1.45}
 html:lang(zh) .chapters button{font-size:var(--t-side);line-height:1.5}
-/* Home. In a sentence this large a comma takes half a square, a whole one leaves a hole */
-html:lang(zh) .line{font-feature-settings:"halt"}html:lang(zh) .line .keep{margin-right:.14em}
-html:lang(zh) .sub{text-wrap:balance;font-size:clamp(19px,1.5vw,25px);line-height:1.75}
 html:lang(zh) .row3{font-size:var(--t-side);line-height:1.65}
-@media(min-width:768px){html:lang(zh) .hello{min-height:calc(100vh - 46px - 102px)}}
 /* Lists of works */
 html:lang(zh) .cap{padding-top:14px;line-height:1.65}
 html:lang(zh) .cap h3{line-height:1.45}html:lang(zh) .cap .slot{top:28px}

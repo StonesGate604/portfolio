@@ -1,26 +1,25 @@
-/* The sentence on the home page. Its three words do what they say, and the orange dot, which is also the full stop, does it with them.
+/* The sentence on the cover. Its three words do what they say, and the orange dot comes down from the i of “Hi” to do it with them.
      move     the dot hops from letter to letter, and each letter gives way under it
      glow     the dot is a lamp: letters near it light up and cool down slowly
      respond  the letters rise and lean towards the dot
-   With a mouse, the dot follows the pointer over a word. On entering the page, and on a tap, each word plays by itself once. */
+   With a mouse, the dot follows the pointer over a word. When the box has opened, and on a tap, each word plays by itself once. */
 const ACTS = ['move', 'glow', 'respond'];
 const HOP = .3, PLAY = { move: 1.75, glow: 2.1, respond: 2.1 };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
-/* The words of the sentence in both languages: text before each act, the act, text after it */
+/* The sentence in both languages: text before each act, the act, text after it */
 const LINES = {
-  en: ['I make things that ', [['', 'move', ', '], ['', 'glow', ', '], ['or ', 'respond', '']], 'I make things that move, glow, or respond.'],
-  zh: ['<span class="keep">我做的东西</span>', [['', '会动', '，'], ['会', '发光', '，'], ['也会', '回应', '']], '我做的东西会动，会发光，也会回应。'],
+  en: ['I like to make things that ', [['', 'move', ', '], ['', 'glow', ', '], ['or ', 'respond', '.']], ''],
+  zh: ['我喜欢做', [['', '会动', '、'], ['会', '发光', '、'], ['会', '回应', '']], '的东西。'],
 };
-const STOP = '<i class="stop"><i class="slot"></i></i>';
 export const sentence = lang => {
-  const [open, parts, label] = LINES[lang];
-  return `<h1 class="line" aria-label="${label}"><span aria-hidden="true">${open}${parts.map(([before, word, after], i) =>
-    `<span class="keep">${before}<span class="act" data-act="${ACTS[i]}">${[...word].map(c => `<b>${c}</b>`).join('')}</span>${after.trim()}${i === 2 ? STOP : ''}</span>${after.endsWith(' ') ? ' ' : ''}`).join('')}</span></h1>`;
+  const [open, parts, close] = LINES[lang];
+  return `<span class="heard">${open}${parts.flat().join('')}${close}</span><span class="line" aria-hidden="true">${open}${parts.map(([before, word, after], i) =>
+    `<span class="keep">${before}<span class="act" data-act="${ACTS[i]}">${[...word].map(c => `<b>${c}</b>`).join('')}</span>${after.trim()}</span>${after.endsWith(' ') ? ' ' : ''}`).join('')}${close}</span>`;
 };
 
-/* moveDot(x, y) puts the dot at a point of the window; home() sends it back to the full stop */
-export const playSentence = (el, { moveDot, home }) => {
+/* moveDot(x, y) puts the dot at a point of the window; home() sends it back to the i, spot() says where that is */
+export const playSentence = (el, { moveDot, home, spot }) => {
   const words = [...el.querySelectorAll('.act')].map(w => ({ el: w, act: w.dataset.act, letters: [...w.querySelectorAll('b')].map(b => ({ el: b, y: 0, vy: 0, r: 0, vr: 0, s: 0, vs: 0, heat: 0 })) }));
   const dot = { x: 0, y: 0 };
   let word = null, t = 0, auto = true, mouse = null, queue = [], raf = 0, last = 0, size = 0;
@@ -34,7 +33,7 @@ export const playSentence = (el, { moveDot, home }) => {
       l.top = l.mid - size * (/[lt\u4e00-\u9fff]/.test(l.el.textContent) ? .5 : .3);
     }
   };
-  const here = () => { const b = el.querySelector('.stop .slot').getBoundingClientRect(); dot.x = b.left; dot.y = b.top; };
+  const here = () => { [dot.x, dot.y] = spot(); };
   const start = (w, self) => {
     if (!word) here();
     word = w; t = 0; auto = self; w.from = { ...dot }; w.hit = -1;
@@ -96,6 +95,6 @@ export const playSentence = (el, { moveDot, home }) => {
   return {
     intro: () => { queue = words.slice(1); wait = setTimeout(() => { if (el.isConnected && !word) start(words[0], true); }, 700); },
     busy: () => !!word,
-    end: () => { clearTimeout(wait); cancelAnimationFrame(raf); raf = 0; word = null; queue = []; },
+    end: () => { if (word) home(); clearTimeout(wait); cancelAnimationFrame(raf); raf = 0; word = null; queue = []; },
   };
 };

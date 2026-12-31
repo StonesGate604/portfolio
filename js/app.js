@@ -2,7 +2,7 @@ import { SHOWN } from './projects.js';
 import { EMAIL, GITHUB, LINKEDIN } from './about.js';
 import { TEXT, firstLang, keepLang } from './lang.js';
 import { diagram } from './diagrams.js';
-import { sentence, playSentence } from './home.js';
+import { sentence, playSentence } from './words.js';
 import { wireWindow } from './window.js';
 import { wireSketches } from './sketch.js';
 import SIZES from './sizes.js';
@@ -77,15 +77,12 @@ const archived = Object.keys(PROJECTS).filter(id => !SHOWN.includes(id)), all = 
 /* The buttons on the Projects page: all, then one for each tag in use */
 const FILTERS = [{ id: 'projects', list: SHOWN }, ...Object.entries(TAGS).map(([id, { lead, list }]) =>
   ({ id, tag: id, list: list || SHOWN.filter(p => PROJECTS[p].tags.includes(id)).sort((a, b) => (b === lead) - (a === lead)) })).filter(f => f.list.length)];
-const contact = () => `<div class="links"><dt>${UI.contact}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${LINKEDIN}">LinkedIn</a></dd></div>`;
-const homeView = () => [`<p class="who">${HOME.who}</p>${facts([], contact())}`,
-  `<div class="hello">${sentence(lang)}<p class="sub">${HOME.statement}<br>${HOME.hire}</p>
-  <dl class="facts row3">${HOME.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}<div class="links"><dt>${UI.seeWork}</dt>${['uiux', 'industrial', 'creative'].map(t => `<dd><a href="#${t}">${TAGS[t].name}</a></dd>`).join('')}</div></dl></div>${foot().replace(/<a href="mailto.*?<\/a>/, '')}`];
-
-const projectsView = f => [`<h1>${UI.projects}</h1><p class="lede">${HOME.who}</p><p class="making">${UI.ongoingNote}</p>${facts([], contact())}`,
-  `<nav class="filters" aria-label="${UI.filterProjects}">${FILTERS.map(g =>
+const contact = resume => `<div class="links"><dt>${UI.contact}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${LINKEDIN}">LinkedIn</a>${resume ? `<br><a href="#about">${UI.resume}</a>` : ''}</dd></div>`;
+/* The buttons: the main ones, and the tag a link led to when it is not one of them */
+const projectsView = f => [`<p class="who">${HOME.who}</p><p class="lede">${HOME.statement}</p><p class="lede hire">${HOME.hire}</p><p class="making">${UI.ongoingNote}</p>${facts([], contact(true))}`,
+  `<nav class="filters bar" aria-label="${UI.filterProjects}">${FILTERS.filter(g => !g.tag || TAGS[g.tag].main || g === f).map(g =>
     `<a href="#${g.id}"${g === f ? ' aria-current="true"' : ''}>${g.tag ? TAGS[g.tag].name : KINDS[0][1]}<small>${g.list.length}</small></a>`).join('')}</nav>
-  <div class="grid two">${f.list.map(id => card(id, f.tag)).join('')}</div>${foot()}`];
+  <div class="grid two works">${f.list.map(id => card(id, f.tag)).join('')}</div>${foot()}`];
 
 /* Archive: projects and smaller works in one list, by year. Works without a certain year come last. */
 const listAll = () => [...all.map(id => ({ id, href: id, ...PROJECTS[id], ...PROJECT_ROWS[id] })), ...Object.entries(WORKS).map(([id, w]) => ({ id, href: `archive/${id}`, ...w }))]
@@ -150,6 +147,7 @@ const aboutView = () => [`<h1>${UI.hello}</h1><p class="lede">${HOME.hire}</p>
   <p class="contact"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${LINKEDIN}">LinkedIn</a><br><a href="${GITHUB}">GitHub</a></p>
   <p class="contact">${UI.resume}<br>${ABOUT.resumes.map(([t, u]) => `<a href="${u}">${t}</a>`).join('<br>')}</p>`,
   `<section class="about">${pic({ img: 'about' }, UI.portrait)}<div class="words"><p>${ABOUT.intro.join('</p><p>')}</p></div></section>
+  <dl class="facts row3">${HOME.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
   <div class="cv">${ABOUT.lists.map(([h, items]) => `<section><h2>${h}</h2><ul>${items.map(entry).join('')}</ul></section>`).join('')}</div>${foot()}`];
 
 /* ───────── Behaviour of a view ───────── */
@@ -159,25 +157,17 @@ const seen = new IntersectionObserver(list => {
 
 /* The one orange dot. It rests beside the current menu item and visits whatever is hovered. */
 const spot = $('#spot'), ball = spot.firstElementChild;
-let target, timer, talk;
+let target, timer;
 /* A menu word steps aside only for the dot itself, whatever brought it there */
 const menu = [...document.querySelectorAll('[data-nav]')], lead = slot => menu.forEach(a => a.classList.toggle('led', a.contains(slot)));
 const go = (slot, instant) => {
   target = slot; lead(slot);
   const b = slot.getBoundingClientRect();
   spot.classList.toggle('now', !!instant);
-  ball.style.setProperty('--d', slot.closest('.stop') ? `${slot.parentElement.offsetWidth}px` : '');
   spot.style.transform = `translateX(${b.left}px)`; ball.style.transform = `translateY(${b.top}px)`;
 };
-const rest = () => $('.stop .slot', view) || $('[data-nav][aria-current] .slot');
-const place = () => target?.isConnected && !talk?.busy() && go(target, true);
-const moveDot = (x, y) => { lead(null); spot.classList.add('now'); spot.style.transform = `translateX(${x}px)`; ball.style.transform = `translateY(${y}px)`; };
-/* On the home page the dot is the full stop of the sentence, and plays with its words */
-const greet = () => {
-  talk?.end(); talk = null;
-  const line = $('.line', view); if (!line || still.matches) return;
-  talk = playSentence(line, { moveDot, home: () => go(rest()) }); talk.intro();
-};
+const rest = () => $('[data-nav][aria-current] .slot');
+const place = () => target?.isConnected && go(target, true);
 const visit = el => {
   if (!matchMedia('(hover: hover)').matches) return;
   const slot = $('.slot', el);
@@ -186,7 +176,7 @@ const visit = el => {
 };
 document.querySelectorAll('[data-nav]').forEach(visit);
 const wire = () => {
-  seen.disconnect(); near.disconnect(); begin.disconnect(); clearTimeout(timer); greet();
+  seen.disconnect(); near.disconnect(); cue.disconnect(); line = []; begin.disconnect(); clearTimeout(timer);
   view.querySelectorAll('figure video').forEach(v => seen.observe(v));
   for (const d of view.querySelectorAll('[data-draw]')) {
     begin.observe(d);
@@ -287,15 +277,34 @@ const gun = { load: loadRecoil, fire: async box => (await loadRecoil())?.fire(bo
 let boardCode;
 const loadTable = () => boardCode ||= import('./tabletop.js').catch(e => { console.warn('still cover:', e); });
 const board = { load: loadTable, fire: async box => (await loadTable())?.fire(box), release: box => boardCode?.then(t => t?.release(box)) };
-const MOVERS = { redraw, recoil: gun, table: board };
+const own = (file, wait) => { let m; const get = () => m ||= import(file).catch(e => { console.warn('still cover:', e); }); return { load: get, mount: async box => (await get())?.mount?.(box), fire: async (box, hover) => (await get())?.fire(box, hover), release: box => m?.then(x => x?.release(box)) }; };
+const MOVERS = { redraw, recoil: gun, table: board, stack: own('./stack-mark.js'), robocam: own('./robocam-cover.js') };
+/* These covers move by themselves once, when they come into view, one after the other */
+const LASTS = { table: 6400, stack: 1600, robocam: 3600 }, shown = new Set();
+let line = [], turnTimer;
+const cue = new IntersectionObserver(list => {
+  for (const { target: c, isIntersecting: on } of list) { line = line.filter(x => x !== c); if (on) line.push(c); }
+  if (!turnTimer) nextCue();
+}, { threshold: .6 });
+const nextCue = () => {
+  clearTimeout(turnTimer); turnTimer = 0;
+  line = line.filter(c => c.isConnected && !shown.has(c.hash)); if (!line.length) return;
+  if (document.hidden) { turnTimer = setTimeout(nextCue, 300); return; }
+  const c = line.shift(), box = $('[data-live]', c), m = mover(c);
+  shown.add(c.hash);
+  if (!c.matches(':hover')) m.load().then(() => { if (!c.matches(':hover')) m.fire(box); });
+  turnTimer = setTimeout(() => { if (!c.matches(':hover') && box.isConnected) m.release(box); nextCue(); }, LASTS[box.dataset.live] + 300);
+};
 const mover = c => MOVERS[$('[data-live]', c).dataset.live];
 const wireLive = c => {
   const box = $('[data-live]', c), m = mover(c); let over = false;
-  const on = async () => { over = true; if (still.matches) return; await m.load(); if (over && box.isConnected) m.fire(box); };
+  const on = async () => { over = true; if (still.matches) return; await m.load(); if (over && box.isConnected) m.fire(box, true); };
   const off = () => { over = false; m.release(box); };
   c.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') on(); }); c.addEventListener('pointerleave', off);
   c.addEventListener('focus', () => { if (c.matches(':focus-visible')) on(); }); c.addEventListener('blur', off);
   near.observe(c);
+  m.mount?.(box);
+  if (!still.matches && box.dataset.live in LASTS) cue.observe(c);
 };
 /* Archive list: the picture beside it follows the row under the pointer or in focus */
 const wireRows = () => {
@@ -362,8 +371,25 @@ document.fonts?.ready.then(() => place());
 
 /* ───────── Cover ───────── */
 let cover;
+/* The dot of the i leaves its place, plays with a word of the sentence, and flies back */
+let talk;
+const iDot = $('#i'), hop = $('#hop');
+const iPoint = () => { const b = $('#idot').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
+const hush = () => { talk?.end(); talk = null; hop.getAnimations().forEach(a => a.cancel()); iDot.classList.remove('away'); hop.style.display = ''; };
+const speak = first => {
+  hush();
+  const line = $('.line', page); if (!line || still.matches || route.at !== '') return;
+  let at = [0, 0];
+  const put = ([x, y]) => `translate(${x}px,${y}px)`;
+  talk = playSentence(line, {
+    spot: iPoint,
+    moveDot: (x, y) => { at = [x, y]; hop.getAnimations().forEach(a => a.cancel()); hop.style.setProperty('--d', `${$('#idot').offsetWidth}px`); hop.style.display = 'block'; hop.style.transform = put(at); iDot.classList.add('away'); },
+    home: () => { const back = hop.animate({ transform: [put(at), put(iPoint())] }, { duration: 340, easing: 'cubic-bezier(.35,.1,.25,1)', fill: 'forwards' }); back.onfinish = () => { back.cancel(); iDot.classList.remove('away'); hop.style.display = ''; }; },
+  });
+  if (first) talk.intro();
+};
 const openCover = async replay => {
-  cover ||= import('./cover.js').then(m => m.createCover());
+  cover ||= import('./cover.js').then(m => m.createCover({ rested: speak, moving: hush }));
   const c = await cover;
   if (route.at === '') replay ? c.play() : c.rest();
 };
@@ -402,7 +428,7 @@ const leave = async () => {
 };
 const finish = () => { page.style.display = flood.style.display = site.style.clipPath = ''; };
 
-/* ───────── Routes: #home #projects #<tag> #archive #archive/<work> #gallery #gallery/<picture> #about #<project>; no hash = cover ───────── */
+/* ───────── Routes: #projects #<tag> #archive #archive/<work> #gallery #gallery/<picture> #about #<project>; no hash = cover ───────── */
 let filter = FILTERS[0];
 const scrolls = {};
 const route = async (first, again) => {
@@ -413,7 +439,7 @@ const route = async (first, again) => {
   // Posters and illustrations used to be in the Archive
   else if (inArchive && GALLERY[item]) { try { history.replaceState(null, '', `#gallery/${item}`); } catch {} return route(first, again); }
   else if (inArchive && !WORKS[item] || inGallery && !GALLERY[item]) id = base;
-  else if (id && !inArchive && !inGallery && id !== 'about' && id !== 'home' && !PROJECTS[id] && !FILTERS.some(f => f.id === id)) id = 'home';
+  else if (id && !inArchive && !inGallery && id !== 'about' && !PROJECTS[id] && !FILTERS.some(f => f.id === id)) { try { history.replaceState(null, '', '#projects'); } catch {} id = 'projects'; }   // also the old #home
   if (!first && !again && id === was) return;
   route.at = id;
   // Between the wall and its pictures only the large picture changes
@@ -436,17 +462,16 @@ const route = async (first, again) => {
   }
   const f = FILTERS.find(f => f.id === id), single = PROJECTS[id] || WORKS[item]; if (f) filter = f;
   if (f) from = f.id;
-  else if (id === 'home') { from = null; filter = FILTERS[0]; }
   else if (id === 'archive') { from = 'archive'; filter = FILTERS[0]; }
   else if (single && !from) from = inArchive || archived.includes(id) ? 'archive' : 'projects';
-  const name = id === 'home' ? '' : f ? f.tag ? UI.tagged(TAGS[f.tag].name) : UI.projects : id === 'archive' ? UI.archive : inArchive ? WORKS[item].title : inGallery ? GALLERY[item]?.title || UI.gallery : id === 'about' ? UI.about : PROJECTS[id].title.replace('’', "'");
+  const name = f ? f.tag ? UI.tagged(TAGS[f.tag].name) : UI.projects : id === 'archive' ? UI.archive : inArchive ? WORKS[item].title : inGallery ? GALLERY[item]?.title || UI.gallery : id === 'about' ? UI.about : PROJECTS[id].title.replace('’', "'");
   document.title = name ? `${name} | ${UI.name}` : UI.name;
   tabIcon(PROJECTS[id]?.icon);
   const draw = () => {
-    [info.innerHTML, view.innerHTML] = id === 'home' ? homeView() : f ? projectsView(f) : id === 'archive' ? archiveView() : inArchive ? workView(item) : inGallery ? galleryView() : id === 'about' ? aboutView() : projectView(id, filter);
-    const here = id === 'archive' || inArchive || archived.includes(id) ? 'archive' : inGallery ? 'gallery' : id === 'about' || id === 'home' ? id : 'projects';
+    [info.innerHTML, view.innerHTML] = f ? projectsView(f) : id === 'archive' ? archiveView() : inArchive ? workView(item) : inGallery ? galleryView() : id === 'about' ? aboutView() : projectView(id, filter);
+    const here = id === 'archive' || inArchive || archived.includes(id) ? 'archive' : inGallery ? 'gallery' : id === 'about' ? id : 'projects';
     for (const a of document.querySelectorAll('[data-nav]')) a.dataset.nav === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-    root.classList.toggle('home', id === 'home');
+    root.classList.toggle('index', !!f);
     PROJECTS[id]?.paper ? root.dataset.paper = PROJECTS[id].paper : delete root.dataset.paper;
     wire();
     const back = again || !single && (PROJECTS[was] || was?.startsWith('archive/'));
@@ -471,7 +496,7 @@ history.scrollRestoration = 'manual';
 addEventListener('hashchange', () => route());
 
 /* Ways in from the cover: the dot, scrolling down, swiping up, or Enter */
-const goIn = () => { if (route.at === '') location.hash = 'home'; };
+const goIn = () => { if (route.at === '') location.hash = 'projects'; };
 const atEnd = () => page.scrollTop + page.clientHeight >= page.scrollHeight - 2;
 $('#go').addEventListener('click', goIn);
 page.addEventListener('wheel', e => { if (e.deltaY > 12 && atEnd()) goIn(); }, { passive: true });
@@ -492,7 +517,7 @@ const label = () => {
   $('#box').setAttribute('aria-label', UI.replay);
   $('#h1').setAttribute('aria-label', UI.hiLabel);
   const words = $('#h1 > span'), i = $('#i'); words.replaceChildren('H', i, UI.hi); i.removeAttribute('style');
-  $('#p').innerHTML = UI.cover; $('#go span').textContent = UI.go; $('#go').setAttribute('aria-label', UI.goLabel);
+  hush(); $('#p').innerHTML = `${sentence(lang)}<span class="belief">${UI.cover}</span>`; $('#go span').textContent = UI.go; $('#go').setAttribute('aria-label', UI.goLabel);
   for (const s of langButton.children) s.classList.toggle('on', s.lang.startsWith(lang));
   langButton.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
   langButton.lang = lang === 'zh' ? 'en' : 'zh-CN';
