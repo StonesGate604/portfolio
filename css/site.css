@@ -154,7 +154,7 @@ li:has(+li .first) .row{padding-bottom:22px}
 .turn{position:absolute;right:calc(var(--pad) - 11px);bottom:clamp(12px,3vh,36px);display:flex;align-items:center;justify-content:space-between;width:calc(clamp(200px,20vw,300px) + 22px);font-variant-numeric:tabular-nums;color:var(--soft)}
 
 /* Project */
-.hero .media{aspect-ratio:16/10}.hero .wide{aspect-ratio:16/9}.hero .plain{aspect-ratio:2/1;background:none}
+.hero .media{aspect-ratio:16/10}.hero .wide{aspect-ratio:16/9}
 .hero{margin-bottom:clamp(44px,5vw,80px)}
 .part{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--gap);margin-bottom:clamp(44px,5vw,80px)}
 .part .say,.part figure{grid-column:1/-1}
@@ -306,7 +306,7 @@ li:has(+li .first) .row{padding-bottom:22px}
 .rl .seam{stroke:var(--orange);stroke-width:4}.rl .visor{fill:none;stroke:#4a4a4a;stroke-width:9}.rl .tick{stroke:#bdbdba;stroke-width:4;stroke-linecap:round}.rl .tick.lit{stroke:var(--orange)}.rl .point{stroke:#fff;stroke-width:6;stroke-linecap:round}.rl .haze{fill:#f8f8f8;stroke:none}.rl .pulse{fill:none;stroke:var(--orange);stroke-width:4}.rl .nail{stroke:#6e6e6c;stroke-width:6;stroke-linecap:round}.rl .rope{stroke:#8a6f52;stroke-width:4}.rl .lead-line{stroke:#8d8d8a;stroke-width:2}.rl .swoosh{stroke:#ffb84d;stroke-width:12;stroke-linecap:round}
 .rl .track{fill:none;stroke:#dededb;stroke-width:14}.rl .run{stroke:var(--orange);stroke-width:14}.rl .run.thin-run{stroke-width:6}.rl .lead{fill:var(--orange);stroke:#fff;stroke-width:4}.rl .stop>circle{fill:#dededb;stroke:none;transition:fill .15s}.rl .stop path{fill:#5c5c5c;stroke:none}.rl .stop .o{fill:none;stroke:#5c5c5c;stroke-width:3}.rl .stop.lit>circle{fill:var(--orange)}.rl .stop.lit path{fill:#fff}.rl .stop.lit .o{fill:none;stroke:#fff}
 .rl .water{fill:#7db9cf;stroke:none}.rl .wave{fill:#a9d7e4;stroke:none}.rl .ice{fill:#dcf4f9;stroke:none}.rl .crack{stroke:#8fc9d8;stroke-width:2.5}.rl .mist{fill:#d9f1f6;stroke:none}.rl .mist.two{fill:#b9e4ee}.rl .mist.three{fill:#8fd0e0}.rl .shot{fill:#dc3f22;stroke:none}.rl .press{fill:#8d8d8a;stroke:none}.rl .press.lit{fill:var(--orange)}.rl .snap{stroke:var(--orange);stroke-width:5;stroke-linecap:round}.rl-move.grab>svg{cursor:ew-resize;touch-action:pan-y}.rl-move.tiny>svg{display:block;width:100%;margin-bottom:var(--s1)}
-.rl-move{position:relative}.rl-move.small{max-width:560px}.rl-hold{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;opacity:.45;transition:opacity .2s}.rl-hold:hover,.rl-hold:focus-visible{opacity:1}.rl-hold svg{display:block;width:20px;margin:auto;fill:none;stroke:#000;stroke-width:1.5}.rl-hold .off,.held .rl-hold .on{display:none}.held .rl-hold .off{display:inline}.rl .body{stroke:rgb(0 0 0/.45)}.rl .chip{fill:#0b7a83;stroke:none}.boards.rl .chip+.b{fill:#fff}.boards.rl .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;fill:#000}.rl image{mix-blend-mode:multiply}.rl.small{max-width:560px}.steps.of-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rl-move{position:relative}.rl-move.small{max-width:560px}.rl-hold{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;opacity:.45;transition:opacity .2s}.rl-hold:hover,.rl-hold:focus-visible{opacity:1}.rl-hold svg{display:block;width:20px;margin:auto;fill:none;stroke:#000;stroke-width:1.5}.rl-hold .off,.held .rl-hold .on{display:none}.held .rl-hold .off{display:inline}.rl .body{stroke:rgb(0 0 0/.45)}.rl .chip{fill:#0b7a83;stroke:none}.boards.rl .chip+.b{fill:#fff}.boards.rl .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;fill:#000}.rl.small{max-width:560px}.steps.of-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:767px){.vfc .part>figure:has(.boards){overflow-x:auto;min-width:0;max-width:calc(100vw - 2*var(--pad))}.boards{width:720px;max-width:none}.rl-move .boards{width:100%}.rl-move .boards.rl text{font-size:30px}.rl-move .boards.rl.small text{font-size:22px}.steps.of-5{grid-template-columns:1fr 1fr}}
 .vase-idea{display:block;width:100%;max-width:760px;height:auto;fill:none;stroke:#000;stroke-width:1}.vase-idea .full{fill:var(--orange);stroke:none}.vase-idea .go{stroke:var(--orange);stroke-width:1.6}.vase-idea .rule{stroke:rgb(0 0 0/.35)}.vase-idea text{fill:#000;stroke:none;font-size:15px}
 .folds{border-bottom:1px solid rgb(0 0 0/.2)}.folds details{border-top:1px solid rgb(0 0 0/.2)}.folds summary{display:flex;align-items:baseline;gap:14px;padding:16px 2px;cursor:pointer;list-style:none;font-size:15.5px;line-height:1.4}.folds summary::-webkit-details-marker{display:none}
@@ -361,7 +361,7 @@ html:lang(zh) :is(.papers>div p,.paper,.versus,.rings p){font-size:15.5px;line-h
 @media(prefers-reduced-motion:reduce){.vfc3d-dots button::before{animation:none}}
 @media(prefers-reduced-motion:reduce){.vfc3d-stage canvas,.vfc3d-stage img{transition:none!important}}
 /* The flow chart of Sustainable Memory (js/flow.js): one drawing for wide screens, one for phones */
-.flow{display:block;width:100%;height:auto;overflow:visible;font-size:15px}.flow text{fill:currentColor;text-anchor:middle;dominant-baseline:central}.flow .verb,.flow .group{fill:var(--soft,#5f5f5f);font-size:14px}.flow .group{text-anchor:start;font-weight:600}
+.flow{display:block;width:100%;height:auto;overflow:visible;font-size:15px}.flow text{fill:currentColor;text-anchor:middle;dominant-baseline:central}.flow .verb{fill:var(--soft,#5f5f5f);font-size:14px}
 .flow path{fill:none;stroke:currentColor}.flow .back{stroke-dasharray:4 4}.flow :is(rect,circle){fill:none;stroke:currentColor}.flow .on{fill:currentColor}.flow .on+text{fill:#fff;font-weight:600}.flow .tip{fill:currentColor;stroke:none}.flow.tall{display:none;font-size:13.5px}.flow.tall .verb{font-size:12.5px;text-anchor:start}
 /* Diagrams: cut-outs straight on the page, with real text beside them (js/diagrams.js) */
 .diagram{padding:clamp(12px,1.6vw,28px) 0;line-height:1.4}.diagram :is(ul,ol,dl,dd){margin:0;padding:0;list-style:none}
@@ -400,7 +400,6 @@ figure .cutout,.part.two figure .cutout{display:block;width:100%;height:auto;asp
 pre{margin:0;padding:18px 20px;overflow-x:auto;background:var(--panel);font:14px/1.6 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;letter-spacing:0;tab-size:2}
 .again{cursor:pointer}
 figure>.draw{aspect-ratio:4/3;padding:9%;background:var(--panel)}
-.hero .draw{padding:0 9%}
 figure img,figure video{width:100%;height:auto;background:var(--panel)}
 .part.two figure img{aspect-ratio:4/3;object-fit:cover}.part.two .wide img{aspect-ratio:auto}
 .part.two figure img.fit{object-fit:contain;padding:5%}

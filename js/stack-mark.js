@@ -16,8 +16,7 @@ const leaf = name => `<path class="leaf" data-leaf="${name}" fill="${COLOR[name]
 const SVG = `<svg viewBox="0 0 1116 1116"><defs><linearGradient id="sm-t" gradientUnits="userSpaceOnUse" x1="109" y1="1171" x2="640" y2="640">${[[0, 0], [.16, .1], [.44, .5], [.62, .85], [.76, 1]].map(([o, a]) => `<stop offset="${o}" stop-color="#181b21" stop-opacity="${a}"/>`).join('')}</linearGradient><mask id="sm-h" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1900" height="1900"><path fill="#fff" d="M-300-300H1600V1600H-300Z"/><path d="${RING}"/></mask></defs>
 <g transform="translate(-24.8 -1.4) scale(.8924)"><g mask="url(#sm-h)">${['green', 'purple', 'blue', 'red'].map(leaf).join('')}</g><path fill="url(#sm-t)" d="${LINE}"/>${leaf('orange')}${leaf('yellow')}</g></svg>`;
 
-const SHUT = 300, STEP = 110, OPEN = 620;
-export const LASTS = SHUT + STEP * 5 + OPEN;
+const SHUT = 300, STEP = 110, OPEN = 620, LASTS = SHUT + STEP * 5 + OPEN;
 export const fire = box => {
   let pen = box.querySelector('.live');
   if (!pen) { pen = document.createElement('div'); pen.className = 'live'; pen.setAttribute('aria-hidden', 'true'); pen.innerHTML = SVG; box.append(pen); }

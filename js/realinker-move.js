@@ -12,7 +12,7 @@ const flame = (t, w, h, seed = 0) => {
 };
 /* The fire around the sword: tongues along both edges that bend back toward the tip */
 const blaze = (t, w, grow) => {
-  const side = s => [...Array(5)].map((_, i) => { const y = s < 0 ? 200 - i * 44 : 24 + i * 44, up = s < 0 ? -1 : 1, out = w + (13 + 9 * Math.sin(t * 9 + i * 1.9 + s)) * grow; return s < 0 ? `Q${n(-w - 6)} ${y - 12} ${n(-out - 8)} ${n(y - 62)}Q${n(-w - 2)} ${y - 40} ${n(-w)} ${y - 44}` : `Q${n(w + 2)} ${y - 4} ${n(out + 8)} ${n(y - 18)}Q${n(w + 6)} ${n(y + 30)} ${n(w)} ${y + 44}`; }).join('');
+  const side = s => [...Array(5)].map((_, i) => { const y = s < 0 ? 200 - i * 44 : 24 + i * 44, out = w + (13 + 9 * Math.sin(t * 9 + i * 1.9 + s)) * grow; return s < 0 ? `Q${n(-w - 6)} ${y - 12} ${n(-out - 8)} ${n(y - 62)}Q${n(-w - 2)} ${y - 40} ${n(-w)} ${y - 44}` : `Q${n(w + 2)} ${y - 4} ${n(out + 8)} ${n(y - 18)}Q${n(w + 6)} ${n(y + 30)} ${n(w)} ${y + 44}`; }).join('');
   return `M${-w} 200${side(-1)}Q${n(-w * .5)} ${n(-30 - 30 * grow)} ${n(5 * Math.sin(t * 8))} ${n(-34 - 34 * grow - 6 * Math.sin(t * 11))}Q${n(w * .7)} -20 ${w} 24${side(1)}Q${w} 232 0 236Q${-w} 232 ${-w} 200Z`;
 };
 
@@ -41,7 +41,7 @@ const parts = box => {
 
 const dialAt = t => t < 3.8 ? go(t, .7, 3.1, 0, 1) : go(t, 4.4, 6.8, 1, 0);
 const swing = (q, far) => q < 0 || q > .7 ? 0 : q < .25 ? -14 * ease(q / .25) : q < .4 ? -14 + (far + 14) * ((q - .25) / .15) ** 2 : far * (1 - ease((q - .4) / .3));
-const press = (s, t, warm) => { const d = hump(t, .5, .65, .8, 1), r = 160 * ease(at(t, .75, 1.7)); s.set('press', 'r', 10 - 3 * d); s.set('wipe', 'r', r); s.set('edge', 'r', r); s.el.press.classList.toggle('lit', t > .7); };
+const press = (s, t) => { const d = hump(t, .5, .65, .8, 1), r = 160 * ease(at(t, .75, 1.7)); s.set('press', 'r', 10 - 3 * d); s.set('wipe', 'r', r); s.set('edge', 'r', r); s.el.press.classList.toggle('lit', t > .7); };
 
 const SCENES = {
   dial: { long: 7.4, still: 1.9, drag: x => (x - 130) / 640, find: v => { let a = .7, b = 3.1; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; dialAt(m) < v ? a = m : b = m; } return a; }, draw: (t, s, free) => {

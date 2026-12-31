@@ -3,7 +3,6 @@
 import * as T from '../../vendor/three.module.min.js'
 import MODEL from './model.js'
 
-const INK = 0x1b1b1b
 const SCREEN = { w: 528, h: 297, z: 18.2 }
 // Model axes: screen right is +Y, screen up is -X, up is +Z.
 export const CONTROLS = {

@@ -1,4 +1,4 @@
-/* Two languages. The first visit follows the browser, after that the visitor's choice is kept. ?lang=zh or ?lang=en in the address wins. */
+/* Two languages. The first visit is in English, after that the visitor's choice is kept. ?lang=zh or ?lang=en in the address wins. */
 import * as P from './projects.js';
 import * as A from './archive.js';
 import * as G from './gallery.js';
@@ -6,9 +6,9 @@ import * as B from './about.js';
 import * as ZH from './zh.js';
 
 const EN = {
-  name: 'Zekai Wang', home: 'Home', projects: 'Projects', archive: 'Archive', gallery: 'Gallery', about: 'About me',
+  name: 'Zekai Wang', projects: 'Projects', archive: 'Archive', gallery: 'Gallery', about: 'About me',
   filterGallery: 'Filter the gallery', openPicture: name => `Open ${name}`, close: 'Close', previous: 'Previous', next: 'Next',
-  allProjects: 'All projects', undated: 'Undated', replay: 'Replay the intro', contact: 'Contact', seeWork: 'See my work in',
+  allProjects: 'All projects', undated: 'Undated', replay: 'Replay the intro', contact: 'Contact',
   filterProjects: 'Filter projects by tag', filterArchive: 'Filter the archive', main: 'Main', back: 'Back to the box',
   year: 'Year', role: 'My role', team: 'With', tags: 'Tags', context: 'Context', status: 'Status', when: 'Timeline', tools: 'Tools', ongoing: 'In progress', ongoingNote: 'Projects marked “In progress” are still being made. I keep updating their pages.', links: 'Links',
   nextProject: 'Next project', nextWork: 'Next in the archive', tagged: name => `${name} projects`,

@@ -102,7 +102,7 @@ const table = () => {
   const top = cut(Z.plate), low = cut(Z.plate - 1);
   const F = Z.frame, B = Z.beam, A = Z.arduino;
   /* Corner brackets, pulled out from the corner they close */
-  const left = [-6, 0], right = [6, 0], p3 = (u, v, z, [dx, dy]) => { const p = at(u, v, z); return [p[0] + dx, p[1] + dy]; };
+  const p3 = (u, v, z, [dx, dy]) => { const p = at(u, v, z); return [p[0] + dx, p[1] + dy]; };
   const L = (o, c) => {
     const f = (u, v, U, V, fill) => poly([p3(u, v, F - 17, o), p3(U, V, F - 17, o), p3(U, V, F + 11, o), p3(u, v, F + 11, o)], fill);
     return c === 'left' ? f(-1, 31, -1, 35, '#efefef') + f(-1, 35, 3, 35, SHEET[1]) + screw(p3(1, 35, F - 6, o)) : f(45, -3, 49, -3, '#efefef') + f(49, -3, 49, 1, SHEET[2]) + screw(p3(49, -1, F - 6, o));

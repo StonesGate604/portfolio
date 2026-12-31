@@ -6,9 +6,9 @@
    WORKS      same shape as in archive.js; facts: [text, …] in the same order, figs: [[caption, alt], …] */
 
 export const UI = {
-  name: '王泽楷', home: '首页', projects: '项目', archive: '作品档案', gallery: '画廊', about: '关于我',
+  name: '王泽楷', projects: '项目', archive: '作品档案', gallery: '画廊', about: '关于我',
   filterGallery: '筛选画廊', openPicture: name => `打开大图：${name}`, close: '关闭', previous: '上一张', next: '下一张',
-  allProjects: '全部项目', undated: '年份未标', replay: '重看开场', contact: '联系方式', seeWork: '按方向看作品',
+  allProjects: '全部项目', undated: '年份未标', replay: '重看开场', contact: '联系方式',
   filterProjects: '按标签筛选项目', filterArchive: '筛选作品', main: '主导航', back: '回到盒子',
   year: '年份', role: '我的工作', team: '合作者', tags: '标签', context: '背景', status: '进度', when: '时间', tools: '工具', ongoing: '进行中', ongoingNote: '标着“进行中”的项目还在做，页面会继续更新。', links: '链接',
   nextProject: '下一个项目', nextWork: '下一件作品', tagged: name => `${name}${/[A-Z]$/.test(name) ? ' ' : ''}项目`,

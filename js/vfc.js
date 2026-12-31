@@ -140,7 +140,7 @@ const gunModel = async (el, lost) => {
   slab(bar, 0, 0, -472.2, 0);
   const box = (m, w, l, h, x, y, z) => slab(new T.BoxGeometry(w, l, h), m, x, y, z);
   box(4, 10, EXT - 8, .6, 0, -472 - EXT / 2, 57.2);
-  for (const s of [-1, 1]) { const mid = 96.5 + s * 21; box(5, 17, 3, 29, 0, -471, mid); box(3, 1.6, 3.4, 11, 0, -470.8, mid + s * 5); for (const x of [-4.7, 4.7]) { const c = slab(new T.CylinderGeometry(2, 2, 3.4, 20), 3, x, -470.8, mid - s * 9); } }
+  for (const s of [-1, 1]) { const mid = 96.5 + s * 21; box(5, 17, 3, 29, 0, -471, mid); box(3, 1.6, 3.4, 11, 0, -470.8, mid + s * 5); for (const x of [-4.7, 4.7]) slab(new T.CylinderGeometry(2, 2, 3.4, 20), 3, x, -470.8, mid - s * 9); }
   box(2, 14, 3, 10, 0, -471, 96.5);
 
   /* Printed words */

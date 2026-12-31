@@ -26,7 +26,6 @@ const clip = (m, alt, controls) => {
 };
 /* A drawing that draws itself when it comes into view; a click draws it again */
 const drawn = (m, alt) => `<div class="draw${m.loop ? '' : ' again'}" data-draw="${m.draw}" ${m.loop ? 'role="img"' : 'role="button" tabindex="0"'} aria-label="${alt}"></div>`;
-/* The playable F'all cabinet, filled in by js/fall.js */
 /* A web prototype that runs in the page, see js/window.js */
 const windowed = a => `<div class="app" data-app="${a.url}"${a.title ? ` data-title="${a.title}"` : ''}><div class="screen">${pic({ img: a.img }, a.alt)}<button type="button" class="start">${UI.app.start}</button></div>
   <div class="bar"><span class="ctl" hidden><button type="button"></button><button type="button">${UI.app.close}</button></span><a href="${a.url}" target="_blank" rel="noopener">${UI.app.tab}</a></div><p class="note" role="status" hidden></p></div>`;
@@ -98,7 +97,7 @@ const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTR
   `<div class="filters" role="group" aria-label="${UI.filterArchive}">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${name}<small>${rows.filter(r => !k || r.kinds.includes(k)).length}</small></button>`).join('')}</div>
   <div class="archive"><ol class="rows">${rowsHTML()}</ol><div class="peek" aria-hidden="true"><img alt=""></div></div>${foot()}`];
 
-const figure = f => `<figure${f.wide || f.at ? ` class="${f.at || 'wide'}"` : ''}>${f.label ? `<p class="label">${f.label}</p>` : ''}${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
+const figure = f => `<figure${f.at ? ` class="${f.at}"` : ''}>${f.label ? `<p class="label">${f.label}</p>` : ''}${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
 /* One part of a long page: its title and words, then its pictures */
 const section = (s, stage, tag) => `<section class="part ${s.layout || ''}${s.sub ? ' sub' : ''}"${stage ? ` data-stage="${stage}"` : ''}>${tag ? `<p class="tag">${tag}</p>` : ''}${s.h ? `<div class="say"><h${s.sub ? 3 : 2}>${s.h}</h${s.sub ? 3 : 2}>${s.p.map(t => `<p>${t}</p>`).join('')}</div>` : ''}${s.app ? windowed(s.app) : ''}${(s.figs || []).map(figure).join('')}</section>`;
 /* A name in the list beside a long page. A list of names is a stage of the process, then the parts in it; they show while that stage is being read. */
@@ -115,7 +114,7 @@ const projectView = (id, f) => {
   return [`${backLink()}
     ${made ? `<p class="name">${p.title}</p>` : `<h1>${p.title}${ongoing(p)}</h1><p class="lede">${p.line}</p>${tryIt(p)}
     ${sheet}`}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(chapter).join('')}</nav>` : ''}`,
-  `<article${p.look ? ` class="${p.look}"` : ''}>${made ? `<header class="open"><h1>${p.title}${ongoing(p)}</h1><div><p class="lede">${p.line}</p>${tryIt(p)}</div></header>` : ''}<figure class="hero"><div class="media${p.cover.ground ? ' wide' : p.cover.draw ? ' plain' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model === 'strokes' ? '<div data-strokes></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+  `<article${p.look ? ` class="${p.look}"` : ''}>${made ? `<header class="open"><h1>${p.title}${ongoing(p)}</h1><div><p class="lede">${p.line}</p>${tryIt(p)}</div></header>` : ''}<figure class="hero"><div class="media${p.cover.ground ? ' wide' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model === 'strokes' ? '<div data-strokes></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
     ${made ? sheet : ''}${p.parts.map((s, i) => section(s, made ? '' : stages(p)[i], names[i])).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };

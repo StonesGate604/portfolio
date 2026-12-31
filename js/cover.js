@@ -29,7 +29,6 @@ const FALLS=[99,355,21,162,143],NEAR=[250,6,83];             // starting throws;
 
 /* World: X runs down-right, Y up-right, Z up; 1 unit = 1 Figma px along the axes / ISO. Camera is isometric. */
 const S=82.64,H=77.95,ISO=sqrt(2/3),PX=1/ISO;
-const flat=(x,y,z)=>[(x+y)*Math.SQRT1_2,(x-y)*ISO/2-z*ISO]; // world -> screen, origin under the box
 const random=seed=>()=>(seed=seed*16807%2147483647)/2147483647;
 
 /* A damped spring, stepped with the rest; kick() adds speed */
@@ -62,7 +61,7 @@ const simulate=(seed,lid)=>{
   b.quaternion.setFromEuler(rnd()*6.28,rnd()*6.28,rnd()*6.28);
   b.angularVelocity.set((rnd()-.5)*6,5+rnd()*7,(rnd()-.5)*6);
   world.addBody(b);
-  const box=new Float32Array((N+1)*7),bits=[],hits=[];let kicks=RATTLE.slice(),kicked=0,popped=0,turn=1,last=-1;
+  const box=new Float32Array((N+1)*7),bits=[],hits=[];let kicks=RATTLE.slice(),kicked=0,popped=0,last=-1;
   const throwBits=(count,t,at,make)=>{for(let i=0;i<count;i++){const r=.022+rnd()*.03,c=new CANNON.Body({mass:.01,material:mBit,shape:new CANNON.Sphere(r),collisionFilterGroup:4,collisionFilterMask:1,angularDamping:.5,linearDamping:.05});
     const {p,v,col}=make(i,at);c.position.set(...p);c.velocity.set(...v);world.addBody(c);bits.push({body:c,r,col,t0:t,path:[]})}};
   const start=Math.round(DROP.at/DT);
@@ -72,7 +71,7 @@ const simulate=(seed,lid)=>{
       if(!popped&&t>=POP+.02){popped=1;const o=b.position.vadd(new CANNON.Vec3(0,0,.35));
         throwBits(18,t,o,(i,o)=>{const a=rnd()*6.28,s=1+rnd()*4;return{p:[o.x+cos(a)*.2,o.y+sin(a)*.2,o.z],v:[cos(a)*s,sin(a)*s,6+rnd()*6.5],col:['#e05b32','#e87330','#f69922','#ffad49'][i%4]}})}
       if(!kicked&&lid.hit&&t>=lid.hit){kicked=1;b.velocity.z+=4.6;b.angularVelocity.x+=1.8;b.angularVelocity.y-=1.8}
-      const vz=b.velocity.z,avx=b.angularVelocity.length();world.step(DT);
+      const vz=b.velocity.z;world.step(DT);
       const dv=b.velocity.z-vz+G*DT;
       if(dv>1.2){ // a collision: remember how hard it was
         const h=hits[hits.length-1];
@@ -117,7 +116,7 @@ const logo=new THREE.Group();boxG.add(logo);
 logo.matrixAutoUpdate=false;logo.matrix.makeBasis(new THREE.Vector3(0,PX,0),new THREE.Vector3(0,0,-PX),new THREE.Vector3(1,0,0)).setPosition(a+.3,-a+6.88*PX,h-4.45*PX);
 const k=new THREE.Shape([[0,55.54],[0,0],[13.4,0],[13.4,34.69],[42.5,0],[52.77,8.62],[13.4,55.54]].map(p=>new THREE.Vector2(...p)));
 logo.add(new THREE.Mesh(new THREE.ShapeGeometry(k),paint('#fff',THREE.DoubleSide)));
-const rings=(list,mat=0)=>{const g=new THREE.Group();list.forEach(([r,c],i)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,40),paint(c,THREE.DoubleSide));m.position.z=i*.25;g.add(m)});return g};
+const rings=list=>{const g=new THREE.Group();list.forEach(([r,c],i)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,40),paint(c,THREE.DoubleSide));m.position.z=i*.25;g.add(m)});return g};
 const eye=rings([[9.45,'#e05b32'],[7.67,'#e87330'],[5.61,'#f69922'],[3.74,'#ffad49']]);eye.position.set(43.32,46.01,.2);logo.add(eye);
 /* lid: hinged on the back-left edge, plus its front lip */
 const hinge=new THREE.Group();hinge.position.set(-a,0,h);boxG.add(hinge);
@@ -176,7 +175,7 @@ const record=seed=>{
   for(const e of hits)on(e.t,()=>sq.kick(9.5*min(1.1,e.v/hard)));
   on(POP,()=>sq.kick(6));
   on(lid.hit,()=>sq.kick(-7));
-  bounces.forEach((b,i)=>on(b.t,()=>{const f=b.v/bounces[0].v;pr.kick(14*f);ds.kick(17*f)}));
+  bounces.forEach(b=>on(b.t,()=>{const f=b.v/bounces[0].v;pr.kick(14*f);ds.kick(17*f)}));
   for(let n=0;n<=N;n++){
     for(const f of events.get(n)||[])f();
     squash[n]=sq.step();press[n]=pr.step();dotS[n]=ds.step();}

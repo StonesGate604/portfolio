@@ -4,7 +4,7 @@
 import * as T from '../vendor/three.module.min.js';
 
 /* The part of the drawing the still cover shows, in model millimetres: left, right, bottom, top */
-export const FRAME = [-346, 478, -201, 352];
+const FRAME = [-346, 478, -201, 352];
 const LINE = .75, LIFT = .3, BUTT = [0, 640, 50];   // it turns about the shoulder end of the stock
 const PULL = .09, EVERY = .1, SETTLE = 1.1; // seconds: finger to first shot, shot to shot (600 a minute), last shot to rest
 const [R, U, D] = (() => {  // the camera's right, up and towards-the-viewer, isometric like the other covers

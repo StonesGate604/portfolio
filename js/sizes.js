@@ -297,7 +297,6 @@ export default {
  "assist-map": [1600, 1069],
  "assist-health": [1600, 857],
  "assist-lightning": [1600, 1035],
- "assist-webcam": [165, 83],
  "assist-board": [653, 588],
  "assist-computer": [377, 427],
  "assist-stack": [814, 815],

@@ -18,7 +18,6 @@ const blink = box => penOf(box).querySelectorAll('.lid').forEach(l => l.animate(
 
 let timers = [];
 const plan = steps => { timers.forEach(clearTimeout); timers = steps.map(([at, f]) => setTimeout(f, at)); };
-export const LASTS = 3600;
 export const fire = (box, hover) => {
   mount(box);
   if (!hover) { plan([[250, () => blink(box)], [800, () => look(box, -52, 0)], [1650, () => look(box, 58, 0)], [2500, () => look(box, 0, 0)], [2850, () => blink(box)], [3130, () => blink(box)]]); return; }
