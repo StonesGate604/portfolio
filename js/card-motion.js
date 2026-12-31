@@ -52,7 +52,7 @@ const near = new IntersectionObserver(list => {
   for (const { target, isIntersecting: on } of list) if (on) { near.unobserve(target); if (!still.matches && matchMedia('(hover: hover)').matches) moverOf(target).load(); }
 }, { rootMargin: '400px' });
 /* These covers move by themselves once, when they come into view, one after the other */
-const LASTS = { table: 6400, stack: 1600, robocam: 3600 }, shown = new Set();
+const LASTS = { table: 6400, stack: 2460, robocam: 3600 }, shown = new Set();
 let line = [], turnTimer;
 const cue = new IntersectionObserver(list => {
   for (const { target: c, isIntersecting: on } of list) { line = line.filter(x => x !== c); if (on) line.push(c); }
