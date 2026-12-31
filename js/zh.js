@@ -155,7 +155,7 @@ export const PROJECTS = {
     line: '一个 AI 工作台，让一个人和一支 AI 专家团队一起做出硬件产品。',
     alt: '动画：九个方块角色组成的 AI 团队落下来叠在一起，旁边是中文标题',
     heroCap: '开场动画，标题是“一个想法，全队到齐。”标志和角色来自产品本身。',
-    role: '概念、UX、UI，以及 AI 辅助的前端开发', context: '在观点跃迁（上海）实习期间完成', status: '可交互的概念原型，进行中',
+    role: '概念、UX、UI，以及 AI 辅助的前端开发', context: '始于在观点跃迁（上海）的实习，之后独立继续', status: '可交互的概念原型，进行中',
     demo: { url: 'https://stonesgate604.github.io/StackAnyway/', label: '试玩原型', note: '新标签页打开，建议用电脑。', here: '就在这一页里运行。' },
     when: '2026 年 7 月访谈，12 月做原型', tools: 'React、Codex、Claude',
     chapters: ['为什么做', '是什么', '调研', '问题', '解决方案', '例子', '关键取舍', '哪些是真的', '测试计划', '反思'],

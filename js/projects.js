@@ -54,7 +54,7 @@ export const PROJECTS = {
     cut: 'cover-stack', cover: { video: 'stack-en', img: 'stack-team-en', ground: '#e4e3db', bare: true },
     alt: 'Animation: nine block-shaped characters, the AI team, drop in and stack up beside the title “One idea, full team.”',
     heroCap: 'Intro animation. The logo and the characters come from the product.',
-    role: 'Concept, UX, UI, front-end with AI assistance', context: 'Internship at Stack Anyway, Shanghai', status: 'Interactive concept prototype, in progress',
+    role: 'Concept, UX, UI, front-end with AI assistance', context: 'Started in my internship at Stack Anyway, Shanghai, then continued on my own', status: 'Interactive concept prototype, in progress',
     demo: { url: 'https://stonesgate604.github.io/StackAnyway/en/', label: 'Try the prototype', note: 'New tab, best on a computer.', here: 'Runs on this page.' },
     links: [['Process blog', 'https://quilted-value-83d.notion.site/Stack-Anyway-behind-the-screens-4460213a130b8159a0d9cd33d3f55b7b'], ['Code on GitHub', 'https://github.com/StonesGate604/StackAnyway']],
     look: 'vfc wk case', when: 'Interviews July 2026, prototype December 2026', tools: 'React, Codex, Claude',
