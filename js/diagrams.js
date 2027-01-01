@@ -6,6 +6,7 @@ import { strokes } from './strokes.js';
 import SIZES from './sizes.js';
 import { system } from './system.js';
 import { flow } from './flow.js';
+import { robocam } from './robocam.js';
 import { rehab } from './rehab.js';
 import { slingshot } from './slingshot.js';
 
@@ -60,7 +61,7 @@ const vase = lang => {
 const boards = lang => {
   const zh = lang === 'zh', box = (x, y, w, h, a, b) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/><text class="b" x="${x + 16}" y="${y + 29}">${a}</text><text x="${x + 16}" y="${y + 50}">${b}</text>`;
   const tip = (x, y, c = 'd') => `<path class="tip-${c}" d="M${x} ${y}l-9 -4.5v9z"/>`;
-  return `<svg class="boards" viewBox="0 0 900 400" role="img" aria-hidden="true"><rect class="ring" x="286" y="20" width="298" height="360"/><text x="304" y="52">${zh ? '主控板' : 'Main control board'}</text>
+  return `<svg class="boards wide-only" viewBox="0 0 900 400" role="img" aria-hidden="true"><rect class="ring" x="286" y="20" width="298" height="360"/><text x="304" y="52">${zh ? '主控板' : 'Main control board'}</text>
     ${box(1, 76, 178, 68, zh ? '电脑' : 'Computer', 'USB-C')}${box(1, 286, 178, 68, zh ? '5 V 电源' : '5 V power', zh ? '圆形电源接口' : 'DC jack')}
     ${box(304, 76, 262, 68, zh ? 'USB 集线器' : 'USB hub', 'CH334R')}${box(304, 181, 262, 68, zh ? '控制器' : 'Controller', 'XIAO ESP32-S3')}${box(304, 286, 262, 68, zh ? '电源分路' : 'Power branches', zh ? '每一路都有保险丝' : 'Each with its own fuse')}
     ${box(700, 76, 198, 68, zh ? '摄像头' : 'Camera', zh ? 'OV5693，500 万像素' : 'OV5693, 5 MP')}${box(700, 181, 198, 68, zh ? '舵机' : 'Servos', zh ? 'SC09，共用一条数据线' : 'SC09, one shared line')}${box(700, 286, 198, 68, zh ? '脸部灯板' : 'Face board', zh ? '72 颗 LED' : '72 LEDs')}
@@ -77,7 +78,8 @@ export const diagram = (name, lang) => {
   if (name.startsWith('rehab-')) return rehab(name.slice(6), lang);
   if (name.startsWith('rl-')) return realinker(name.slice(3), lang);
   if (name.startsWith('stack-')) return stack(name.slice(6), lang);
-  if (name === 'robocam-boards') return boards(lang);
+  if (name === 'robocam-boards') return boards(lang) + robocam('boards', lang);
+  if (name.startsWith('robocam-')) return robocam(name.slice(8), lang);
   if (name === 'vase-idea') return vase(lang);
   if (name.startsWith('strokes-')) return strokes(name.slice(8), lang);
   if (name.startsWith('trap-')) return trap(name.slice(5), lang);
