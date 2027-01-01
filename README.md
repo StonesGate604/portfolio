@@ -31,6 +31,7 @@ python3 -m http.server 8000
 | A drawing or game with code of its own, fetched on one page only | `PARTS` in `js/app.js` |
 | F’all’s playable cabinet: buttons, loading, when it stops | `js/fall.js`; the 3D cabinet and the Unity game are in `assets/fall/` |
 | A “try it” button on a project page | `demo` in `js/projects.js`, with its own address and words in `js/zh.js` |
+| RoboCam’s next version: who does what, the eyes, the clamp | `js/robocam.js` |
 | Stack Anyway’s two diagrams | `js/stack.js` |
 | co-Stroke: the drawing at the top, papers, tables and diagram | `js/strokes.js`; the recorded strokes are in `js/strokes-data.js`. The prototype that runs in the page is `assets/costroke/index.html`, a copy of `ui-prototype/index.html` in the co-Stroke repository |
 | Stages of the process in the list beside a page | `chapters`, as lists: the stage, then its parts |
