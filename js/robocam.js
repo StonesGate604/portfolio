@@ -3,9 +3,19 @@
 
 const tip = (x, y, a = 0, c = 'd') => `<path class="tip-${c}" d="M0 0l-9 -4.5v9z" transform="translate(${x} ${y}) rotate(${a})"/>`;
 
+const box = (x, y, w, h, a, b) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/><text class="b" x="${x + 16}" y="${y + 29}">${a}</text><text x="${x + 16}" y="${y + 50}">${b}</text>`;
+const small = (x, y, w, a, b) => `<rect x="${x}" y="${y}" width="${w}" height="58"/><text class="b" x="${x + 12}" y="${y + 25}">${a}</text><text x="${x + 12}" y="${y + 45}">${b}</text>`;
+
+/* The second version's two boards, upright for a phone; the wide drawing is in js/diagrams.js */
+const boards = zh => `<svg class="boards small-only" viewBox="0 0 360 590" role="img" aria-hidden="true"><rect class="ring" x="20" y="96" width="339" height="200"/><text x="32" y="120">${zh ? '主控板' : 'Main control board'}</text>
+  ${small(32, 1, 145, zh ? '电脑' : 'Computer', 'USB-C')}${small(199, 1, 148, zh ? '5 V 电源' : '5 V power', zh ? '圆形电源接口' : 'DC jack')}
+  ${small(32, 134, 145, zh ? 'USB 集线器' : 'USB hub', 'CH334R')}${small(199, 134, 148, zh ? '电源分路' : 'Power branches', zh ? '各有保险丝' : 'One fuse each')}${small(32, 222, 145, zh ? '控制器' : 'Controller', 'XIAO ESP32-S3')}
+  ${small(76, 338, 226, zh ? '摄像头' : 'Camera', zh ? 'OV5693，500 万像素' : 'OV5693, 5 MP')}${small(76, 426, 226, zh ? '舵机' : 'Servos', zh ? 'SC09，共用一条数据线' : 'SC09, one shared line')}${small(76, 514, 226, zh ? '脸部灯板' : 'Face board', zh ? '72 颗 LED' : '72 LEDs')}
+  <path d="M168 59V125M104 192V213M32 163H8V367H67M48 280V543H67M48 455H67"/><path class="pow" d="M273 59V125M330 192V543H311M330 455H311"/>
+  ${tip(168, 134, 90)}${tip(104, 222, 90)}${tip(76, 367)}${tip(76, 455)}${tip(76, 543)}${tip(273, 134, 90, 'p')}${tip(302, 455, 180, 'p')}${tip(302, 543, 180, 'p')}</svg>`;
+
 const split = zh => {
-  const box = (x, y, w, h, a, b) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/><text class="b" x="${x + 16}" y="${y + 29}">${a}</text><text x="${x + 16}" y="${y + 50}">${b}</text>`;
-  return `<svg class="boards" viewBox="0 0 900 400" role="img" aria-hidden="true">
+  return `<svg class="boards wide-only" viewBox="0 0 900 400" role="img" aria-hidden="true">
     <rect class="ring" x="1" y="20" width="226" height="360"/><text x="19" y="52">${zh ? '电脑' : 'Computer'}</text>
     ${box(19, 76, 190, 68, zh ? '听懂' : 'Understands', zh ? '把语音变成文字' : 'Turns speech into text')}${box(19, 181, 190, 68, zh ? '思考' : 'Thinks', zh ? 'Claude 或 Codex' : 'Claude or Codex')}${box(19, 286, 190, 68, zh ? '说话' : 'Speaks', zh ? '用电脑自己的喇叭' : 'With its own speaker')}
     <rect class="ring" x="414" y="20" width="485" height="360"/><text x="432" y="52">RoboCam</text>
@@ -13,7 +23,14 @@ const split = zh => {
     ${box(697, 76, 184, 68, zh ? '看' : 'Sees', zh ? '摄像头' : 'Camera')}${box(697, 181, 184, 68, zh ? '听' : 'Hears', zh ? '两颗麦克风' : 'Two microphones')}${box(697, 286, 184, 68, zh ? '表达' : 'Responds', zh ? '三个电机，两只眼睛' : 'Three motors, two eyes')}
     <path d="M236 110H423M697 110H641M532 153V277M664 215H697M664 215V305H641M632 335H688"/><path class="pow" d="M227 128H423"/>
     ${tip(227, 110, 180)}${tip(432, 110)}${tip(432, 128, 0, 'p')}${tip(632, 110, 180)}${tip(532, 144, -90)}${tip(532, 286, 90)}${tip(632, 305, 180)}${tip(697, 335)}
-    <text x="320" y="98" text-anchor="middle">USB-C</text></svg>`;
+    <text x="320" y="98" text-anchor="middle">USB-C</text></svg>
+    <svg class="boards small-only" viewBox="0 0 360 600" role="img" aria-hidden="true"><rect class="ring" x="1" y="1" width="358" height="240"/><text x="14" y="26">${zh ? '电脑' : 'Computer'}</text>
+    ${small(14, 38, 332, zh ? '听懂' : 'Understands', zh ? '把语音变成文字' : 'Turns speech into text')}${small(14, 104, 332, zh ? '思考' : 'Thinks', zh ? 'Claude 或 Codex' : 'Claude or Codex')}${small(14, 170, 332, zh ? '说话' : 'Speaks', zh ? '用电脑自己的喇叭' : 'With its own speaker')}
+    <rect class="ring" x="1" y="310" width="358" height="289"/><text x="14" y="335">RoboCam</text><text x="206" y="280">USB-C</text>
+    ${small(14, 348, 332, zh ? 'USB 集线器' : 'USB hub', zh ? '合并摄像头和控制器' : 'Joins camera and chip')}${small(14, 438, 150, zh ? '看' : 'Sees', zh ? '摄像头' : 'Camera')}${small(196, 438, 150, zh ? '控制器' : 'Controller', 'ESP32-S3')}
+    ${small(14, 528, 150, zh ? '听' : 'Hears', zh ? '两颗麦克风' : 'Two microphones')}${small(196, 528, 150, zh ? '表达' : 'Responds', zh ? '电机和眼睛' : 'Motors and eyes')}
+    <path d="M172 250V339M89 438V415M271 415V429M164 557H180V467H187M271 496V519"/><path class="pow" d="M190 241V339"/>
+    ${tip(172, 241, -90)}${tip(172, 348, 90)}${tip(190, 348, 90, 'p')}${tip(89, 406, -90)}${tip(271, 406, -90)}${tip(271, 438, 90)}${tip(196, 467)}${tip(271, 528, 90)}</svg>`;
 };
 
 /* One eye each, lit dots marked with # */
@@ -50,10 +67,10 @@ const clamp = zh => {
     <path class="go" d="M592 262A100 100 0 0 1 548 356"/>${tip(546, 357, 154, 'p')}`;
   const at = [[650, 116], [650, 208], [650, 246], [650, 396], [650, 471], [240, 253], [240, 516]];
   const dots = [[408, 122], [410, 210], [555, 240], [492, 340], [446, 462], [292, 250], [374, 500]];
-  return `<svg class="boards wide-only" viewBox="0 0 900 560" role="img" aria-hidden="true">${art}<path class="rule" d="M516 120H640M448 204H640M568 240H640M500 342L530 400H640M426 430L450 466H640M314 257H250M330 520H250"/>
+  return `<svg class="boards wide-only" viewBox="34 40 826 524" role="img" aria-hidden="true">${art}<path class="rule" d="M516 120H640M448 204H640M568 240H640M500 342L530 400H640M426 430L450 466H640M314 257H250M330 520H250"/>
     ${names.map(([a, b], i) => { const [x, y] = at[i], end = x < 300 ? ' text-anchor="end"' : ''; return `<text class="b" x="${x}" y="${y}"${end}>${a}</text>${b ? `<text x="${x}" y="${y + 21}"${end}>${b}</text>` : ''}`; }).join('')}</svg>
     <div class="small-only"><svg class="boards" viewBox="270 44 350 516" aria-hidden="true">${art}${dots.map(([x, y], i) => `<circle class="num" cx="${x}" cy="${y}" r="12"/><text class="b" x="${x}" y="${y + 5.5}" text-anchor="middle">${i + 1}</text>`).join('')}</svg>
     <ol class="named">${names.map(([a, b]) => `<li><b>${a}</b>${b ? ` <span>${b}</span>` : ''}</li>`).join('')}</ol></div>`;
 };
 
-export const robocam = (name, lang) => ({ split, eyes, clamp })[name](lang === 'zh');
+export const robocam = (name, lang) => ({ boards, split, eyes, clamp })[name](lang === 'zh');
