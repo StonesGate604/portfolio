@@ -56,7 +56,7 @@ let follow; const grown = new ResizeObserver(() => follow?.());
 const wireChapters = () => {
   follow = null; grown.disconnect();
   const list = $('.chapters', info), keys = list ? [...list.querySelectorAll('[data-part], .phase-name:only-child')] : [], leads = list ? [...list.querySelectorAll('.phase-name')] : [];
-  const parts = [...view.querySelectorAll('.part:not(.sub)')], hero = $('.hero', view); info.classList.remove('reading');
+  const parts = [...view.querySelectorAll('.project > .part:not(.sub)')], hero = $('.hero', view); info.classList.remove('reading');
   if (!keys.length) return;
   const show = i => parts[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
   keys.forEach((b, i) => b.addEventListener('click', () => show(i)));

@@ -80,7 +80,7 @@ export const FILTERS = [{ id: 'projects', list: SHOWN }, ...Object.entries(TAGS)
   ({ id, tag: id, list: list || SHOWN.filter(p => PROJECTS[p].tags.includes(id)).sort((a, b) => (b === lead) - (a === lead)) })).filter(f => f.list.length)];
 const contact = resume => `<div class="links"><dt>${UI.contact}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${LINKEDIN}">LinkedIn</a>${resume ? `<br><a href="#about">${UI.resume}</a>` : ''}</dd></div>`;
 /* The buttons: the main ones, and the tag a link led to when it is not one of them */
-export const projectsView = f => [`<p class="who">${HOME.who}</p><p class="lede">${HOME.statement}</p><p class="lede hire">${HOME.hire}</p><p class="making">${UI.ongoingNote}</p>${facts([], contact(true))}`,
+export const projectsView = f => [`<h1>${HOME.name}</h1><p class="who">${HOME.who}</p><p class="lede">${HOME.statement}</p><p class="lede hire">${HOME.hire}</p><p class="making">${UI.ongoingNote}</p>${facts([], contact(true))}`,
   `<nav class="filters bar" aria-label="${UI.filterProjects}">${FILTERS.filter(g => !g.tag || TAGS[g.tag].main || g === f).map(g =>
     `<a href="#${g.id}"${g === f ? ' aria-current="true"' : ''}>${g.tag ? TAGS[g.tag].name : KINDS[0][1]}<small>${g.list.length}</small></a>`).join('')}</nav>
   <div class="grid two works">${f.list.map(id => card(id, f.tag)).join('')}</div>${foot()}`];
@@ -94,7 +94,7 @@ export const rowsHTML = () => {
   return list.map((r, i) => `<li><a class="row${i && r.y === list[i - 1].y ? '' : ' first'}" href="#${r.href}" data-id="${r.id}"><span class="year">${r.y || UI.undated}</span><span class="mini">${pic({ img: r.cut })}</span><strong><i class="slot"></i><span>${r.title}${ongoing(r)}</span></strong><span class="type">${r.type}</span></a></li>`).join('');
 };
 export const archiveView = () => [`<h1>${UI.archive}</h1><p class="lede">${ARCHIVE_INTRO}</p>`,
-  `<div class="filters" role="group" aria-label="${UI.filterArchive}">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === chosen.kind}">${name}<small>${listed(k).length}</small></button>`).join('')}</div>
+  `<div class="filters bar" role="group" aria-label="${UI.filterArchive}">${KINDS.map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === chosen.kind}">${name}<small>${listed(k).length}</small></button>`).join('')}</div>
   <div class="archive"><ol class="rows">${rowsHTML()}</ol><div class="peek" aria-hidden="true"><img alt=""></div></div>${foot()}`];
 
 const figure = f => `<figure${f.at ? ` class="${f.at}"` : ''}>${f.label ? `<p class="label">${f.label}</p>` : ''}${show(f, f.alt, true)}${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}</figure>`;
@@ -110,12 +110,12 @@ export const projectView = (id, f) => {
   const next = list[(list.indexOf(id) + 1) % list.length];
   const rows = [p.year && !p.when && [UI.year, p.year], [UI.role, p.role], p.team && [UI.team, p.team], [UI.tags, `<span class="tags">${p.tags.map(t => `<a href="#${t === 'installation' && !SHOWN.includes(id) ? 'archive-' : ''}${t}">${TAGS[t].name}</a>`).join('')}</span>`], p.context && [UI.context, p.context], p.when && [UI.when, p.when], p.tools && [UI.tools, p.tools], [UI.status, p.status]].filter(Boolean);
   const sheet = facts(rows, p.links ? `<div class="links"><dt>${UI.links}</dt>${p.links.map(([t, u]) => `<dd><a href="${u}">${t}</a></dd>`).join('')}</div>` : '');
-  let main = 0; const names = p.parts.map(s => made && !s.sub ? p.chapters[main++] : '');
-  return [`${backLink()}
-    ${made ? `<p class="name">${p.title}</p>` : `<h1>${p.title}${ongoing(p)}</h1><p class="lede">${p.line}</p>${tryIt(p)}
-    ${sheet}`}${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(chapter).join('')}</nav>` : ''}`,
-  `<article${p.look ? ` class="${p.look}"` : ''}>${made ? `<header class="open"><h1>${p.title}${ongoing(p)}</h1><div><p class="lede">${p.line}</p>${tryIt(p)}</div></header>` : ''}<figure class="hero"><div class="media${p.cover.ground ? ' wide' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model === 'strokes' ? '<div data-strokes></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
-    ${made ? sheet : ''}${p.parts.map((s, i) => section(s, made ? '' : stages(p)[i], names[i])).join('')}
+  /* Every project opens the same way: its name and what it is, the first picture, the facts. The list beside it names its parts.
+     A page without a layout of its own (`look`) is set on the same columns by `plain`, and a part without a title belongs to the one before it. */
+  let main = 0; const names = p.parts.map(s => made && !s.sub ? p.chapters[main++] : ''), parts = p.look ? p.parts : p.parts.map(s => s.h ? s : { ...s, sub: true });
+  return [`${backLink()}<p class="name">${p.title}</p>${p.chapters ? `<nav class="chapters" aria-label="${UI.chapters}">${p.chapters.map(chapter).join('')}</nav>` : ''}`,
+  `<article class="project ${p.look || 'plain'}"><header class="open"><h1>${p.title}${ongoing(p)}</h1><div><p class="lede">${p.line}</p>${tryIt(p)}</div></header><figure class="hero"><div class="media${p.cover.ground ? ' wide' : ''}" style="view-transition-name:p-${id}">${p.model === 'falls' ? '<div data-falls></div>' : p.model === 'strokes' ? '<div data-strokes></div>' : p.model ? '<div data-model></div>' : show({ ...p.cover, fit: p.cover.fit || p.heroFit }, p.alt, true)}</div>${p.heroCap ? `<figcaption>${p.heroCap}</figcaption>` : ''}</figure>
+    ${sheet}${parts.map((s, i) => section(s, made ? '' : stages(p)[i], names[i])).join('')}
     </article><a class="next" href="#${next}"><span>${UI.nextProject}</span><strong>${PROJECTS[next].title}</strong></a>${foot()}`];
 };
 
@@ -137,7 +137,7 @@ export const wallHTML = () => onShelf().map(id => {
   return `<a href="#gallery/${id}" data-pic="${id}" style="--r:${(w / h).toFixed(4)}" aria-label="${UI.openPicture(g.title)}"><i class="slot"></i>${pic({ img: g.img }, g.alt)}</a>`;
 }).join('');
 export const galleryView = () => [`<h1>${UI.gallery}</h1><p class="lede">${GALLERY_INTRO}</p>`,
-  `<div class="filters" role="group" aria-label="${UI.filterGallery}">${SHELVES.map(([k, name]) => `<button type="button" data-shelf="${k}" aria-pressed="${k === chosen.shelf}">${name}<small>${onShelf(k).length}</small></button>`).join('')}</div>
+  `<div class="filters bar" role="group" aria-label="${UI.filterGallery}">${SHELVES.map(([k, name]) => `<button type="button" data-shelf="${k}" aria-pressed="${k === chosen.shelf}">${name}<small>${onShelf(k).length}</small></button>`).join('')}</div>
   <div class="wall">${wallHTML()}</div>${foot()}`];
 
 const entry = ([when, what, where, text]) => `<li><span>${when}</span><div><h3>${what}</h3>${where ? `<p>${where}</p>` : ''}${text ? `<p class="soft">${text}</p>` : ''}</div></li>`;

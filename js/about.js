@@ -6,7 +6,8 @@ export const LINKEDIN = 'https://www.linkedin.com/in/zekai-wang-a73a97293/';
 
 /* The introduction on the Projects page and, `facts`, on About. The sentence on the cover is in js/words.js. */
 export const HOME = {
-  who: 'Zekai Wang, industrial and interaction designer, creative technologist',
+  name: 'Zekai Wang',
+  who: 'Industrial and interaction designer, creative technologist',
   statement: 'I design objects, interfaces, and what happens between them.',
   /* Job status, also on the About page. Change or empty it once a job is found. */
   hire: 'I graduate in May 2027 and am looking for internships and full-time roles in New York.',

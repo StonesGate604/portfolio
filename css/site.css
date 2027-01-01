@@ -43,7 +43,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 
 .info{margin-top:clamp(20px,4vh,48px)}
 .info h1{font-size:clamp(25px,1.9vw,34px);line-height:1.16;overflow-wrap:break-word}
-.who{margin-bottom:10px;font-size:16px;line-height:1.45}
+.who{margin-top:6px;color:var(--soft);font-size:16px;line-height:1.45}.index .info .lede{margin-top:16px}
 .lede{margin-top:12px;font-size:16px;line-height:1.5}
 .soft{color:var(--soft)}
 .demo{margin-top:14px}
@@ -68,7 +68,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .two{grid-template-columns:1fr 1fr}
 /* Projects. The buttons stay at the top while the works scroll under them */
 .bar{position:sticky;top:0;z-index:4;flex-wrap:nowrap;gap:clamp(18px,2vw,30px);margin-bottom:clamp(20px,3vh,34px);padding:10px 0 0;border-bottom:1px solid #cfcfcf;background:var(--paper);font-size:17px;white-space:nowrap}
-.bar a{flex:none;margin-bottom:-1px;padding:4px 0 9px}
+.bar a,.filters.bar button{flex:none;margin-bottom:-1px;padding:4px 0 9px}
 /* Three in a row, the picture a little narrower than its text column (Kevin's choice, 3 and 85%) */
 @media(min-width:768px){.grid.two .media{width:85%}}
 @media(min-width:1100px){.grid.two{grid-template-columns:repeat(3,1fr)}}
@@ -97,7 +97,8 @@ div.live{padding:5% 6%}.live svg,.draw svg{display:block;width:100%;height:100%}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:14px;line-height:1.3}
 .tags>*{padding:3px 8px;background:var(--panel);color:#4a4a4a;text-decoration:none}
 .tags .on{background:#000;color:#fff}
-.facts .tags{margin-top:4px}.facts .tags a:hover{background:#000;color:#fff}
+/* On a project page they are quiet links in a line, like the words under the covers */
+.facts .tags{gap:0;margin:0;font-size:inherit;line-height:inherit}.facts .tags a{padding:0;background:none;color:inherit}.facts .tags a:hover{color:var(--orange-text);text-decoration:underline;text-underline-offset:.2em}.facts .tags a:not(:last-child)::after{content:",";display:inline-block;margin-right:.35em}:lang(zh) .facts .tags a:not(:last-child)::after{content:"、";margin:0}
 /* On the Projects page the tags are quiet words, the pictures speak first */
 .works .tags{gap:0;font-size:15px}.works .tags>*{padding:0;background:none;color:#6a6a6a}.works .tags>:not(:last-child)::after{content:",";margin-right:.35em}.works .tags .on{color:#000;font-weight:600}
 :lang(zh) .works .tags>:not(:last-child)::after{content:"、";margin:0}
@@ -113,7 +114,7 @@ div.live{padding:5% 6%}.live svg,.draw svg{display:block;width:100%;height:100%}
 .rows{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:5.2em minmax(0,1.25fr) minmax(0,1fr);gap:0 16px;align-items:baseline;padding:7px 0;text-decoration:none;font-size:16px;line-height:1.4}
 .row.first{border-top:1px solid #cfcfcf;padding-top:14px}
-li:has(+li .first) .row{padding-bottom:22px}
+li:has(+li .first) .row{padding-bottom:22px}.rows>:first-child .row{padding-top:0;border:0}
 .row .year{visibility:hidden;color:var(--soft)}
 .row.first .year{visibility:visible}
 .row strong{position:relative;font-size:18px;font-weight:600;letter-spacing:-.01em}
@@ -169,7 +170,7 @@ li:has(+li .first) .row{padding-bottom:22px}
 .plan figure{display:flex;flex-direction:column;grid-column:1/-1}
 .plan .c3{grid-column:span 3}.plan .c4{grid-column:span 4}.plan .c5{grid-column:span 5}.plan .c6{grid-column:span 6}.plan .c7{grid-column:span 7}.plan .c8{grid-column:span 8}.plan .r2{grid-row:span 2}
 .plan .fill img{flex:1 1 0;height:0;min-height:0;object-fit:cover}
-.beside .say{grid-column:span 5}.beside.flip .say{grid-column:8/-1;grid-row:1}.beside.flip .c7{grid-column:1/8;grid-row:1}
+.plan.flip{display:grid;height:auto;perspective:none}.beside .say{grid-column:span 5}.beside.flip .say{grid-column:8/-1;grid-row:1}.beside.flip .c7{grid-column:1/8;grid-row:1}
 /* The diagrams of Reverse Slingshot (js/slingshot.js): thin lines, pale fills */
 .sling{font-size:14px;line-height:1.45}.sling :is(p,p+p,h3,small,dl,dd,ul,ol){max-width:none;margin:0;padding:0;list-style:none}.sling b{display:block;font-weight:600}.sling span{display:block;color:#333}
 .sling svg{display:block;width:100%;height:auto;overflow:visible}.sling svg :is(path,rect,circle,ellipse){stroke:#444;stroke-width:1;vector-effect:non-scaling-stroke}.sling svg .bare{stroke:none}.sling svg .wire{stroke-width:var(--w);vector-effect:none}
@@ -467,14 +468,16 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
 /* About and footer */
 .about{display:grid;grid-template-columns:5fr 7fr;gap:28px clamp(28px,3vw,56px);align-items:start;padding-bottom:clamp(48px,6vw,96px)}
 .about img{width:100%;height:auto;background:var(--panel)}
-.about .words{max-width:36em;font-size:19px}
-.about .words p+p{margin-top:1em}
+.about .words{max-width:36em}.about .words p{font-size:clamp(23px,2vw,34px);line-height:1.38;letter-spacing:-.015em;text-wrap:pretty}
+.about .words p+p{margin-top:1.1em;color:#333;font-size:18px;line-height:1.6;letter-spacing:0}
 .cv section{display:grid;grid-template-columns:1fr 4fr;gap:16px var(--gap);padding:clamp(28px,3vw,44px) 0;border-top:1px solid #cfcfcf}
 .cv h2{font-size:22px;line-height:1.25}
 .cv ul{list-style:none;display:grid;gap:26px}
 .cv li{display:grid;grid-template-columns:3fr 7fr;gap:4px var(--gap)}
 .cv li>span{color:var(--soft)}
 .cv h3{font-size:18px;line-height:1.4;letter-spacing:-.01em}
+/* A line with nothing under it, as in the skills, is plain text */
+.cv li>div:not(:has(p))>h3{font-size:17px;font-weight:400;line-height:1.55;letter-spacing:0;text-wrap:pretty}
 .cv p{max-width:60ch}
 .cv .soft{margin-top:6px}
 .cv a{color:var(--orange-text);text-underline-offset:.2em}
@@ -532,7 +535,9 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
   #view{padding-top:36px}
   .filters{gap:4px 18px;font-size:18px;margin-bottom:24px}
   /* The works come first: only who and the job line stand above them */
-  .index .info>:not(.who,.hire){display:none}.index .hire{margin-top:4px;color:var(--soft)}
+  .index .info>:not(h1,.who,.hire){display:none}.index .info h1{font-size:26px}.index .info .who{margin-top:2px}.index .info .hire{margin-top:6px}
+  /* Lower covers, so that the second work shows on the first screen */
+  .works .media:not(.bleed){aspect-ratio:3/2}
   .index #view{padding-top:20px}
   .filters.bar{top:61px;margin:0 calc(-1*var(--pad)) 22px;padding:6px var(--pad) 0;gap:20px;font-size:16px;overflow-x:auto;scrollbar-width:none}
   .row3{grid-template-columns:1fr}
@@ -583,8 +588,8 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
 /* A case study (look: 'vfc wk case'): title and facts above the text, the list of parts always beside it. Each part has a small name, a title that says the point on the left half, the words on the right half; smaller parts (.sub) follow without a line */
 .info .name{font-size:clamp(20px,1.5vw,24px);font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .open{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) var(--gap);align-items:start;margin-bottom:var(--s2)}.open h1{font-size:clamp(38px,4.4vw,76px);line-height:1.05;letter-spacing:-.035em}.open .ongoing{display:inline-block;letter-spacing:0;vertical-align:middle}.open .lede{margin:0;font-size:clamp(19px,1.55vw,26px);line-height:1.4;text-wrap:pretty}
-.case .hero{margin:0 0 var(--s2)}.case>.facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px var(--gap);margin:0 0 var(--s4);font-size:15.5px}.case>.facts dt{margin-bottom:3px}
-.vfc.case{--s4:clamp(80px,9vw,150px)}.case .part:has(+.sub){margin-bottom:var(--s3)}.vfc.case .sub{padding-top:0;border:0}
+.project .hero,.vfc.project .hero{margin:0 0 var(--s2)}.project>.facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px var(--gap);margin:0 0 var(--s4);font-size:15.5px}.project>.facts dt{margin-bottom:3px}
+.project{--s4:clamp(80px,9vw,150px)!important}.case .part:has(+.sub){margin-bottom:var(--s3)}.vfc.case .sub{padding-top:0;border:0}
 .case .tag{grid-column:1/-1;max-width:none;margin:0 0 -6px;color:var(--orange-text);font-size:15px;font-weight:600;line-height:1.4}
 .case .say :is(h2,h3){grid-column:1/7;grid-row:1/4;margin:0;text-wrap:balance}.case .say h3{font-size:clamp(20px,1.65vw,28px);line-height:1.3;letter-spacing:-.015em}.vfc.case .say p{grid-column:7/-1}
 .case .label{margin:0 0 10px;max-width:none;font-size:15px;font-weight:600;line-height:1.4}.case .steps b::before,.case .steps:not(.drawn) li::after{content:none}
@@ -592,10 +597,26 @@ figcaption{padding-top:10px;color:var(--soft);font-size:15px;line-height:1.45}
 .decide,.notes-row{display:grid;gap:var(--s2) var(--gap);margin:0}.decide{grid-template-columns:1fr 1fr;padding:clamp(20px,2.2vw,36px);background:#fff}.decide dt{color:var(--orange-text);font-size:15px;font-weight:600}.decide dd{margin:8px 0 0;font-size:clamp(17px,1.2vw,20px);line-height:1.5}.decide div+div dt{color:#4a4a4a}.decide div+div dd{color:#333}
 .notes-row{grid-template-columns:repeat(3,minmax(0,1fr))}.notes-row>div{padding-top:var(--s1);border-top:1px solid rgb(0 0 0/.35)}.notes-row dt{font-size:17px;font-weight:600;line-height:1.4}.notes-row dd{margin:6px 0 0;color:#333;font-size:15.5px;line-height:1.6}
 @media(min-width:768px){.info:has(.name) .chapters{display:grid;margin-top:18px;border-left:1px solid rgb(0 0 0/.22);animation:none}}
-@media(max-width:1100px){.case>.facts{grid-template-columns:1fr 1fr}.notes-row{grid-template-columns:1fr}}
-@media(max-width:767px){.info .name{display:none}.open,.decide{grid-template-columns:1fr}.open{margin-top:-12px}.vfc.case .hero{margin-inline:calc(-1*var(--pad))}.case .hero figcaption{padding-inline:var(--pad)}.case>.facts{gap:18px var(--gap)}.vfc.case .say :is(h2,h3){margin-bottom:var(--s1)}.case .tag{margin-bottom:-14px}}
+@media(max-width:1100px){.project>.facts{grid-template-columns:1fr 1fr}.notes-row{grid-template-columns:1fr}}
+@media(max-width:767px){.info .name{display:none}.open,.decide{grid-template-columns:1fr}.open{margin-top:-12px}.project:not(.cs) .hero{margin-inline:calc(-1*var(--pad))}.project:not(.cs) .hero figcaption{padding-inline:var(--pad)}.project>.facts{gap:18px var(--gap)}.vfc.case .say :is(h2,h3){margin-bottom:var(--s1)}.case .tag{margin-bottom:-14px}}
 .boards.down{display:none;width:100%;max-width:360px}.boards.down p{margin:0;color:var(--orange-text);font-size:14px;font-weight:600;line-height:1.35}@media(max-width:767px){.boards.across{display:none}.boards.down{display:block}}
-html:lang(zh) .open h1{letter-spacing:-.02em}html:lang(zh) .open .lede{margin:0;font-size:clamp(18px,1.5vw,25px);line-height:1.6}html:lang(zh) .info .name{letter-spacing:0}html:lang(zh) .vfc .say h3{font-size:clamp(20px,1.6vw,26px);line-height:1.45;word-break:keep-all;overflow-wrap:break-word}html:lang(zh) .vfc.case blockquote p{letter-spacing:0;line-height:1.5}html:lang(zh) .decide dd{line-height:1.75}html:lang(zh) .notes-row dd{font-size:16px;line-height:1.75}html:lang(zh) .case>.facts{font-size:16px;line-height:1.65}
+html:lang(zh) .open h1{letter-spacing:-.02em}html:lang(zh) .open .lede{margin:0;font-size:clamp(18px,1.5vw,25px);line-height:1.6}html:lang(zh) .info .name{letter-spacing:0}html:lang(zh) .vfc .say h3{font-size:clamp(20px,1.6vw,26px);line-height:1.45;word-break:keep-all;overflow-wrap:break-word}html:lang(zh) .vfc.case blockquote p{letter-spacing:0;line-height:1.5}html:lang(zh) .decide dd{line-height:1.75}html:lang(zh) .notes-row dd{font-size:16px;line-height:1.75}html:lang(zh) .project>.facts{font-size:16px;line-height:1.65}
+/* A project page without a layout of its own, on the same columns as the long ones: title in the first third, words and pictures in the two others, a line above each part */
+.plain{--s1:16px;--s2:32px;--s3:clamp(48px,5.6vw,96px)}
+.plain .part{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s2) var(--gap);margin-bottom:var(--s4);padding-top:var(--s2);border-top:1px solid #000}
+.plain .part:has(+.sub){margin-bottom:var(--s2)}.plain .sub{padding-top:0;border:0}
+.plain .part:not(.plan)>*{grid-column:1/-1}.plain .part:not(.plan,.two)>figure:not(:has(.system)){grid-column:5/-1}
+.plain .part.two>figure{grid-column:span 6}.plain .part.two>.wide{grid-column:1/-1}
+.plain .say{display:grid;grid-template-columns:subgrid;gap:0 var(--gap);align-content:start}
+.plain .say h2{grid-column:1/5;grid-row:1/9;margin:0;font-size:clamp(25px,2.3vw,40px);line-height:1.2;letter-spacing:-.018em}
+.plain .say>:not(h2){grid-column:5/-1}.plain .say p{max-width:40em;margin:0;color:#333;font-size:clamp(15px,1.02vw,15.5px);line-height:1.65}
+.plain .say p:first-of-type{font-size:clamp(17px,1.2vw,20px);line-height:1.55}
+.plain .say p+p{margin-top:var(--s1)}.plain .beside .say{display:block}.plain .beside .say h2{margin-bottom:var(--s1)}
+@media(max-width:767px){.plain{--s2:24px}.plain .say{display:block}.plain .say h2{margin-bottom:var(--s1)}.plain .part:not(.plan)>figure:not(#x),.plain .plan>:not(#x):not(.half),.plain .plan.beside>.say{grid-column:1/-1;grid-row:auto}.plain .plan>.half{grid-column:span 6}}
+html:lang(zh) .plain .say h2{margin:0;word-break:keep-all;overflow-wrap:break-word;font-size:clamp(24px,2.1vw,36px);line-height:1.35}html:lang(zh) .plain .say p{max-width:none;font-size:16.5px;line-height:1.8}html:lang(zh) .plain .say p:first-of-type{font-size:var(--t-lead);line-height:1.75}
+html:lang(zh) .plain .beside .say h2{margin-bottom:var(--s1)}@media(max-width:767px){html:lang(zh) .plain .say h2{margin-bottom:var(--s1)}}
+/* A narrow window beside the menu */
+@media(min-width:768px) and (max-width:960px){.open{grid-template-columns:minmax(0,1fr)}.plain .say h2{font-size:21px}.filters.bar{gap:16px;overflow-x:auto;scrollbar-width:none;font-size:16px}}
 /* Chinese. Characters fill their whole square, so they need larger sizes, more room between lines and no tightening between characters.
    The font is Noto Sans SC, brought along by the site (css/zh-font.css), so every computer shows the same; Latin letters and numbers stay in Open Sans.
    Line heights: title 1.4, text 1.8, small print 1.65. Sizes: text 17, lead 18-20, side column 16, small print 15, labels 14.5 */

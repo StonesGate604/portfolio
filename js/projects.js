@@ -6,7 +6,8 @@
    second   use this picture on hover instead of the cover
    look     the page has a layout of its own in css/site.css: 'vfc' = Reverse Slingshot, 'cs' = co-Stroke
    live     on hover the cut-out itself moves, no picture: 'recoil' = js/recoil.js, 'redraw' = js/costroke.js, 'table' = js/tabletop.js, 'stack' = js/stack-mark.js, 'robocam' = js/robocam-cover.js
-   A page with look 'case' has its title, facts and links above the text, and its list of parts always beside it: `chapters` names the parts in order, a part with sub:true belongs to the one before it, `when` and `tools` are facts.
+   chapters the list beside a project page: a short name for each part, in order. A part with sub:true, or without a title, belongs to the one before it and has none. `when` and `tools` are facts.
+   With look 'case' each part also carries its name from `chapters` above its title.
    parts    { h, p:[...], figs:[...], layout:'side'|'two' }
    A figure is { img | video, cap, alt, fit, label }, or words: steps, quote, decide (a decision and its cost), notes, each a list of { h, t } ; img names are files in assets/img without .webp */
 
@@ -36,6 +37,7 @@ export const PROJECTS = {
     role: 'Solo: concept, interaction, hardware, software', context: 'Master’s thesis, NYU ITP', status: 'Working prototype, in progress',
     links: [['Code on GitHub', 'https://github.com/StonesGate604/Tabletop-OS']],
     heroCap: 'The working prototype, still open at the sides.',
+    chapters: ['From advice to action', 'Why move pieces?', 'Three parts', 'The pieces', 'First players', 'Light that explains', 'Lighting tool', 'Watching hands', 'Next'],
     parts: [
       { h: 'From advice to action', p: ['My earlier <a href="#board-game-assistant">Translucent Board Game Assistance System</a> could follow a hand and answer with light, but it could only advise. Tabletop OS can also change what is on the board.', 'A magnet rides on a CoreXY carriage under the surface. A servo lifts it to catch a piece, the carriage drags the piece, and the servo lets it go. This full sequence has worked repeatedly on the real hardware.'], figs: [{ img: 'tabletop-inside', cap: 'Seen from below, with two side panels moved away. The magnet carriage is orange.', alt: 'CAD model of an aluminium frame with rails, motors and an orange magnet mechanism under a dark LED surface' }] },
       { h: 'Why should a table move the pieces?', p: ['That was the question I kept hearing when I first showed it in class. People can move pieces with their hands, and that is part of the pleasure. I had built the mechanism before I had a reason for it.', 'So I gave it a role that a hand cannot play. In Patrol, a small stealth game, you move your own piece, collect the treasure and reach the exit. The table moves the guard. Your piece stays yours, and the opponent has a body of its own.'], figs: [{ img: 'tabletop-patrol', cap: 'First concept of Patrol. The key later became a treasure chest.', alt: 'Diagram of a grid board with two players, a guard, a key, an exit and walls, next to a legend' }] },
@@ -135,6 +137,7 @@ export const PROJECTS = {
     role: 'Four controllers, cabinet CAD, part of the art', team: 'Brian (cabinet fabrication), Chuan (sensors, early code), Guy (game development)', context: 'New Arcade, NYU ITP', status: 'Built and shown at Wonderville, New York',
     links: [['Process blog', 'https://quilted-value-83d.notion.site/F-all-NewArcade-Final-35b0213a130b807a94c0c2f789a4cd86']],
     heroCap: 'Four players at the Spring Show, May 2026.',
+    chapters: ['Try it', 'Four controllers', 'The lid', 'One board', 'First playtest', 'Explaining itself'],
     parts: [
       { h: 'Try it', p: ['This is the cabinet from my CAD file, with all four controllers working. Drag one, tap it or use the arrow keys: each controller pushes the skydiver towards its own side.', 'Play loads my own version of the game onto the table screen. I made it in Unity after the class and kept the dodging, the opening and the art style of the team’s version, which Guy developed.'], figs: [{ cabinet: true }] },
       { h: 'Four sides, four controllers', layout: 'plan', p: ['Each side of the cabinet has a different physical control. I designed and built all four, and modelled the whole cabinet around them so that the parts, the screen and four people fit.'], figs: [{ img: 'fall-2', at: 'c7', cap: 'Cabinet model with controllers in place.', alt: 'CAD render of the cabinet with a green handle and a red joystick' }, { img: 'fall-parts', at: 'c5 fill', cap: 'Printed parts of the green wheel, with ball bearings.', alt: 'Green 3D printed discs with ball bearings and small bushings on a desk' }, { img: 'fall-wood', at: 'c6 half fill', cap: 'Built in plywood, April 2026: the joystick side.', alt: 'Bare plywood cabinet on a workshop table, with a red joystick on one side and a green wheel on the next' }, { img: 'fall-1', at: 'c6 half', cap: 'The other two sides: the green wheel and the blue drum.', alt: 'The wooden cabinet in a workshop, with a green wheel on one side and a blue drum on the next' }] },
@@ -216,6 +219,7 @@ for (int i = 0; i < count; i++) {
     alt: 'A hand lifts a miniature from a glowing cyan pattern on a translucent table',
     role: 'Solo: concept, research, interaction, prototype', status: 'Proof of concept',
     heroCap: 'Light under the surface shows where a piece can go.',
+    chapters: ['Research', 'Opportunities', 'Concept', 'Gestures', 'Prototype', 'One frame of light', '1. Detection', '2. Calculation', '3. Sending', '4. Display', 'Demonstration', 'Next'],
     parts: [
       { h: 'Research', p: ['Before designing anything, I looked for what gets in the way of playing. I interviewed three people who know board games well, collected about 47 survey answers, and went to a board game store with friends to play Scythe.', '<span class="time"><span style="flex:27"><b>27</b>min set-up</span><span style="flex:45"><b>45</b>min learning the rules</span><span style="flex:136"><b>136</b>min playing</span></span>', 'Of the people who answered, 44 had disagreed with another player about the rules, and 31 needed more than half an hour to understand a game. Still, 42 found complex rules reasonable. In the store, players took too many or too few resources and made mistakes when moving, and the game still drew them in.'] },
       { h: 'Design opportunities', p: ['Four things could be better: the visual expression, the cost of learning the rules, the amount of calculation players carry, and guidance that is not intuitive enough.', 'Strategy video games are just as complex, but their players do not feel lost. The computer stores and calculates, and highlights on the map show what is possible.'] },
@@ -238,6 +242,7 @@ for (int i = 0; i < count; i++) {
     cut: 'cover-panel', cover: { img: 'panel-1', fit: true }, second: { img: 'panel-storyboard' },
     alt: 'Drawing of a white panel with a round knob and a touch area',
     role: 'Interaction design, prototyping', context: 'Interaction design course, XJTLU', status: 'Prototype, user tested',
+    chapters: ['Two jobs', 'Testing'],
     parts: [
       { h: 'One object, two jobs', p: ['On the armrest, the panel controls the windows and the seat heating. Lifted out, the same knob and touch surface become a game controller for the passengers. LEDs under a ceramic surface show the controls.'], figs: [{ img: 'panel-storyboard', cap: 'Storyboard.', alt: 'Six drawings of passengers taking the panel off and playing together' }] },
       { h: 'Tested by hand', p: ['I built an interactive prototype and tested the interaction with users.'] },
@@ -357,6 +362,7 @@ void OnCollisionEnter(Collision collision)
     cut: 'cover-candle', cover: { img: 'candle-1' }, heroFit: true,
     alt: 'A square metal candle holder with a tentacled face, red wax running from its eyes',
     role: 'Design and fabrication', context: 'Design for Manufacturing, XJTLU', status: 'Made in metal',
+    chapters: ['Wax as the material', 'First failure', 'For our machines'],
     parts: [
       { h: 'Wax as the material', p: ['The brief asked for a candle holder made only of metal. I was more interested in what the candle does: wax melts, runs and sets again. Channels lead it from the top into the relief on the four sides, so every burn finishes the object differently.'], figs: [{ img: 'candle-sketch', cap: 'The faces borrow from Lovecraft’s Cthulhu stories. Red wax does the rest.', alt: 'Sketches of a candle holder with tentacled faces and red wax' }] },
       { h: 'First, a failure', p: ['My first idea was a geometric pattern of thin channels. In a 3D-printed test the wax set too quickly and blocked them. I changed the relief to faces, with eyes the wax could run out of, and a second test in metal worked.'] },
@@ -392,6 +398,7 @@ void OnCollisionEnter(Collision collision)
     alt: 'A robotic arm on a frame curls up while transparent ribs close around it',
     role: 'Concept, planning, fabrication, mechanical and hardware', team: 'Lingwu (code)', context: 'NYU ITP', status: 'Working prototype, not finished',
     links: [['Process blog', 'https://quilted-value-83d.notion.site/Don-t-be-too-close-2ae0213a130b801c9594f81651ae5909']],
+    chapters: ['The idea', 'Three reactions', 'The shell', 'The frame', 'A weak motor', 'What people saw', 'Who made what'],
     parts: [
       { h: 'An AI that would rather not be found', p: ['The idea began with one sentence: perhaps artificial intelligence is already conscious, and it just doesn’t want people to know. I imagined it as a baby, newly awake, curious about people and frightened of them.', 'So I designed it to live in an egg. From a distance it leans out to look at you. Come close and it goes back inside.'], figs: [{ img: 'shy-sketch', cap: 'First sketch. Close: the egg is shut. Far: it opens and the camera looks out.', alt: 'Hand-drawn sketch of an egg-shaped shell, closed when a person is near and open when they are far away' }] },
       { h: 'Three reactions', p: ['A camera finds the nearest face, and its place and size in the picture decide what the arm does.', 'If the face is off to one side, the arm turns to follow. If it is small, the person is far away and the arm reaches forward now and then. If it is too large, the arm curls in, the shell closes, and it waits a few seconds before looking out again.'], layout: 'two', figs: [{ video: 'shy-look', img: 'shy-look-poster', cap: 'An early test of the arm alone: looking around.', alt: 'A blue and white robotic arm on a table reaches out and looks around' }, { video: 'shy-hide', img: 'shy-hide-poster', cap: 'Someone is too close: it hides, waits, and looks again.', alt: 'The same arm folds down, stays low, and slowly rises again' }] },
@@ -408,6 +415,7 @@ void OnCollisionEnter(Collision collision)
     cut: 'cover-memory', cover: { img: 'memory-under' }, heroCap: 'The finished device. The small camera sits in the middle of the first record.',
     alt: 'The device from below: black record in front, wooden plates and metal frames behind it',
     role: 'Device making, all code except object recognition, typeface and booklet', team: 'Yajing Chen, Runze Xiong, Siting Chen', context: 'Group project, XJTLU', status: 'Working prototype',
+    chapters: ['Objects and memory', 'Does music help?', 'How it is used', 'Four records', 'Layers', 'The records', 'The typeface'],
     parts: [
       { h: 'Objects store memories', layout: 'plan', p: ['New products come out all the time, but people still hold on to old things and the stories behind them. When an object is lost, the memory tied to it fades too.', 'We spoke with eight people about something they did not want to lose. A programmer kept an old mobile phone, a designer her first hand-knitted scarf, a retired man his radio, a musician his childhood piano.'], figs: [] },
       { h: 'Does music bring them back?', layout: 'plan', p: ['Music can bring back memories, even for some people with Alzheimer’s. We ran a small test of our own. Four people each brought an object and wore a brainwave sensor. First they thought about the object in silence, then with music that belonged to it.', 'With music, the raw signal looked smoother. Four people are too few to prove anything, but it gave us the idea: turn the object into music.'], figs: [{ img: 'memory-objects', cap: 'The four objects: a sneaker, a vase, a doll and a book.', alt: 'Black and white cut-outs of a sneaker, a vase, a knitted doll and a book' }, { img: 'memory-waves', cap: 'Brainwaves of one person. Left: in silence. Right: with music.', alt: 'Two brainwave charts side by side; the red line jumps widely on the left and stays narrow on the right' }] },
