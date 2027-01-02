@@ -1,7 +1,7 @@
 import { $, root } from './dom.js';
 
 const button = $('#click-sound');
-const tap = new Audio(new URL('../assets/click.wav?v=2', import.meta.url));
+const tap = new Audio(new URL('../assets/click.wav?v=3', import.meta.url));
 const key = 'click-muted';
 let muted = false;
 try { muted = localStorage.getItem(key) === 'true'; } catch {}
