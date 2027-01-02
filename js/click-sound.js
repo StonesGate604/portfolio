@@ -1,4 +1,4 @@
-const tap = new Audio(new URL('../assets/click.wav?v=3', import.meta.url));
+const tap = new Audio(new URL('../assets/click.wav?v=4', import.meta.url));
 
 // Listen once, before navigation or a filter replaces the clicked element.
 document.addEventListener('click', e => {
