@@ -22,7 +22,6 @@ python3 -m http.server 8000
 | Footer | `foot` in `js/views.js` |
 | Colours, type, layout | `css/site.css`; the Chinese type rules are the last block |
 | Cover animation (gravity, bounce, trail, timing) | constants at the top of `js/cover.js` |
-| Black box replay sounds (first visit is silent) | `js/cover-sound.js` and `assets/intro.wav`. Box impact, lid opening and dot landing follow the animation clock in `js/cover.js`. |
 | Dot-to-page transition | `enter` and `leave` in `js/entrance.js` |
 | Markup of a page or of a kind of figure | `js/views.js` |
 | The orange dot in the menu and lists | `js/dot.js` |

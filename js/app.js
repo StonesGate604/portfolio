@@ -5,7 +5,7 @@ import { chosen, FILTERS, archived, onShelf, projectsView, projectView, archiveV
 import { goHome, place, visit } from './dot.js';
 import './click-sound.js?v=6';
 import { stopMotion, wireDrawings, wireLive } from './card-motion.js';
-import { createEntrance } from './entrance.js?v=2';
+import { createEntrance } from './entrance.js?v=3';
 import { createViewer } from './viewer.js';
 import { sentence } from './words.js';
 import { wireWindow } from './window.js';
