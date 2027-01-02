@@ -3,7 +3,7 @@ import { PROJECTS, WORKS, GALLERY, TAGS, UI, lang, switchLang } from './lang.js'
 import { $, still, root, page, site, view, info } from './dom.js';
 import { chosen, FILTERS, archived, onShelf, projectsView, projectView, archiveView, rowsHTML, workView, galleryView, wallHTML, aboutView } from './views.js';
 import { goHome, place, visit } from './dot.js';
-import { labelSound } from './click-sound.js?v=3';
+import './click-sound.js?v=4';
 import { stopMotion, wireDrawings, wireLive } from './card-motion.js';
 import { createEntrance } from './entrance.js';
 import { createViewer } from './viewer.js';
@@ -243,7 +243,6 @@ addEventListener('popstate', () => route());
 const langButton = $('#lang');
 const label = () => {
   root.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  labelSound();
   for (const a of document.querySelectorAll('[data-nav]')) $('span', a).innerHTML = UI[a.dataset.nav].replace(' me', '<i class="long"> me</i>'); // phones have room for “About” only
   $('.top nav').setAttribute('aria-label', UI.main);
   const logo = $('.logo'); logo.title = UI.back; logo.setAttribute('aria-label', `${UI.name}, ${UI.back}`);
