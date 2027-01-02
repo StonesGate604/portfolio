@@ -25,7 +25,7 @@ python3 -m http.server 8000
 | Dot-to-page transition | `enter` and `leave` in `js/entrance.js` |
 | Markup of a page or of a kind of figure | `js/views.js` |
 | The orange dot in the menu and lists | `js/dot.js` |
-| Click sound and mute preference | `js/click-sound.js` and `assets/click.wav` |
+| Click sound | `js/click-sound.js` and `assets/click.wav` |
 | Which covers move, and how long each one takes | `js/card-motion.js` |
 | The large picture over the Gallery | `js/viewer.js` |
 | A new kind of page, or an old address that should lead somewhere else | `PAGES` and `locate` in `js/app.js` |
