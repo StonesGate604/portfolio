@@ -3,6 +3,7 @@ import { PROJECTS, WORKS, GALLERY, TAGS, UI, lang, switchLang } from './lang.js'
 import { $, still, root, page, site, view, info } from './dom.js';
 import { chosen, FILTERS, archived, onShelf, projectsView, projectView, archiveView, rowsHTML, workView, galleryView, wallHTML, aboutView } from './views.js';
 import { goHome, place, visit } from './dot.js';
+import { labelSound } from './click-sound.js?v=2';
 import { stopMotion, wireDrawings, wireLive } from './card-motion.js';
 import { createEntrance } from './entrance.js';
 import { createViewer } from './viewer.js';
@@ -48,7 +49,7 @@ const resident = (selector, open, words) => {
   };
 };
 const cabinet = resident('[data-cabinet]', () => import('./fall.js').then(m => m.cabinet), () => UI.cabinet);
-const slingshot = resident('[data-model]', () => import('./vfc.js').then(m => m.put), () => UI.vfc);
+const slingshot = resident('[data-model]', () => import('./vfc.js?v=2').then(m => m.put), () => UI.vfc);
 const tapGame = resident('[data-tap-game]', () => import('./tapgame.js').then(m => m.put));
 
 /* A long page: once its opening has scrolled away, the facts beside it give way to a list of its parts */
@@ -242,6 +243,7 @@ addEventListener('popstate', () => route());
 const langButton = $('#lang');
 const label = () => {
   root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  labelSound();
   for (const a of document.querySelectorAll('[data-nav]')) $('span', a).innerHTML = UI[a.dataset.nav].replace(' me', '<i class="long"> me</i>'); // phones have room for “About” only
   $('.top nav').setAttribute('aria-label', UI.main);
   const logo = $('.logo'); logo.title = UI.back; logo.setAttribute('aria-label', `${UI.name}, ${UI.back}`);
