@@ -121,6 +121,11 @@ const gunModel = async (el, lost) => {
     const idx = new (count < 65536 ? Uint16Array : Uint32Array)(bytes.buffer, at, len); at = four(at + idx.byteLength);
     const p = new Float32Array(count * 3), v = new Float32Array(count * 3);
     for (let i = 0; i < p.length; i += 3) { p[i] = ox + q[i] * sc; p[i + 1] = oy + q[i + 1] * sc; p[i + 2] = oz + q[i + 2] * sc; v[i] = d[i] / 127; v[i + 1] = d[i + 1] / 127; v[i + 2] = d[i + 2] / 127; }
+    // The exported shell ends at y=615.91, short of the pad at 634.64.
+    // Only straight faces cross y=595, so the stepped end and its bevels move together.
+    if (n === 'stock' && m === 0) {
+      for (let y = 1; y < p.length; y += 3) if (p[y] > 595) p[y] += 18.75;
+    }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(v, 3)); g.setIndex(new T.BufferAttribute(idx, 1));
     let mat = mats[m]; if (n === 'shell' || n === 'sleeve') { mat = mat.clone(); glass.push(mat); }
     const mesh = new T.Mesh(g, mat); mesh.castShadow = mesh.receiveShadow = true; (inner[n] || parts[n]).add(mesh); const twin = lines.add(mesh); if (n === 'shell' || n === 'sleeve') veil.push(twin);
