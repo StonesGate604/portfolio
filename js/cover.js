@@ -1,4 +1,6 @@
 /* Cover: a black box falls, its lid bursts open, and the orange dot jumps out to become the dot of the i. */
+import { createCoverSound } from './cover-sound.js';
+
 const $=id=>document.getElementById(id),{PI,sin,cos,min,max,abs,hypot,atan2,sqrt}=Math;
 const clamp=v=>min(1,max(0,v)),mix=(a,b,k)=>a+(b-a)*k,out=k=>1-(1-k)**3;
 const still=e=>{console.warn('still version:',e);$('page').classList.remove('wait','three')};
@@ -6,7 +8,7 @@ const still=e=>{console.warn('still version:',e);$('page').classList.remove('wai
 /* Loads the 3D libraries and returns { play, rest, stop, relabel }. Without WebGL it shows the still drawing. */
 const idle={play(){},rest(){},stop(){},relabel(){}};
 /* `rested(played)` is called when the picture has come to rest, `moving()` when it starts */
-export async function createCover({rested=()=>{},moving=()=>{}}={}){
+export async function createCover({rested=()=>{},moving=()=>{},atCover=()=>true}={}){
 let THREE,CANNON;
 try{[THREE,CANNON]=await Promise.all([
   import('../vendor/three.module.min.js'),
@@ -234,21 +236,27 @@ const render=t=>{
   renderer.render(scene,cam)};
 
 /* ───────── Playback ───────── */
+const sound=createCoverSound(atCover);
 let t=0,last=0,raf=0,rate=1,hold=0,turn=0;
 const tick=now=>{let d=min(.05,(now-last)/1000)*rate;last=now;const w=min(hold,d);hold-=w;d-=w;
   for(const [at,len] of [[take.first.t+.02,.045],[take.HIT+.015,.035]])if(t<at&&t+d>=at){d=at-t;hold=len} // a blink of stillness on the hits
-  t+=d;render(t);raf=t<LEN?requestAnimationFrame(tick):0;if(!raf)rested(true)};
+  t+=d;sound.tick(t,take.first.t,POP,take.HIT);render(t);
+  raf=t<LEN?requestAnimationFrame(tick):0;if(!raf){sound.stop();rested(true)}};
 const play=()=>{moving();cancelAnimationFrame(raf);measure();record(m.falls[turn++%m.falls.length]);t=hold=0;render(0);last=performance.now();raf=requestAnimationFrame(tick)};
 let wide=0,active=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const settle=()=>{cancelAnimationFrame(raf);raf=0;measure();if(!take)record(m.falls[0]);t=LEN;render(t);rested()};
+const settle=()=>{sound.stop();cancelAnimationFrame(raf);raf=0;measure();if(!take)record(m.falls[0]);t=LEN;render(t);rested()};
 addEventListener('resize',()=>{if(!active)return;measure();if(innerWidth!==wide){wide=innerWidth;record(m.falls[max(0,turn-1)%m.falls.length])}render(t)});
-const begin=()=>{wide=innerWidth;active=true;$('page').classList.remove('wait');reduced.matches?settle():play()};
-$('box').onclick=begin;
+const begin=(withSound=false)=>{
+  wide=innerWidth;active=true;$('page').classList.remove('wait');
+  if(reduced.matches)return settle();
+  if(withSound)sound.start();else sound.stop();
+  play()};
+$('box').onclick=()=>begin(true);
 return{
   play:begin,
   rest(){if(!take)return begin();active=true;settle()},      // last frame, no replay
-  stop(){moving();active=false;cancelAnimationFrame(raf);raf=0},
+  stop(){sound.stop();moving();active=false;cancelAnimationFrame(raf);raf=0},
   relabel(){letters.length=0;if(active&&take){measure();render(t);if(t>=LEN)rested()}}, // the words changed language
 };
 }catch(e){still(e);rested();return idle}

@@ -25,7 +25,7 @@ export const createEntrance = atCover => {
     if (first) talk.intro();
   };
   const openCover = async replay => {
-    cover ||= import('./cover.js').then(m => m.createCover({ rested: speak, moving: hush }));
+    cover ||= import('./cover.js?v=2').then(m => m.createCover({ rested: speak, moving: hush, atCover }));
     const c = await cover;
     if (atCover()) replay ? c.play() : c.rest();
   };
