@@ -3,9 +3,9 @@ import { PROJECTS, WORKS, GALLERY, TAGS, UI, lang, switchLang } from './lang.js'
 import { $, still, root, page, site, view, info } from './dom.js';
 import { chosen, FILTERS, archived, onShelf, projectsView, projectView, archiveView, rowsHTML, workView, galleryView, wallHTML, aboutView } from './views.js';
 import { goHome, place, visit } from './dot.js';
-import './click-sound.js?v=5';
+import './click-sound.js?v=6';
 import { stopMotion, wireDrawings, wireLive } from './card-motion.js';
-import { createEntrance } from './entrance.js';
+import { createEntrance } from './entrance.js?v=2';
 import { createViewer } from './viewer.js';
 import { sentence } from './words.js';
 import { wireWindow } from './window.js';
